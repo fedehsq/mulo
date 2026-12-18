@@ -1,0 +1,43 @@
+name: amule_lan
+description: "Pure Dart client for playing a phone's finished aMule downloads over the home network: QR pairing, a certificate-pinned HTTPS client, mDNS discovery, a loopback proxy."
+version: 0.1.0
+repository: https://github.com/fedehsq/mulo/tree/main/packages/amule_lan
+homepage: https://github.com/fedehsq/mulo
+issue_tracker: https://github.com/fedehsq/mulo/issues
+topics:
+  - amule
+  - p2p
+  - lan
+  - mdns
+  - streaming
+# Pure Dart, but not the web: servers, sockets and TLS run on dart:io.
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+# Keys generated for the TLS tests (test/support/certs/), nobody's secrets:
+# pub would take them for a leak and refuse to publish.
+false_secrets:
+  - /test/support/certs/*_key.pem
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+# A member of the root pub workspace, like the other packages: one
+# `pubspec.lock`, the same versions as the app.
+resolution: workspace
+
+dependencies:
+  # SHA-256 of the fingerprint and the tokens, HMAC-SHA256 of the announce and
+  # the proof (docs/plans/home_streaming_protocol.md, §6).
+  crypto: ^3.0.7
+  # Finding the phone again after an address change (§11).
+  multicast_dns: ^0.3.3
+
+dev_dependencies:
+  # Pure Dart: the suite runs with `dart test`. `any` as in `amule_api`: in
+  # the workspace `flutter_test` pins the version.
+  test: any
+  fake_async: ^1.3.3

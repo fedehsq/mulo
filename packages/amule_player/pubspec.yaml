@@ -1,0 +1,60 @@
+name: amule_player
+description: "Preview an audio or video file while it downloads: a media_kit player behind a small gateway, and a seek bar that stays inside the parts on disk."
+version: 0.1.0
+repository: https://github.com/fedehsq/mulo/tree/main/packages/amule_player
+homepage: https://github.com/fedehsq/mulo
+issue_tracker: https://github.com/fedehsq/mulo/issues
+topics:
+  - media
+  - video
+  - audio
+  - player
+  - preview
+platforms:
+  android:
+  macos:
+  windows:
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+# A member of the root pub workspace, like the other packages: one
+# `pubspec.lock`, the same versions as the app.
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material, out of the framework since Flutter 3.50
+  # (`package:flutter/material.dart` is deprecated).
+  material_ui: ^1.2.0
+  # Compatible ranges, not exact versions: a published package with an exact
+  # constraint does not resolve next to a dependent on another patch. The app
+  # that ships it pins the exact versions (in its own pubspec), because a file
+  # downloaded from strangers is decoded in-process by libmpv and FFmpeg,
+  # which come with these packages.
+  media_kit: ^1.2.6
+  media_kit_video: ^2.0.1
+  # Brings the native libraries (libmpv + FFmpeg, LGPL, dynamically linked)
+  # for each platform: see NOTICE.
+  media_kit_libs_video: ^1.0.7
+  # Imported by pigeon's output (`src/bridges/player_surface.g.dart`).
+  meta: ^1.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # The bridge to the Android surface: the schema is in pigeons/.
+  pigeon: ^27.3.1
+
+# A plugin for Android only: the surface output (a `SurfaceView` mpv draws on,
+# for the TV) is Kotlin; macOS and Windows draw through media_kit_video's
+# texture and need no code of ours.
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: amule.player
+        pluginClass: AmulePlayerPlugin

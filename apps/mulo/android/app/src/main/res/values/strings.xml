@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The engine's notification texts: the keys are the `amule_engine` plugin's,
+     which the app replaces here with its own. Every language has every key. -->
+<resources>
+    <string name="amule_engine_notification_stop">Ferma</string>
+    <string name="amule_engine_notification_waiting_wifi">Aspetto il Wi-Fi</string>
+    <string name="amule_engine_notification_metered_wifi">Download in pausa</string>
+    <string name="amule_engine_channel_name">Attività in sottofondo</string>
+    <string name="amule_engine_channel_description">Ti dice cosa sto facendo mentre l\'app è chiusa</string>
+    <string name="amule_engine_file_ready_channel_name">File pronti</string>
+    <string name="amule_engine_file_ready_channel_description">Ti avviso quando un file scaricato è pronto da aprire</string>
+    <string name="amule_engine_file_ready_title_open">Il tuo file è pronto. Tocca per aprirlo</string>
+    <string name="amule_engine_file_ready_title">Il tuo file è pronto</string>
+    <string name="amule_engine_notification_engine_stopped">Motore fermo</string>
+    <string name="amule_engine_notification_sharing_on">Condivido anche i file in casa.</string>
+    <string name="amule_engine_notification_sharing_paused">Condivisione in casa in pausa.</string>
+    <string name="amule_engine_notification_stop_sharing">Smetti di condividere</string>
+    <string name="amule_engine_notification_starting">Sto avviando il motore</string>
+    <string name="amule_engine_notification_starting_body">Fra poco puoi cercare e scaricare.</string>
+    <string name="amule_engine_notification_ready">Pronto a scaricare</string>
+    <string name="amule_engine_notification_ready_body">Per ora non sto scaricando niente.</string>
+    <string name="amule_engine_notification_downloading">Download in corso: %1$d</string>
+    <string name="amule_engine_notification_speeds">↓ %1$s/s · ↑ %2$s/s</string>
+    <string name="amule_engine_notification_waiting_wifi_body">Sei sui dati mobili: i download ripartono da soli col Wi-Fi.</string>
+    <string name="amule_engine_notification_metered_wifi_body">Questo Wi-Fi conta i dati. Se ti va bene, spegni «Scarica solo con Wi-Fi» nell\'app.</string>
+    <string name="amule_engine_notification_sharing_only">Condivido i file in casa</string>
+    <string name="amule_engine_notification_sharing_only_body">Il motore è fermo: i tuoi dispositivi vedono i file finiti.</string>
+    <string name="amule_engine_notification_sharing_only_paused">Condivisione in casa in pausa</string>
+    <string name="amule_engine_notification_sharing_only_paused_body">Riparto quando torni sul Wi-Fi di casa.</string>
+    <string name="amule_engine_notification_playing_on">In riproduzione su %1$s</string>
+    <string name="amule_engine_notification_playing_on_devices">In riproduzione su %1$d dispositivi</string>
+    <string name="amule_engine_notification_playing_file">«%1$s»</string>
+    <string name="amule_engine_notification_playing_line">%1$s: «%2$s»</string>
+    <string name="amule_engine_notification_playing_public">Un tuo dispositivo sta riproducendo un file</string>
+</resources>

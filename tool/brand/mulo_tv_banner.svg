@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The banner of «Mulo. TV» (android:banner, 320 x 180): the Android TV
+  launcher shows it instead of the icon. On Fire TV a sideloaded app shows
+  the icon on a grey card instead (mulo_tv_icon.svg), and the Appstore uses
+  the images of its listing.
+
+  A full-canvas background with mulo_tile.svg's gradient (same colours, same
+  diagonal; no rounded corners, the launcher adds them), the mark on the left
+  (mulo_mark.svg, referenced and not copied) and on the right the name as
+  text, which Android TV's guidelines want in the banner. The dot is in the
+  mark's cyan, as in docs/design/brand/naming_reference.png.
+
+  The text is Plus Jakarta Sans, apps/shared/assets/fonts: tool/brand_icons.sh
+  lets rsvg-convert find it through a fontconfig of its own, and stops if it
+  does not resolve. Everything stays inside a 16 px margin: the launchers
+  round the corners and enlarge the focused banner.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="0.5" stop-color="#1E1B4B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#tile)"/>
+  <!-- The mark's 700 canvas at 136 px: the mark (about 380 x 560 units,
+       centre at 350, 315) comes out 109 px high, centred vertically, and
+       mark plus name leave about 20 px per side. -->
+  <image href="mulo_mark.svg" x="-4" y="29" width="136" height="136"/>
+  <text x="116" y="105" font-family="Plus Jakarta Sans" font-weight="700"
+        font-size="44" fill="#FFFFFF">Mulo<tspan dx="-2" fill="#38BDF8">.</tspan> TV</text>
+</svg>

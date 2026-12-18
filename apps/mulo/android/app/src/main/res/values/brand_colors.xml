@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The colours of the icon's tile, a hand-kept copy of those in
+  tool/brand/mulo_tile.svg, mulo_tv_icon.svg and mulo_tv_banner.svg (and of
+  the reference in docs/design/brand/). No test compares the copies: changing
+  one means changing the others too.
+-->
+<resources>
+    <!-- The top-left and bottom-right corners. -->
+    <color name="brand_tile_edge">#0F172A</color>
+    <!-- The opposite diagonal, halfway through the gradient. -->
+    <color name="brand_tile_center">#1E1B4B</color>
+</resources>

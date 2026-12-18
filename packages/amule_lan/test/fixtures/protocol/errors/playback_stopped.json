@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "body": {
+    "error": {
+      "code": "playback_stopped",
+      "message": "Playback stopped on the phone."
+    }
+  }
+}

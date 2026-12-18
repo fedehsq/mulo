@@ -1,0 +1,26 @@
+name: mulo_workspace
+description: "The pub workspace of the Mulo. repository: the apps in apps/ and the packages in packages/."
+publish_to: 'none'
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+# A pub workspace: the apps in `apps/` and the packages in `packages/` are
+# resolved together, with a single `pubspec.lock` here at the root. This
+# pubspec is neither an app nor a package: it only declares the members. A new
+# member is added here and carries `resolution: workspace` in its pubspec.
+workspace:
+  - apps/mulo
+  - apps/shared
+  - apps/tv
+  - packages/amule_api
+  - packages/amule_engine
+  - packages/amule_player
+  - packages/amule_player_media3
+  - packages/amule_mcp
+  - packages/amule_lan
+  # The examples pub.dev shows next to the packages: in the workspace so the
+  # root's `flutter analyze` and `pub get` cover them with the same lock.
+  - packages/amule_engine/example
+  - packages/amule_player/example
+  - packages/amule_player_media3/example

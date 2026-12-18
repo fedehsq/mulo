@@ -1,0 +1,41 @@
+name: amule_mcp
+description: "MCP server over stdio for amuleapi, the REST + SSE front end of the aMule daemon: lets an AI agent search, download and manage files on a running engine."
+version: 0.1.0
+repository: https://github.com/fedehsq/mulo/tree/main/packages/amule_mcp
+homepage: https://github.com/fedehsq/mulo
+issue_tracker: https://github.com/fedehsq/mulo/issues
+topics:
+  - amule
+  - ed2k
+  - p2p
+  - mcp
+  - ai
+# A desktop executable: it reads the password from the keychain on macOS, from
+# flutter_secure_storage's file on Windows, and elsewhere from AMULE_API_PASSWORD.
+platforms:
+  linux:
+  macos:
+  windows:
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+# A member of the root pub workspace, like the other packages: one
+# `pubspec.lock`, the same versions as the app.
+resolution: workspace
+
+executables:
+  amule_mcp: amule_mcp
+
+dependencies:
+  amule_api: ^0.1.0
+  args: ^2.7.0
+  dart_mcp: ^0.5.2
+  dio: ^5.11.1
+  logger: ^2.7.0
+
+dev_dependencies:
+  # Pure Dart: the suite runs with `dart test`. `any` as in `amule_api`: in the
+  # workspace the version is set by `flutter_test`.
+  test: any
+  fake_async: ^1.3.3

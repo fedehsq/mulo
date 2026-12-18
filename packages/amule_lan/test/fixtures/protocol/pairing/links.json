@@ -1,0 +1,280 @@
+{
+  "description": "parsePairingLink(link, scheme) with scheme 'example', and buildPairingLink (spec 6.2). A rejected link has no reason field on purpose: only the verdict is contract.",
+  "scheme": "example",
+  "parse": [
+    {
+      "description": "single host",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "192.168.1.20"
+        ],
+        "port": 53123,
+        "secret": "55555555555555555555555555555555",
+        "name": "Desktop"
+      }
+    },
+    {
+      "description": "three hosts, name with space and non-ASCII",
+      "link": "example://lan/pair?v=1&h=10.0.0.5,192.168.1.20,172.16.4.1&p=4000&s=55555555555555555555555555555555&n=Living%20room%20PC%20%C3%A9",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "10.0.0.5",
+          "192.168.1.20",
+          "172.16.4.1"
+        ],
+        "port": 4000,
+        "secret": "55555555555555555555555555555555",
+        "name": "Living room PC é"
+      }
+    },
+    {
+      "description": "unknown parameter ignored",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop&x=1",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "192.168.1.20"
+        ],
+        "port": 53123,
+        "secret": "55555555555555555555555555555555",
+        "name": "Desktop"
+      }
+    },
+    {
+      "description": "plus decodes to space",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Living+room",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "192.168.1.20"
+        ],
+        "port": 53123,
+        "secret": "55555555555555555555555555555555",
+        "name": "Living room"
+      }
+    },
+    {
+      "description": "scheme and host case-insensitive",
+      "link": "EXAMPLE://LAN/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "192.168.1.20"
+        ],
+        "port": 53123,
+        "secret": "55555555555555555555555555555555",
+        "name": "Desktop"
+      }
+    },
+    {
+      "description": "parameters in another order",
+      "link": "example://lan/pair?n=Desktop&s=55555555555555555555555555555555&p=53123&h=192.168.1.20&v=1",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "192.168.1.20"
+        ],
+        "port": 53123,
+        "secret": "55555555555555555555555555555555",
+        "name": "Desktop"
+      }
+    },
+    {
+      "description": "six hosts",
+      "link": "example://lan/pair?v=1&h=10.0.0.1,10.0.0.2,10.0.0.3,10.0.0.4,10.0.0.5,10.0.0.6&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "10.0.0.1",
+          "10.0.0.2",
+          "10.0.0.3",
+          "10.0.0.4",
+          "10.0.0.5",
+          "10.0.0.6"
+        ],
+        "port": 53123,
+        "secret": "55555555555555555555555555555555",
+        "name": "Desktop"
+      }
+    },
+    {
+      "description": "name trimmed by sanitizing",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=%20Desktop%20",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "192.168.1.20"
+        ],
+        "port": 53123,
+        "secret": "55555555555555555555555555555555",
+        "name": "Desktop"
+      }
+    },
+    {
+      "description": "port 65535 and 172.31 edge",
+      "link": "example://lan/pair?v=1&h=172.31.255.254&p=65535&s=55555555555555555555555555555555&n=Desktop",
+      "valid": true,
+      "parsed": {
+        "version": 1,
+        "hosts": [
+          "172.31.255.254"
+        ],
+        "port": 65535,
+        "secret": "55555555555555555555555555555555",
+        "name": "Desktop"
+      }
+    },
+    {
+      "description": "duplicate n",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop&n=Other",
+      "valid": false
+    },
+    {
+      "description": "missing n",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555",
+      "valid": false
+    },
+    {
+      "description": "v=2",
+      "link": "example://lan/pair?v=2&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "seven hosts",
+      "link": "example://lan/pair?v=1&h=10.0.0.1,10.0.0.2,10.0.0.3,10.0.0.4,10.0.0.5,10.0.0.6,10.0.0.7&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "uppercase hex secret",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=AAAA5555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "secret too short",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "name empty after sanitizing",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=%20%09",
+      "valid": false
+    },
+    {
+      "description": "public IPv4",
+      "link": "example://lan/pair?v=1&h=8.8.8.8&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "172.32 is not private",
+      "link": "example://lan/pair?v=1&h=172.32.0.1&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "leading zero octet",
+      "link": "example://lan/pair?v=1&h=192.168.01.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "octet over 255",
+      "link": "example://lan/pair?v=1&h=192.168.1.256&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "duplicate host",
+      "link": "example://lan/pair?v=1&h=192.168.1.20,192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "empty host item",
+      "link": "example://lan/pair?v=1&h=192.168.1.20,&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "port 0",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=0&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "port 65536",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=65536&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "port leading zero",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=053123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "wrong host",
+      "link": "example://pair/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "wrong path",
+      "link": "example://lan/pairing?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "trailing slash path",
+      "link": "example://lan/pair/?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "with port in authority",
+      "link": "example://lan:80/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "fragment",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop#x",
+      "valid": false
+    },
+    {
+      "description": "other scheme",
+      "link": "https://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "valid": false
+    },
+    {
+      "description": "bad percent escape",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desk%zztop",
+      "valid": false
+    },
+    {
+      "description": "invalid UTF-8",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=%FF",
+      "valid": false
+    }
+  ],
+  "build": [
+    {
+      "hosts": [
+        "192.168.1.20"
+      ],
+      "port": 53123,
+      "secret": "55555555555555555555555555555555",
+      "name": "Desktop",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop"
+    },
+    {
+      "hosts": [
+        "10.0.0.5",
+        "192.168.1.20"
+      ],
+      "port": 4000,
+      "secret": "55555555555555555555555555555555",
+      "name": "Living room PC é + 1/2",
+      "link": "example://lan/pair?v=1&h=10.0.0.5,192.168.1.20&p=4000&s=55555555555555555555555555555555&n=Living%20room%20PC%20%C3%A9%20%2B%201%2F2"
+    }
+  ]
+}

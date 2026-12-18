@@ -1,0 +1,175 @@
+amule_player
+Copyright (c) 2026 The amule_player authors
+Licensed under the MIT License (see LICENSE).
+
+This package depends on third-party software:
+
+- media_kit, media_kit_video, media_kit_libs_video
+  (https://github.com/media-kit/media-kit)
+  MIT License, Copyright (c) 2021 & onwards Hitesh Kumar Saini.
+
+- The native libraries below. They are not part of this package: they are
+  prebuilt binaries downloaded and bundled by the media_kit_libs_* packages
+  (media_kit_libs_android_video, media_kit_libs_macos_video,
+  media_kit_libs_ios_video, media_kit_libs_windows_video, media_kit_libs_linux)
+  from the media-kit build repositories (libmpv-android-video-build,
+  libmpv-darwin-build, libmpv-win32-video-build), where their build scripts and
+  sources are referenced. An application that ships them must comply with each
+  license; for the LGPL ones that includes allowing the libraries to be
+  replaced.
+
+  The list was read from the built artifacts of the versions the app that
+  ships this package pins (this package declares only ranges): on macOS, the frameworks media_kit_libs_macos_video puts in
+  Contents/Frameworks, one per library; on iOS, the frameworks
+  media_kit_libs_ios_video 1.1.4 puts in the app's Frameworks/, one per
+  library, from the same libmpv-darwin-build release v0.6.0 (its
+  ios-universal-video-default archive), read from the built IPA on
+  2026-12-06: Mpv, Avcodec, Avfilter, Avformat, Avutil, Swresample, Swscale,
+  Ass, Freetype, Fribidi, Harfbuzz, Dav1d, Xml2, Mbedtls, Mbedx509,
+  Mbedcrypto, Uchardet and Png16; on Android, libmpv.so in
+  media_kit_libs_android_video's jars, which links all of them statically
+  into that one file (plus libmediakitandroidhelper.so, media_kit's own, MIT);
+  on Windows, libmpv-2.dll, which links all of them statically into that one
+  DLL (see "Windows" below for how it was read).
+
+  Library      License                             macOS  iOS  Android  Windows
+  -----------  ----------------------------------  -----  ---  -------  -------
+  libmpv       GNU LGPL 2.1 or later (-Dgpl=false)   x     x      x        x
+               https://mpv.io
+               (Windows: v0.36.0-403-g652a1dd907)
+  FFmpeg       GNU LGPL 3.0 or later                 x     x      x        x
+               (--disable-gpl --enable-version3: libavcodec, libavfilter,
+               libavformat, libavutil, libswresample, libswscale; on
+               Windows also libavdevice)
+               https://ffmpeg.org
+  libass       ISC License                           x     x      x        x
+               https://github.com/libass/libass
+  FreeType     FreeType License (FTL)                x     x      x        x
+               Portions of this software are copyright (c) The FreeType
+               Project (https://freetype.org). All rights reserved.
+  FriBidi      GNU LGPL 2.1 or later                 x     x      x        x
+               https://github.com/fribidi/fribidi
+               (Windows: 1.0.13)
+  HarfBuzz     MIT ("Old MIT") License               x     x      x        x
+               https://harfbuzz.github.io
+  dav1d        BSD 2-Clause License                  x     x      x        x
+               https://code.videolan.org/videolan/dav1d
+  libxml2      MIT License                           x     x      x        x
+               https://gitlab.gnome.org/GNOME/libxml2
+  Mbed TLS     Apache License 2.0                    x     x      x        x
+               (libmbedtls, libmbedx509, libmbedcrypto)
+               https://github.com/Mbed-TLS/mbedtls
+  uchardet     Mozilla Public License 1.1            x     x               x
+               (tri-licensed MPL 1.1 / GPL 2.0+ / LGPL 2.1+)
+               https://www.freedesktop.org/wiki/Software/uchardet/
+  libpng       libpng License (PNG Reference         x     x               x
+               Library License v2)
+               http://www.libpng.org/pub/png/libpng.html
+               (Windows: 1.6.41.git)
+  zlib         zlib License                                       x        x
+               https://zlib.net
+               (on macOS and iOS mpv uses the system's libz; Windows: 1.2.13)
+  libjxl       BSD 3-Clause License                                        x
+               https://github.com/libjxl/libjxl
+  libvpl       MIT License                                                 x
+               (Intel oneVPL dispatcher) https://github.com/intel/libvpl
+  libbs2b      MIT License                                                 x
+               https://github.com/alexmarsev/libbs2b
+  libwebp      BSD 3-Clause License                                        x
+               https://github.com/webmproject/libwebp
+  zimg         WTFPL Version 2                                             x
+               https://github.com/sekrit-twc/zimg
+  libsoxr      GNU LGPL 2.1 or later                                       x
+               https://github.com/chirlu/soxr
+  Speex        BSD 3-Clause style (Xiph.Org)                               x
+               https://github.com/xiph/speex
+  libmysofa    BSD 3-Clause License                                        x
+               https://github.com/hoene/libmysofa
+  shaderc      Apache License 2.0                                          x
+               https://github.com/google/shaderc
+  glslang      BSD 3-Clause, BSD 2-Clause, MIT and                         x
+               Apache 2.0, file by file (its LICENSE.txt)
+               https://github.com/KhronosGroup/glslang (13.0.0)
+  SPIRV-Tools  Apache License 2.0                                          x
+               https://github.com/KhronosGroup/SPIRV-Tools
+  SPIRV-Cross  Apache License 2.0                                          x
+               https://github.com/KhronosGroup/SPIRV-Cross
+  Little CMS   MIT License                                                 x
+               (lcms2) https://github.com/mm2/Little-CMS
+  libunibreak  zlib License                                                x
+               https://github.com/adah1972/libunibreak
+  libjpeg-     IJG License and BSD 3-Clause License                        x
+  turbo        (its LICENSE.md)
+               https://libjpeg-turbo.org (3.0.1)
+  libarchive   BSD 2-Clause License, with files under                      x
+               other permissive terms (its COPYING)
+               https://github.com/libarchive/libarchive (3.7.3dev)
+  bzip2        bzip2 License (BSD-style)                                   x
+               https://sourceware.org/bzip2/ (1.0.8)
+  GNU libiconv GNU LGPL (which version of it                               x
+               not found in the binary)
+               https://www.gnu.org/software/libiconv/
+  MuJS         ISC License                                                 x
+               https://mujs.com
+  nv-codec-    MIT License (headers, compiled in)                          x
+  headers      https://github.com/FFmpeg/nv-codec-headers
+  AMF headers  MIT License (headers, compiled in)                          x
+               https://github.com/GPUOpen-LibrariesAndSDKs/AMF
+
+  Windows: media_kit_libs_windows_video 1.0.11 (its windows/CMakeLists.txt)
+  bundles seven DLLs next to the executable. libmpv-2.dll comes from
+  libmpv-win32-video-build's release 2023-09-24
+  (mpv-dev-x86_64-20230924-git-652a1dd.7z, MD5 as the CMake file pins it).
+  The build recipe of that release can no longer be read: the release tag
+  points at a commit that only bumps a version file, the repository's master
+  was rebased after it, and the media-kit changes visible there (an LGPL
+  configuration of mpv and FFmpeg) date from 2024-02, so they describe a
+  later build, not this one. The table's Windows column was therefore read
+  on 2026-11-28 from the DLL itself: FFmpeg's configure line, mpv's
+  configuration and its "List of enabled features", the version and
+  copyright strings, and the import table (system DLLs only: nothing else is
+  loaded at link time). The archive carries no licence files. Each licence
+  was read from the library's own repository (the URL in the table). The
+  LGPL code is all inside libmpv-2.dll, a separate file next to the
+  executable, which is what allows it to be replaced.
+  Not verified, and not in the table: liblzma (XZ Utils, public domain at
+  the time; a "5.5.0alpha" string and libarchive's LZMA messages suggest it
+  is linked, but nothing names it), and libjxl's own dependencies, Highway
+  (Apache 2.0) and Brotli (MIT), of which the binary shows no trace; library
+  versions not given in the table were not found in the binary. FFmpeg's
+  configure line also names the AMF, CUDA/NVDEC/NVENC and D3D11VA/DXVA2
+  interfaces: the drivers behind them are the system's, loaded at run time,
+  and are not shipped.
+
+  The other six come from flutter-windows-ANGLE-OpenGL-ES v1.0.1
+  (ANGLE.7z, MD5 as pinned), built by that repository's author, with no
+  licence files in the archive and no build recipe published. Read on
+  2026-11-28 from their version resources:
+
+  DLL                 What                         License
+  ------------------  ---------------------------  ------------------------
+  libEGL.dll,         ANGLE 2.1.18844,             BSD 3-Clause License
+  libGLESv2.dll       git 2693b03eba82             https://github.com/google/angle
+  vk_swiftshader.dll  SwiftShader Vulkan 5.0.0     Apache License 2.0
+                                                   https://github.com/google/swiftshader
+  vulkan-1.dll        Vulkan Loader ("Dev Build",  Apache License 2.0 (a few
+                      version not given)           files more permissive)
+                                                   https://github.com/KhronosGroup/Vulkan-Loader
+  zlib.dll            zlib 1.2.12                  zlib License
+  d3dcompiler_47.dll  Microsoft Direct3D HLSL      Microsoft's terms, see
+                      Compiler for Redistribution  below
+                      10.0.20348.1, signed by
+                      Microsoft
+
+  Not verified: the third-party code ANGLE and SwiftShader build in (their
+  third_party/ trees; SwiftShader's Subzero JIT is in vk_swiftshader.dll)
+  has not been listed. d3dcompiler_47.dll is the copy Microsoft's Windows
+  SDK ships in Redist\D3D for application-local deployment with desktop
+  apps (as described by Microsoft's Chuck Walbourn,
+  https://walbourn.github.io/hlsl-fxc-and-d3dcompile/); the Windows SDK
+  licence terms that grant that redistribution were not read. zlib.dll
+  imports Microsoft's debug C runtime (VCRUNTIME140D.dll, ucrtbased.dll),
+  which is not on an ordinary PC and is not Microsoft redistributable; no
+  other shipped DLL imports or names zlib.dll, so it is loaded by nothing.
+  An app can leave it out of what it distributes: the app this package was
+  extracted from deletes it from its Windows release zip.

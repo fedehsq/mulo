@@ -1,0 +1,167 @@
+{
+  "description": "decidePairingOffer(parsePairingLink(link,'example'), facts) (spec 6.3). Rows of the spec's table are checked top to bottom.",
+  "cases": [
+    {
+      "description": "ready on a known network",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.1.0/24",
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "ready",
+        "host": "192.168.1.20",
+        "unknownNetworkWarning": false
+      }
+    },
+    {
+      "description": "ready on an unknown network warns",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.1.0/24",
+        "onKnownNetwork": false,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "ready",
+        "host": "192.168.1.20",
+        "unknownNetworkWarning": true
+      }
+    },
+    {
+      "description": "invalid link",
+      "link": "example://lan/pair?v=2&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.1.0/24",
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "invalid"
+      }
+    },
+    {
+      "description": "unavailable wins over everything else",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": false,
+        "enabled": false,
+        "wifiPrefix": null,
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "unavailable"
+      }
+    },
+    {
+      "description": "sharing off",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": false,
+        "wifiPrefix": "192.168.1.0/24",
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "sharingOff"
+      }
+    },
+    {
+      "description": "service stopped",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.1.0/24",
+        "onKnownNetwork": true,
+        "blocking": "serviceStopped"
+      },
+      "expected": {
+        "outcome": "serviceStopped"
+      }
+    },
+    {
+      "description": "bind failed",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.1.0/24",
+        "onKnownNetwork": true,
+        "blocking": "bindFailed"
+      },
+      "expected": {
+        "outcome": "bindFailed"
+      }
+    },
+    {
+      "description": "no wifi",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": null,
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "noWifi"
+      }
+    },
+    {
+      "description": "not same network",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.0.0/24",
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "notSameNetwork"
+      }
+    },
+    {
+      "description": "first host inside the prefix, in link order",
+      "link": "example://lan/pair?v=1&h=10.0.0.5,192.168.1.20,192.168.1.21&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.1.0/24",
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "ready",
+        "host": "192.168.1.20",
+        "unknownNetworkWarning": false
+      }
+    },
+    {
+      "description": "wider prefix",
+      "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+      "facts": {
+        "available": true,
+        "enabled": true,
+        "wifiPrefix": "192.168.0.0/16",
+        "onKnownNetwork": true,
+        "blocking": null
+      },
+      "expected": {
+        "outcome": "ready",
+        "host": "192.168.1.20",
+        "unknownNetworkWarning": false
+      }
+    }
+  ]
+}

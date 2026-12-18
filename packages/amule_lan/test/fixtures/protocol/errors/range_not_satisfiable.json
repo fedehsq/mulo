@@ -1,0 +1,9 @@
+{
+  "status": 416,
+  "body": {
+    "error": {
+      "code": "range_not_satisfiable",
+      "message": "Range not satisfiable."
+    }
+  }
+}

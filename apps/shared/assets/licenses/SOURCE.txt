@@ -1,0 +1,73 @@
+Where to get the source code
+
+Mulo. is free software, licensed under the GNU General Public License,
+version 3 (texts/GPL-3.0.txt). Its complete source code, including the
+scripts that build the Android APKs, the macOS DMG, the Windows zip and
+installer and the iPhone IPA, is published at https://github.com/fedehsq/mulo; each release is
+built from the tag app-v<version> of that repository.
+
+aMule (amuled and amuleapi), GNU GPL 2.0 or later (amule/LICENSE.md). The
+binaries are those of the aMule release 3.2.0
+(https://github.com/amule-org/amule/releases/tag/3.2.0), whose source is at
+https://github.com/amule-org/amule/tree/3.2.0. On macOS and Windows they are
+shipped unchanged. On Android the build modifies them so that they run under
+the system call filter of Android apps (accept() redirected to accept4, the
+blocked system calls made to fail); the code making that change is
+patchSeccomp in packages/amule_engine/android/build.gradle.kts, in this app's
+repository. The libraries aMule's binaries carry keep their own licences
+(amule/THIRDPARTY.md; for Android, amule/android/; the macOS and Windows
+builds carry the files of their own aMule release next to the engine).
+
+On iOS there is no aMule release to ship: amuled and amuleapi are built by
+this app's repository from aMule's source release 3.2.0
+(aMule-3.2.0-src.tar.gz, at the address above), with a set of patches, and
+linked statically with wxWidgets 3.3.4 (wxWindows Library Licence,
+amule/ios/wxwidgets/; its builtin PCRE2, amule/ios/pcre2/), Crypto++ 8.9.0 (amule/ios/cryptopp/) and the Boost
+1.92 headers (amule/ios/boost/), as AmuleDaemon.framework and
+AmuleApi.framework. Their complete corresponding source is published next to
+them, in the same release of https://github.com/fedehsq/mulo (tagged
+amule-ios-<aMule version>-<revision>), as
+aMule-<aMule version>-ios-<revision>-src.tar.gz: the four upstream archives
+unchanged, the patches (packages/amule_engine/tool/ios_patches/) and the
+build script (packages/amule_engine/tool/engine_ios.sh).
+
+The video preview's native libraries (libmpv, FFmpeg and the libraries they
+link, player/NOTICE) are prebuilt by the media-kit project, unchanged by this
+app:
+
+- Android: libmpv-android-video-build, release v1.1.7
+  (https://github.com/media-kit/libmpv-android-video-build/releases/tag/v1.1.7)
+- macOS: libmpv-darwin-build, release v0.6.0
+  (https://github.com/media-kit/libmpv-darwin-build/releases/tag/v0.6.0)
+- iOS: libmpv-darwin-build, release v0.6.0, its
+  ios-universal-video-default archive
+  (https://github.com/media-kit/libmpv-darwin-build/releases/tag/v0.6.0)
+- Windows: libmpv-win32-video-build, release 2023-09-24
+  (https://github.com/media-kit/libmpv-win32-video-build/releases/tag/2023-09-24),
+  mpv v0.36.0-403-g652a1dd907; and ANGLE, SwiftShader and the Vulkan Loader
+  from flutter-windows-ANGLE-OpenGL-ES v1.0.1
+  (https://github.com/alexmercerind/flutter-windows-ANGLE-OpenGL-ES/releases/tag/v1.0.1)
+
+Their build scripts are in those repositories, and the sources of mpv
+(https://github.com/mpv-player/mpv) and FFmpeg (https://ffmpeg.org/download.html)
+and of each library at the addresses in player/NOTICE.
+
+The LGPL libraries are not linked into the app's executable: they are
+separate shared libraries, which can be replaced with a compatible build of
+the same library.
+
+- Android: lib/arm64-v8a/libmpv.so inside the APK (on the TV APK also
+  lib/armeabi-v7a/libmpv.so). Replacing it means re-signing the APK.
+- macOS: the frameworks in Mulo.app/Contents/Frameworks (Mpv.framework,
+  Avcodec.framework and the others). Replacing one invalidates the app's
+  signature, which can be redone ad hoc (codesign --force --deep --sign -).
+- iOS: the frameworks in Mulo.app/Frameworks (Mpv.framework,
+  Avcodec.framework and the others), inside the IPA. Replacing one is done
+  before the app is signed, as the unsigned IPA of each release is signed
+  anyway by whoever installs it.
+- Windows: libmpv-2.dll, next to Mulo.exe.
+
+Not settled: the GPL and LGPL ask whoever distributes the binaries to make
+the corresponding source available. This file points to the sources the
+binaries were built from, published by their own projects, rather than to
+copies kept with the app's releases.

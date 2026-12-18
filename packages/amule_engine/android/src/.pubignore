@@ -1,0 +1,6 @@
+# The Kotlin suite reads the home sharing protocol fixtures from the sibling
+# package amule_lan (build.gradle.kts), which exists only in the source
+# repository: published, it could not run, so it is not published.
+# A .pubignore replaces .gitignore for this folder in pub's selection; this
+# folder has no .gitignore, so nothing else needs repeating here.
+/test/

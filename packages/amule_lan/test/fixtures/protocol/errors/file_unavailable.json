@@ -1,0 +1,9 @@
+{
+  "status": 503,
+  "body": {
+    "error": {
+      "code": "file_unavailable",
+      "message": "File cannot be read."
+    }
+  }
+}

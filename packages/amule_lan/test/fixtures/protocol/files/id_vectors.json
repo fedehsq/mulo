@@ -1,0 +1,25 @@
+{
+  "description": "id = first 32 hex of SHA-256('amule-lan-file-v1\\n' + signature) (spec 9.1). signature = exportSignature(name, length, lastModified) = name:length:lastModified.",
+  "cases": [
+    {
+      "signature": "Film.mkv:1048576:1763251200000",
+      "id": "1870a8574271178938d92ccf4636f5a7"
+    },
+    {
+      "signature": ".hidden song.mp3:5242880:1763164800000",
+      "id": "60f880101f5cfcdda68be53790ce3112"
+    },
+    {
+      "signature": "a:b:c.mkv:10:1",
+      "id": "87624827d7ec380f65a3f1d5bcf8ac83"
+    },
+    {
+      "signature": "Café\tnoir.flac:123:1700000000000",
+      "id": "df04bd5ef749a4497cd5acb9327d7f9e"
+    },
+    {
+      "signature": "Film.mkv:1048576:1763251200001",
+      "id": "9632b99adc70edc0b031165f79123332"
+    }
+  ]
+}

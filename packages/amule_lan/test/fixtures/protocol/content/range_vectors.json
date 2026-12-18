@@ -1,0 +1,180 @@
+{
+  "description": "Range header value (null: no header) on a file of sizeBytes -> status, Content-Range, Content-Length (spec 9). On 416 contentLength is that of the error body, not given here. Whitespace in the regex is ECMAScript \\s restricted to ISO-8859-1: TAB LF VT FF CR SP NBSP. Digits are ASCII only.",
+  "sizeBytes": 1000,
+  "cases": [
+    {
+      "range": null,
+      "status": 200,
+      "contentRange": null,
+      "contentLength": 1000
+    },
+    {
+      "range": "bytes=0-99",
+      "status": 206,
+      "contentRange": "bytes 0-99/1000",
+      "contentLength": 100
+    },
+    {
+      "range": "bytes=0-0",
+      "status": 206,
+      "contentRange": "bytes 0-0/1000",
+      "contentLength": 1
+    },
+    {
+      "range": "bytes=500-",
+      "status": 206,
+      "contentRange": "bytes 500-999/1000",
+      "contentLength": 500
+    },
+    {
+      "range": "bytes=-100",
+      "status": 206,
+      "contentRange": "bytes 900-999/1000",
+      "contentLength": 100
+    },
+    {
+      "range": "bytes=-2000",
+      "status": 206,
+      "contentRange": "bytes 0-999/1000",
+      "contentLength": 1000
+    },
+    {
+      "range": "bytes=999-",
+      "status": 206,
+      "contentRange": "bytes 999-999/1000",
+      "contentLength": 1
+    },
+    {
+      "range": "bytes=0-5000",
+      "status": 206,
+      "contentRange": "bytes 0-999/1000",
+      "contentLength": 1000
+    },
+    {
+      "range": " bytes = 10 - 19 ",
+      "status": 206,
+      "contentRange": "bytes 10-19/1000",
+      "contentLength": 10
+    },
+    {
+      "range": "bytes= 10-19",
+      "status": 206,
+      "contentRange": "bytes 10-19/1000",
+      "contentLength": 10
+    },
+    {
+      "range": "bytes=1000-",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=1000-1001",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=-0",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=-",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=5-3",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "Bytes=0-99",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "BYTES=0-99",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=0-99,200-299",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "items=0-99",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes 0-99",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=abc",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=9223372036854775807-",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=9223372036854775808-",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=0-9223372036854775808",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=-9223372036854775808",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=0x10-20",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=+5-10",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    },
+    {
+      "range": "bytes=١-٩",
+      "status": 416,
+      "contentRange": "bytes */1000",
+      "contentLength": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext to the loopback proxy only. Media3's HTTP stack asks the platform before a
+     plain-HTTP request, and refused `http://127.0.0.1` without this (`Source error`, the plan's
+     section 2); everything else stays refused, so a redirect to another host over `http` is
+     refused by the platform (over `https`, by Media3, which follows no cross-protocol redirect).
+     It binds the client libraries that ask the platform; not servers (the pairing listener) and
+     not native sockets (mpv's). The phones are reached over pinned TLS. Guarded. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false"/>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

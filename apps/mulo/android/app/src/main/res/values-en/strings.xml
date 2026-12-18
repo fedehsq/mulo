@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amule_engine_notification_stop">Stop</string>
+    <string name="amule_engine_notification_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="amule_engine_notification_metered_wifi">Downloads paused</string>
+    <string name="amule_engine_channel_name">Background activity</string>
+    <string name="amule_engine_channel_description">Tells you what I\'m doing while the app is closed</string>
+    <string name="amule_engine_file_ready_channel_name">Files ready</string>
+    <string name="amule_engine_file_ready_channel_description">I\'ll tell you when a downloaded file is ready to open</string>
+    <string name="amule_engine_file_ready_title_open">Your file is ready. Tap to open it</string>
+    <string name="amule_engine_file_ready_title">Your file is ready</string>
+    <string name="amule_engine_notification_engine_stopped">Engine stopped</string>
+    <string name="amule_engine_notification_sharing_on">Also sharing your files at home.</string>
+    <string name="amule_engine_notification_sharing_paused">Home sharing paused.</string>
+    <string name="amule_engine_notification_stop_sharing">Stop sharing</string>
+    <string name="amule_engine_notification_starting">Starting the engine</string>
+    <string name="amule_engine_notification_starting_body">You can search and download in a moment.</string>
+    <string name="amule_engine_notification_ready">Ready to download</string>
+    <string name="amule_engine_notification_ready_body">Nothing downloading right now.</string>
+    <string name="amule_engine_notification_downloading">Downloading: %1$d</string>
+    <string name="amule_engine_notification_speeds">↓ %1$s/s · ↑ %2$s/s</string>
+    <string name="amule_engine_notification_waiting_wifi_body">You\'re on mobile data: downloads resume by themselves on Wi-Fi.</string>
+    <string name="amule_engine_notification_metered_wifi_body">This Wi-Fi counts data. If that\'s fine, turn off \"Download on Wi-Fi only\" in the app.</string>
+    <string name="amule_engine_notification_sharing_only">Sharing your files at home</string>
+    <string name="amule_engine_notification_sharing_only_body">The engine is stopped: your devices can see your finished files.</string>
+    <string name="amule_engine_notification_sharing_only_paused">Home sharing paused</string>
+    <string name="amule_engine_notification_sharing_only_paused_body">I\'ll carry on when you\'re back on your home Wi-Fi.</string>
+    <string name="amule_engine_notification_playing_on">Playing on %1$s</string>
+    <string name="amule_engine_notification_playing_on_devices">Playing on %1$d devices</string>
+    <string name="amule_engine_notification_playing_file">“%1$s”</string>
+    <string name="amule_engine_notification_playing_line">%1$s: “%2$s”</string>
+    <string name="amule_engine_notification_playing_public">One of your devices is playing a file</string>
+</resources>

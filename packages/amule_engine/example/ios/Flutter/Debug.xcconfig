@@ -1,0 +1,5 @@
+#include "Generated.xcconfig"
+
+// The engine's frameworks have an arm64 Simulator slice only: no x86_64
+// Simulator (amule_engine's README, iOS).
+EXCLUDED_ARCHS[sdk=iphonesimulator*]=x86_64

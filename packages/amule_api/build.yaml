@@ -1,0 +1,26 @@
+# The package's generators: retrofit for the client, json_serializable for the
+# DTOs. Regenerate from here:
+#   dart run build_runner build --delete-conflicting-outputs
+#
+# `lib/src/api/` holds two hand-written sources (amuleapi has no OpenAPI spec
+# to generate them from), and only their `*.g.dart` is generated.
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # An absent field does not go out as an explicit `null`.
+          #
+          # A `"field": null` in a request is the client saying something the
+          # contract may not have given it the words to say, and against a
+          # gateway that validates requests it is a 400.
+          #
+          # This line said it would be reviewed when the first PATCH arrived,
+          # because with a PATCH "null" and "absent" can mean two different
+          # things. Two arrived, in `lib/src/api/amule_api_client.dart`
+          # (`/api/v1/downloads/{hash}` and `/api/v1/preferences`), and the
+          # review confirms the choice: for amuleapi they are partial updates,
+          # where an absent field means "leave it alone" and no field is reset
+          # by sending null. Omitting nulls is therefore the right semantics,
+          # not just the most prudent one.
+          include_if_null: false

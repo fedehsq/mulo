@@ -1,0 +1,28 @@
+name: amule_engine_example
+description: "Starts the aMule engine with amule_engine and shows its state."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+# A member of the root workspace: it resolves with the local plugin and the
+# same `pubspec.lock`. Outside the repository (from the pub cache) remove this
+# line.
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  amule_engine:
+    path: ..
+  # The engine state models (`EngineStatus`, `SyncedValue`).
+  amule_api: ^0.1.0
+  dio: ^5.11.1
+  material_ui: ^1.2.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

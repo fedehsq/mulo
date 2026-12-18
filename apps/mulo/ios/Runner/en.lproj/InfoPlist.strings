@@ -1,0 +1,9 @@
+/*
+  The Info.plist keys a person reads: today the reason for the local network
+  permission, which iOS shows the first time the engine asks the router to
+  open its ports, or home sharing announces the phone. The Italian twin is it.lproj/InfoPlist.strings; the value in
+  Info.plist is the Italian, the development region.
+*/
+
+/* Why the app asks for the local network */
+"NSLocalNetworkUsageDescription" = "The engine asks your router to open its ports (NAT-PMP, PCP), for faster downloads; and home sharing shows your finished files to your devices.";

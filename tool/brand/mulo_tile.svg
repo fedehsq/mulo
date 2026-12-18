@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The whole icon: the tile, and the mark on it (mulo_mark.svg).
+
+  The tile's two colours have other, hand-kept copies: on the Android side,
+  apps/mulo/android/app/src/main/res/values/brand_colors.xml (the adaptive
+  icon's background), and the gradients of mulo_tv_icon.svg and
+  mulo_tv_banner.svg (the TV's icon and banner). Changing them here means
+  changing them there too.
+    tileEdge   #0F172A  the top-left and bottom-right corners
+    tileCenter #1E1B4B  the opposite diagonal, halfway through the gradient
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" width="700" height="700">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="0.5" stop-color="#1E1B4B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="700" rx="160" fill="url(#tile)"/>
+  <image href="mulo_mark.svg" x="0" y="0" width="700" height="700"/>
+</svg>

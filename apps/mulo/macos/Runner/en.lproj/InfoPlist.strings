@@ -1,0 +1,9 @@
+/*
+  The Info.plist keys a person reads: today the reason for the local network
+  permission, which macOS shows the first time the app looks for the phone.
+  The Italian twin is it.lproj/InfoPlist.strings; the value in Info.plist is
+  the Italian, the development region.
+*/
+
+/* Why the app asks for the local network */
+"NSLocalNetworkUsageDescription" = "The app looks for your phone on your home network, to show and play here the files it finished downloading.";

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The icon of «Mulo. TV» (android:icon, the mipmaps' legacy icon).
+
+  On Fire TV (Fire OS, API 30) a sideloaded app does not show the banner: its
+  card in the launcher is the icon, scaled up in the middle of a grey 16:9
+  card (seen on the owner's TV, 2026-11-17). mulo_tile.svg's tile, with its
+  rounded transparent corners, read there as a small tile on grey. So here
+  the gradient reaches the edges, with no corners: if needed, the launcher
+  adds them. The iPhone's icon is this one too (tool/brand_icons.sh): iOS
+  draws its own mask, and transparent corners would come out black.
+
+  A background with mulo_tile.svg's gradient (same colours, same diagonal),
+  the mark referenced from mulo_mark.svg and not copied. The mark sits in the
+  700 canvas at about 380 x 569 units, centre at 349.5, 312: here it is
+  scaled by 1.05 and centred, leaving a margin of about 7% above and below
+  (the glow a little less), instead of the tile's 28 above and 104 below.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" width="700" height="700">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="0.5" stop-color="#1E1B4B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="700" fill="url(#tile)"/>
+  <image href="mulo_mark.svg" x="-17" y="22" width="735" height="735"/>
+</svg>

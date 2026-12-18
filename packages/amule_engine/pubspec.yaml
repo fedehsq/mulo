@@ -1,0 +1,67 @@
+name: amule_engine
+description: "Flutter plugin that runs the aMule P2P engine (amuled + amuleapi): a foreground service on Android, two threads inside the app on iOS, a sidecar process on macOS and Windows, wired to amule_api."
+version: 0.1.0
+repository: https://github.com/fedehsq/mulo/tree/main/packages/amule_engine
+homepage: https://github.com/fedehsq/mulo
+issue_tracker: https://github.com/fedehsq/mulo/issues
+topics:
+  - amule
+  - emule
+  - ed2k
+  - kademlia
+  - p2p
+# The desktop is pure Dart and does not appear in `flutter.plugin.platforms`,
+# below: it has to be declared here. Linux is planned but not built yet.
+platforms:
+  android:
+  ios:
+  macos:
+  windows:
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+# A member of the root pub workspace, like `amule_api`: one `pubspec.lock`,
+# the same versions as the app.
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The engine client: the default ports (`AmuleEndpoints`), the services
+  # `AmuleEngine.start` wires, the silent logger.
+  # A hosted constraint and not a path: pub.dev does not accept path
+  # dependencies, and inside the workspace pub still resolves the name to the
+  # local member, as long as its version satisfies the constraint.
+  amule_api: ^0.1.0
+  dio: ^5.11.1
+  # The desktop engine's per-install secrets.
+  flutter_secure_storage: ^11.1.0
+  logger: ^2.7.0
+  # Imported by pigeon's output (`src/bridges/engine_bridge.g.dart`).
+  meta: ^1.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # For timer-driven code: time is moved, not waited for.
+  fake_async: ^1.3.3
+  # The bridge to the foreground service: the schema is in pigeons/.
+  pigeon: ^27.3.1
+
+# A plugin for Android and iOS: the desktop has no native code, and the Dart
+# implementation is chosen by a question about the platform in
+# `AmuleEngine.start`. Declaring macos/linux/windows with a `dartPluginClass`
+# would need a registration nobody uses. iOS is a Swift package
+# (ios/amule_engine/Package.swift): the engine comes in as two SwiftPM binary
+# targets, downloaded and checked by SwiftPM, never shipped in the plugin.
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: amule.engine
+        pluginClass: AmuleEnginePlugin
+      ios:
+        pluginClass: AmuleEnginePlugin

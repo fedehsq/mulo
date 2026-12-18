@@ -1,0 +1,15 @@
+/*
+  The macOS runner's texts that are not in the app's menu: the menu bar item,
+  the notifications and the folder picker. The Italian twin is
+  it.lproj/Localizable.strings.
+*/
+
+/* The menu bar */
+"statusMenu.showWindow" = "Show Window";
+"statusMenu.quit" = "Quit";
+
+/* A finished file's notification: the body is the file name */
+"notification.downloadFinished.title" = "Your file is ready";
+
+/* The copies folder picker: the button that confirms */
+"folderPanel.prompt" = "Choose";

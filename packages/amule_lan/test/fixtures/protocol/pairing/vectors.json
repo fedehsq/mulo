@@ -1,0 +1,30 @@
+{
+  "description": "Worked example of spec section 6.6. certificateDer is a 32-byte stand-in, not a real certificate.",
+  "certificateDerHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "fingerprint": "ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9",
+  "secretHex": "55555555555555555555555555555555",
+  "scheme": "example",
+  "link": "example://lan/pair?v=1&h=192.168.1.20&p=53123&s=55555555555555555555555555555555&n=Desktop",
+  "announce": {
+    "host": "192.168.1.30",
+    "port": 4714,
+    "fingerprint": "ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9",
+    "name": "Phone",
+    "macInput": "amule-lan-announce-v1\n192.168.1.30\n4714\nae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\nPhone",
+    "mac": "872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9"
+  },
+  "announceNonAscii": {
+    "host": "10.0.0.7",
+    "port": 4714,
+    "fingerprint": "ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9",
+    "name": "Téléphone ☎",
+    "macInput": "amule-lan-announce-v1\n10.0.0.7\n4714\nae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\nTéléphone ☎",
+    "mac": "4b661ef786e0282474b8c2839d2aa24d21f8c77d0281a6349d5e5f81b7551f68"
+  },
+  "claim": {
+    "proofInput": "amule-lan-claim-v1\nae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9",
+    "proof": "f36901195528345f62b9f97bccacffe55f30423c0f9576a397c40d2fd8930cba"
+  },
+  "token": "4444444444444444444444444444444444444444444444444444444444444444",
+  "tokenSha256": "f435f2420b50c70ec80865cf8e20b169874165fb8576b48633caf2a8176d2e4a"
+}

@@ -1,0 +1,403 @@
+{
+  "cases": [
+    {
+      "name": "nothing to download",
+      "body": {
+        "downloads": []
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "downloading a file nobody has",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000001",
+            "name": "file1.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "downloading",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "waiting, every source unavailable",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000002",
+            "name": "file2.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "waiting",
+            "sources": {
+              "total": 3,
+              "transferring": 0,
+              "unavailable": 3
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "waiting, one source available",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000003",
+            "name": "file3.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "waiting",
+            "sources": {
+              "total": 3,
+              "transferring": 0,
+              "unavailable": 2
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": true
+    },
+    {
+      "name": "downloading, bytes arriving",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000004",
+            "name": "file4.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 1,
+            "status": "downloading",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": true
+    },
+    {
+      "name": "downloading, a source transferring",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000005",
+            "name": "file5.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "downloading",
+            "sources": {
+              "total": 0,
+              "transferring": 1,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": true
+    },
+    {
+      "name": "hashing",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000006",
+            "name": "file6.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "hashing",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": true
+    },
+    {
+      "name": "allocating",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000007",
+            "name": "file7.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "allocating",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": true
+    },
+    {
+      "name": "completing",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000008",
+            "name": "file8.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "completing",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": true
+    },
+    {
+      "name": "paused, whatever its sources say",
+      "body": {
+        "downloads": [
+          {
+            "hash": "00000000000000000000000000000009",
+            "name": "file9.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 9,
+            "status": "paused",
+            "sources": {
+              "total": 5,
+              "transferring": 2,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "stopped",
+      "body": {
+        "downloads": [
+          {
+            "hash": "0000000000000000000000000000000a",
+            "name": "file10.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 9,
+            "status": "stopped",
+            "sources": {
+              "total": 5,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "completed",
+      "body": {
+        "downloads": [
+          {
+            "hash": "0000000000000000000000000000000b",
+            "name": "file11.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "completed",
+            "sources": {
+              "total": 5,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "erroneous",
+      "body": {
+        "downloads": [
+          {
+            "hash": "0000000000000000000000000000000c",
+            "name": "file12.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "erroneous",
+            "sources": {
+              "total": 5,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "insufficient_disk",
+      "body": {
+        "downloads": [
+          {
+            "hash": "0000000000000000000000000000000d",
+            "name": "file13.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "insufficient_disk",
+            "sources": {
+              "total": 5,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "a status not known",
+      "body": {
+        "downloads": [
+          {
+            "hash": "0000000000000000000000000000000e",
+            "name": "file14.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 9,
+            "status": "new",
+            "sources": {
+              "total": 5,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": false
+    },
+    {
+      "name": "one worth it among others that are not",
+      "body": {
+        "downloads": [
+          {
+            "hash": "0000000000000000000000000000000f",
+            "name": "file15.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "paused",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          },
+          {
+            "hash": "00000000000000000000000000000010",
+            "name": "file16.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "completed",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          },
+          {
+            "hash": "00000000000000000000000000000011",
+            "name": "file17.iso",
+            "size_bytes": 1000,
+            "completed_bytes": 10,
+            "speed_bytes_per_second": 0,
+            "status": "hashing",
+            "sources": {
+              "total": 0,
+              "transferring": 0,
+              "unavailable": 0
+            },
+            "progress": {
+              "percent": 1.0
+            }
+          }
+        ]
+      },
+      "worth_keeping_alive": true
+    }
+  ]
+}

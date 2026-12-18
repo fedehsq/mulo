@@ -1,0 +1,552 @@
+# The app's release. It starts from an `app-v<version>` tag (app-v1.0.0) and
+# prepares a draft GitHub release with seven files:
+#
+#   android        the phone's APK, arm64, signed with the release key
+#   tv             the TV's APK, signed with its own key
+#   macos          the DMG, signed ad hoc (no Developer ID, no notarization)
+#   windows        the installer (Inno Setup, per-user, unsigned) and the
+#                  zip of the build folder, portable
+#   ios            the iPhone's IPA, unsigned (SideStore or AltStore sign it
+#                  with the person's own Apple ID), and sidestore-source.json,
+#                  the SideStore/AltStore source that points at it
+#
+# The `app-` prefix is because the packages, once on pub.dev, will have their
+# own tags (`amule_api-v0.1.0` and the like): a `v*` tag here would catch them
+# all. The release stays a draft: a person publishes it, after looking at it.
+#
+# Flutter is the one in `.fvmrc`, as in ci.yml.
+name: Release
+
+on:
+  push:
+    tags: ["app-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # The tag's version must be that of apps/mulo/pubspec.yaml and of
+  # apps/tv/pubspec.yaml (without the +build): an app calling itself 1.0.0
+  # inside a file named 1.1.0 is worse than a failed run, and the TV's APK takes
+  # its name from the tag like the others. Both must have the +build: it is
+  # Android's versionCode, which must grow from one release to the next for an
+  # APK to install over the previous one, and without it Flutter would leave it
+  # at a fixed value.
+  version:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - id: version
+        run: |
+          tag="${GITHUB_REF_NAME#app-v}"
+          for file in apps/mulo/pubspec.yaml apps/tv/pubspec.yaml; do
+            full="$(sed -n 's/^version: *\([^ #]*\).*/\1/p' "$file")"
+            if [[ "$full" != *+* || -z "${full#*+}" ]]; then
+              echo "::error::$file has no +build in its version ($full)"
+              exit 1
+            fi
+            if [[ "$tag" != "${full%%+*}" ]]; then
+              echo "::error::the tag says $tag, $file says ${full%%+*}"
+              exit 1
+            fi
+          done
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+
+  android:
+    needs: version
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      # The same space freed as in ci.yml, android-build: without it, the
+      # runner's disk runs out.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL \
+            /usr/share/swift /usr/local/julia* /usr/local/share/powershell \
+            /opt/az /opt/microsoft
+          df -h /
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # The keystore and key.properties from the secrets, in the job's temporary
+      # folder. No `set -x` and no echo: GitHub masks secrets in the log, but
+      # better not to put them there. A missing secret is reported here, by
+      # name; otherwise checkReleaseSigning would report it, less clearly.
+      - name: Release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PHONE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PHONE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PHONE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PHONE_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::missing secret PHONE_$name"
+              exit 1
+            fi
+          done
+          jks="$RUNNER_TEMP/phone-release.jks"
+          base64 -d <<<"$KEYSTORE_BASE64" > "$jks"
+          # Backslashes doubled: key.properties is read with
+          # java.util.Properties, for which `\` is an escape.
+          {
+            printf 'storePassword=%s\n' "${KEYSTORE_PASSWORD//\\/\\\\}"
+            printf 'keyPassword=%s\n' "${KEY_PASSWORD//\\/\\\\}"
+            printf 'keyAlias=%s\n' "${KEY_ALIAS//\\/\\\\}"
+            printf 'storeFile=%s\n' "${jks//\\/\\\\}"
+          } > apps/mulo/android/key.properties
+
+      - run: flutter pub get --enforce-lockfile
+
+      # arm64 only, like its abiFilters (ci.yml, android-build).
+      - run: flutter build apk --release --target-platform android-arm64
+        working-directory: apps/mulo
+
+      # An APK without the engine installs and then has nothing to start.
+      - name: Check engine binaries in the APK
+        run: |
+          apk=apps/mulo/build/app/outputs/flutter-apk/app-release.apk
+          listing="$(unzip -l "$apk")"
+          for lib in libamuled.so libamuleapi.so; do
+            if ! grep -q "lib/arm64-v8a/$lib\$" <<<"$listing"; then
+              echo "::error::lib/arm64-v8a/$lib missing from $apk"
+              exit 1
+            fi
+          done
+          mkdir -p dist
+          cp "$apk" "dist/Mulo-$VERSION-android-arm64.apk"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android
+          path: dist/
+          if-no-files-found: error
+
+  tv:
+    needs: version
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      # No engine here, but Gradle, AGP, the NDK and media_kit's libmpv jars
+      # yes: the same space freed as for the phone.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL \
+            /usr/share/swift /usr/local/julia* /usr/local/share/powershell \
+            /opt/az /opt/microsoft
+          df -h /
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # The TV's key is its own, not the phone's (CLAUDE.md, The TV app):
+      # secrets with the TV_ prefix.
+      - name: Release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TV_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.TV_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TV_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.TV_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::missing secret TV_$name"
+              exit 1
+            fi
+          done
+          jks="$RUNNER_TEMP/tv-release.jks"
+          base64 -d <<<"$KEYSTORE_BASE64" > "$jks"
+          # Backslashes doubled: key.properties is read with
+          # java.util.Properties, for which `\` is an escape.
+          {
+            printf 'storePassword=%s\n' "${KEYSTORE_PASSWORD//\\/\\\\}"
+            printf 'keyPassword=%s\n' "${KEY_PASSWORD//\\/\\\\}"
+            printf 'keyAlias=%s\n' "${KEY_ALIAS//\\/\\\\}"
+            printf 'storeFile=%s\n' "${jks//\\/\\\\}"
+          } > apps/tv/android/key.properties
+
+      - run: flutter pub get --enforce-lockfile
+
+      # A single APK, armeabi-v7a and arm64-v8a (its abiFilters).
+      - run: flutter build apk --release
+        working-directory: apps/tv
+
+      - run: |
+          mkdir -p dist
+          cp apps/tv/build/app/outputs/flutter-apk/app-release.apk "dist/Mulo-TV-$VERSION.apk"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tv
+          path: dist/
+          if-no-files-found: error
+
+  macos:
+    needs: version
+    timeout-minutes: 45
+    runs-on: macos-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      # The release build, the checks on the engine in the bundle and the DMG:
+      # all in the script, which runs the same on a Mac.
+      - run: tool/macos_dmg.sh "$VERSION"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos
+          path: apps/mulo/build/dmg/Mulo-${{ env.VERSION }}.dmg
+          if-no-files-found: error
+
+  windows:
+    needs: version
+    timeout-minutes: 45
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      # CMake's last install step copies the engine into bin\ next to
+      # Mulo.exe, with Git for Windows' bash (bin/bundle_windows.dart finds it
+      # from `git --exec-path`): GitHub's Windows runners have it, like Visual
+      # Studio with the C++ workload.
+      - run: flutter build windows --release
+        working-directory: apps/mulo
+
+      # A Mulo.exe without the engine starts and downloads nothing; without
+      # bin\licenses it ships aMule with no licence texts.
+      - name: Check engine binaries next to the executable
+        run: |
+          dir=apps/mulo/build/windows/x64/runner/Release
+          for exe in Mulo.exe bin/amuled.exe bin/amuleapi.exe bin/licenses/LICENSE.md; do
+            if [[ ! -f "$dir/$exe" ]]; then
+              echo "::error::$dir/$exe missing"
+              exit 1
+            fi
+          done
+
+      # zlib.dll comes with media_kit_libs_windows_video's ANGLE archive, and
+      # it imports Microsoft's debug C runtime (VCRUNTIME140D.dll,
+      # ucrtbased.dll), which Microsoft does not allow to redistribute and an
+      # ordinary PC does not have; no other DLL imports or names it, so nothing
+      # loads it (packages/amule_player/NOTICE). Only the release zip and the
+      # installer lose it: the build folder keeps what media_kit's CMake puts
+      # there. If it is missing, media_kit changed what it ships: look again
+      # before removing anything else.
+      - name: Remove zlib.dll
+        run: |
+          dll=apps/mulo/build/windows/x64/runner/Release/zlib.dll
+          if [[ ! -f "$dll" ]]; then
+            echo "::error::$dll not found: check what media_kit_libs_windows_video ships"
+            exit 1
+          fi
+          rm "$dll"
+
+      # The whole folder, inside a «Mulo» folder: whoever extracts the zip finds
+      # Mulo.exe next to its DLLs, the engine and data\. With it the licences:
+      # the app's LICENSE and NOTICE, and licenses\ with the texts of what it
+      # ships (apps/shared/assets/licenses, its README says what is there);
+      # aMule's own are already in bin\licenses, from the engine's bundling.
+      # The installer below is built from the same folder.
+      - name: Zip the build folder
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'Mulo'
+          Copy-Item -Recurse apps/mulo/build/windows/x64/runner/Release $stage
+          Copy-Item LICENSE, NOTICE $stage
+          Copy-Item -Recurse apps/shared/assets/licenses (Join-Path $stage 'licenses')
+          # The folder's README.md is for developers, not for whoever installs.
+          Remove-Item (Join-Path $stage 'licenses/README.md')
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path $stage -DestinationPath "dist/Mulo-$env:VERSION-windows-x64.zip"
+
+      # Inno Setup pinned through Chocolatey: the image's own copy moves with
+      # the image. --allow-downgrade, in case the image has a newer one; the
+      # version is then checked on ISCC.exe itself.
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --version 6.7.1 --allow-downgrade -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Program Files (x86) for a 32-bit build of it, Program Files for a
+          # 64-bit one; not the choco shim on the PATH, whose version is choco's.
+          $iscc = @(${env:ProgramFiles(x86)}, $env:ProgramFiles) |
+            ForEach-Object { Join-Path $_ 'Inno Setup 6\ISCC.exe' } |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            Write-Output "::error::ISCC.exe not found under Program Files"
+            exit 1
+          }
+          # Asked of the compiler, through its preprocessor's Ver: the
+          # executables' version resources read 0.0.0.0 (6.7.1, 2026-12-06).
+          # Output=no: the probe compiles and writes nothing.
+          $probe = Join-Path $env:RUNNER_TEMP 'iscc-version.iss'
+          Set-Content $probe "#pragma message `"ISCC is `" + DecodeVer(Ver)`n#if Ver != EncodeVer(6,7,1)`n#error ISCC.exe is not 6.7.1`n#endif`n[Setup]`nAppName=probe`nAppVersion=1`nDefaultDirName=probe`nOutput=no"
+          & $iscc $probe
+          if ($LASTEXITCODE -ne 0) {
+            Write-Output "::error::$iscc is not 6.7.1"
+            exit 1
+          }
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+
+      # The installer, from the committed script, of the same folder as the
+      # zip: dist\Mulo-<version>-windows-setup.exe. The licence its wizard
+      # shows is a LICENSE.txt outside that folder (InfoBeforeFile takes a
+      # .txt or an .rtf), so both downloads still carry the same LICENSE.
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'Mulo'
+          $licence = Join-Path $env:RUNNER_TEMP 'LICENSE.txt'
+          Copy-Item LICENSE $licence
+          & $env:ISCC "/DMuloVersion=$env:VERSION" "/DStageDir=$stage" "/DLicenseTxt=$licence" "/O$(Resolve-Path dist)" apps/mulo/windows/installer/mulo.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "dist/Mulo-$env:VERSION-windows-setup.exe")) {
+            Write-Output "::error::dist/Mulo-$env:VERSION-windows-setup.exe missing"
+            exit 1
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: dist/
+          if-no-files-found: error
+
+  # The iPhone's IPA, unsigned: nobody can install it as it is. SideStore (or
+  # AltStore) signs it with the person's own free Apple ID and installs it
+  # (docs/plans/ios.md, sections 7 and 20). The engine is the published
+  # amule-ios-<version>-<revision> release that Package.swift names by URL and
+  # checksum, never a build of this job: a release ships the very frameworks
+  # whose corresponding source that release carries.
+  ios:
+    needs: version
+    timeout-minutes: 60
+    runs-on: macos-26
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The Xcode engine-ios.yml builds the frameworks with, so that what
+      # links them is what was tried on the iPhone (docs/vendor/ios.md).
+      - name: Xcode
+        run: |
+          xcode=/Applications/Xcode_27.2.app
+          if [[ ! -d "$xcode" ]]; then
+            echo "::error::$xcode is not on this runner: the iOS release is built with Xcode 27.2"
+            ls -d /Applications/Xcode*.app
+            exit 1
+          fi
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      # SwiftPM downloads the two zips from the engine's release and checks
+      # their checksums; a release that is missing, or still a draft, answers
+      # 404, which SwiftPM reports deep in Xcode's log. Asked here first, with
+      # the URL the properties compose, so the run says what is missing. No
+      # fallback to building the engine: see the job's comment.
+      - name: The engine's release
+        run: |
+          props=packages/amule_engine/amule_release.properties
+          prop() { sed -n "s/^$1=//p" "$props"; }
+          tag="amule-ios-$(prop version)-$(prop ios.revision)"
+          for key in ios-daemon ios-api; do
+            url="$(prop ios.url)"
+            url="${url//\{version\}/$(prop version)}"
+            url="${url//\{revision\}/$(prop ios.revision)}"
+            url="${url//\{file\}/$(prop "$key.file")}"
+            if ! curl -fsSL --max-time 60 --retry 3 -r 0-0 -o /dev/null "$url"; then
+              echo "::error::the iOS engine's release $tag is missing or not published ($url): publish it with engine-ios.yml first"
+              exit 1
+            fi
+          done
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      # For the device, unsigned: build/ios/iphoneos/Mulo.app.
+      - run: flutter build ios --release --no-codesign
+        working-directory: apps/mulo
+
+      # Payload/Mulo.app, zipped, is an IPA. Checked in the archive itself: the
+      # version the tag names, the engine's two frameworks (without them the
+      # app starts and has no engine), and the licence texts — the shared
+      # folder, which the app carries as Flutter assets like both APKs, file
+      # by file but its README.md, which is for developers and not declared.
+      - name: Pack the IPA
+        run: |
+          app=apps/mulo/build/ios/iphoneos/Mulo.app
+          shipped="$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")"
+          if [[ "$shipped" != "$VERSION" ]]; then
+            echo "::error::Mulo.app says $shipped, the tag $VERSION"
+            exit 1
+          fi
+          stage="$RUNNER_TEMP/ipa"
+          mkdir -p "$stage/Payload" dist
+          ditto "$app" "$stage/Payload/Mulo.app"
+          ipa="$PWD/dist/Mulo-$VERSION-ios-unsigned.ipa"
+          (cd "$stage" && zip -qry "$ipa" Payload)
+          listing="$(unzip -Z1 "$ipa")"
+          licences=Payload/Mulo.app/Frameworks/App.framework/flutter_assets/packages/mulo_shared/assets/licenses
+          expected=(
+            Payload/Mulo.app/Frameworks/AmuleDaemon.framework/AmuleDaemon
+            Payload/Mulo.app/Frameworks/AmuleApi.framework/AmuleApi
+          )
+          while IFS= read -r file; do
+            expected+=("$licences/$file")
+          done < <(cd apps/shared/assets/licenses && find . -type f ! -name README.md | sed 's|^\./||' | sort)
+          if (( ${#expected[@]} < 10 )); then
+            echo "::error::apps/shared/assets/licenses: too few files read"
+            exit 1
+          fi
+          for path in "${expected[@]}"; do
+            if ! grep -qxF "$path" <<<"$listing"; then
+              echo "::error::$path missing from $ipa"
+              exit 1
+            fi
+          done
+          ls -l "$ipa"
+
+      # The SideStore/AltStore source: one app, this version. Attached to every
+      # release under the same name, so
+      # https://github.com/<repo>/releases/latest/download/sidestore-source.json
+      # always names the latest published release, with no commit and no
+      # server. The size and sha256 are the IPA's (SideStore checks the
+      # sha256), the build number and minimum iOS its Info.plist's; the local
+      # network's reason is the IPA's own English text,
+      # because a source must declare the privacy keys the app carries.
+      - name: SideStore source
+        run: |
+          app=apps/mulo/build/ios/iphoneos/Mulo.app
+          ipa="dist/Mulo-$VERSION-ios-unsigned.ipa"
+          repo="https://github.com/$GITHUB_REPOSITORY"
+          jq -n \
+            --arg repo "$repo" \
+            --arg tag "$GITHUB_REF_NAME" \
+            --arg version "$VERSION" \
+            --arg build "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" \
+            --arg minOS "$(plutil -extract MinimumOSVersion raw "$app/Info.plist")" \
+            --arg date "$(date -u +%Y-%m-%d)" \
+            --arg ipa "$(basename "$ipa")" \
+            --argjson size "$(stat -f %z "$ipa")" \
+            --arg sha256 "$(shasum -a 256 "$ipa" | cut -d ' ' -f 1)" \
+            --arg bundle "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" \
+            --arg localNetwork "$(plutil -extract NSLocalNetworkUsageDescription raw "$app/en.lproj/InfoPlist.strings")" \
+            '{
+              name: "Mulo.",
+              subtitle: "eD2k and Kad, simple",
+              website: $repo,
+              sourceURL: ($repo + "/releases/latest/download/sidestore-source.json"),
+              apps: [{
+                name: "Mulo.",
+                bundleIdentifier: $bundle,
+                developerName: "Federico Bernacca",
+                subtitle: "Simple sharing, zero setup.",
+                localizedDescription: "An eD2k/Kad file-sharing client built on the aMule engine. Use it for content you have the right to download and share.",
+                iconURL: ($repo + "/raw/" + $tag + "/apps/mulo/ios/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png"),
+                category: "utilities",
+                appPermissions: {
+                  entitlements: [],
+                  privacy: { NSLocalNetworkUsageDescription: $localNetwork }
+                },
+                versions: [{
+                  version: $version,
+                  buildVersion: $build,
+                  date: $date,
+                  downloadURL: ($repo + "/releases/download/" + $tag + "/" + $ipa),
+                  size: $size,
+                  sha256: $sha256,
+                  minOSVersion: $minOS
+                }]
+              }]
+            }' > dist/sidestore-source.json
+          cat dist/sidestore-source.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios
+          path: dist/
+          if-no-files-found: error
+
+  # The release draft, with the seven files. The only job that writes to the
+  # repository, and the only one with `contents: write`.
+  release:
+    needs: [version, android, tv, macos, windows, ios]
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+
+      - run: |
+          ls -l dist
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft --verify-tag \
+            --title "Mulo. $VERSION"

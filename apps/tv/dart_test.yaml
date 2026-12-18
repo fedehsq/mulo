@@ -1,0 +1,9 @@
+# The README's TV images (docs/images/tv_*.png) are tagged `screenshots`.
+# Skipped by default, as in the phone app: regenerate them with
+# --run-skipped --tags screenshots --update-goldens.
+tags:
+  screenshots:
+    description: >-
+      The README's TV images (docs/images/tv_*.png). Skipped by default:
+      regenerate them with --run-skipped --tags screenshots --update-goldens.
+    skip: "README images: --run-skipped --tags screenshots"

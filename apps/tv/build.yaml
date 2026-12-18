@@ -1,0 +1,20 @@
+# More than one generator writes inside lib/, and not all of them are
+# build_runner builders: without this file build_runner would treat
+# gen-l10n's output as a source, and the two would silently delete each
+# other's output.
+#
+# Regeneration order (from `apps/tv/`):
+#   flutter gen-l10n                                           # lib/l10n/*.arb -> lib/l10n/generated/
+#   dart run build_runner build --delete-conflicting-outputs   # riverpod's .g.dart
+targets:
+  $default:
+    sources:
+      include:
+        - lib/**
+        - test/**
+        - pubspec.yaml
+      # The list of generated outputs lives in four places that do not look at
+      # each other: here, `tool/format.sh`, `tool/coverage.sh` and
+      # `apps/mulo/test/architecture_test.dart` (`handwritten`).
+      exclude:
+        - lib/l10n/generated/**

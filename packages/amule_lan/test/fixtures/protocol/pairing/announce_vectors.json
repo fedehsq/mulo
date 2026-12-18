@@ -1,0 +1,174 @@
+{
+  "description": "The client's pairing listener (spec 6.4) with the secret of pairing/vectors.json. body is the exact request body (UTF-8), null for none. A 405 carries Allow: POST.",
+  "secretHex": "55555555555555555555555555555555",
+  "cases": [
+    {
+      "description": "valid",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\"}",
+      "status": 204,
+      "code": null
+    },
+    {
+      "description": "valid with unknown key",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\",\"future\":1}",
+      "status": 204,
+      "code": null
+    },
+    {
+      "description": "valid non-ASCII name",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"10.0.0.7\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Téléphone ☎\",\"mac\":\"4b661ef786e0282474b8c2839d2aa24d21f8c77d0281a6349d5e5f81b7551f68\"}",
+      "status": 204,
+      "code": null
+    },
+    {
+      "description": "wrong mac",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"0000000000000000000000000000000000000000000000000000000000000000\"}",
+      "status": 403,
+      "code": "pairing_proof_invalid"
+    },
+    {
+      "description": "mac over another port",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4715,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\"}",
+      "status": 403,
+      "code": "pairing_proof_invalid"
+    },
+    {
+      "description": "uppercase mac",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872B4EE1B80DBE3D411AC43EEEEAEB73E762D7B95FF47D76E001F231DDF7C4D9\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "public host",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"8.8.8.8\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"631abbae704387a9abbc936a646bcd433276e7a7a02df71a7ecd124c59a1f3e9\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "host with leading zero",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.030\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"42d94dca06138dec892eaf60371ae78384a6e49e2480ae344cb55d3b62f8e188\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "port as string",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":\"4714\",\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "port with fraction",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714.0,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "port 0",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":0,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"ed6bb1608c49b8f542f49fab3a217691912019c65b5f85bf1159011cc15be137\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "port 65536",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":65536,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"77b48dd15a71142d09b5f7bc2c8508fd0eba2fa2be6c3bf6ddb8ceeeb2ef1c58\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "short fingerprint",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c\",\"name\":\"Phone\",\"mac\":\"f5b9c2af921c2657b3d12f313ce21116b79aba0f4c3497c1bce85fdf937eedd3\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "empty name",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"\",\"mac\":\"c3ac5d7e8afc118111a51f15ef81f8030ef378c7e3d6509910f8d4e5f7e418b5\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "name not sanitized",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone \",\"mac\":\"d52e48628bdbc4fee206d72abf8c0e601aacf73f53de3cb2859bf007bcaf6433\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "missing name",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "body is an array",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "[]",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "body is not JSON",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "host=1",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "body over 4096 bytes",
+      "method": "POST",
+      "target": "/api/v1/pairing/announce",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\",\"pad\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "status": 400,
+      "code": "bad_request"
+    },
+    {
+      "description": "other path",
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "body": "{\"host\":\"192.168.1.30\",\"port\":4714,\"fingerprint\":\"ae216c2ef5247a3782c135efa279a3e4cdc61094270f5d2be58c6204b7a612c9\",\"name\":\"Phone\",\"mac\":\"872b4ee1b80dbe3d411ac43eeeeaeb73e762d7b95ff47d76e001f231ddf7c4d9\"}",
+      "status": 404,
+      "code": "not_found"
+    },
+    {
+      "description": "other method",
+      "method": "GET",
+      "target": "/api/v1/pairing/announce",
+      "body": null,
+      "status": 405,
+      "code": "method_not_allowed"
+    }
+  ]
+}

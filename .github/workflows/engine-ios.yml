@@ -1,0 +1,111 @@
+# The iOS engine: AmuleDaemon and AmuleApi, built from aMule's source with
+# packages/amule_engine/tool/engine_ios.sh. aMule publishes no iOS artefact,
+# so this repository builds and publishes one, with its source (the GPL's
+# corresponding source), and the plugin's Package.swift (phase 2 of
+# docs/plans/ios.md, not written yet) will download it by URL and checksum,
+# both from packages/amule_engine/amule_release.properties.
+#
+# A separate workflow because it is the slow part (wxBase, Crypto++ and aMule,
+# twice: device and Simulator) and changes only with the engine: it runs on a
+# pull request that changes the properties, the script or the patches, by
+# hand, and on a tag
+# `amule-ios-<version>-<revision>` — apart from the app's `app-v*` tags.
+#
+# On the tag the artefact must be the one the properties already pin
+# (`engine_ios.sh check`): the hashes are committed first — from a build of
+# this workflow, whose zips it uploads — and the tag then publishes those very
+# bytes. The release stays a draft, as the app's does: a person publishes it,
+# and only then does the URL resolve for SwiftPM.
+name: iOS engine
+
+on:
+  push:
+    tags: ["amule-ios-*"]
+  pull_request:
+    paths:
+      - packages/amule_engine/amule_release.properties
+      - packages/amule_engine/tool/engine_ios.sh
+      - packages/amule_engine/tool/ios_patches/**
+      - .github/workflows/engine-ios.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    timeout-minutes: 120
+    runs-on: macos-26
+    steps:
+      # Not a job-level env: the runner context does not exist there, and
+      # GitHub rejects the whole file.
+      - name: Paths
+        run: echo "AMULE_ENGINE_CACHE=$RUNNER_TEMP/amule_engine" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # A tag that does not name the properties' version and revision would
+      # publish the artefact under a URL the plugin never asks for.
+      - name: Tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          props=packages/amule_engine/amule_release.properties
+          expected="amule-ios-$(sed -n 's/^version=//p' "$props")-$(sed -n 's/^ios.revision=//p' "$props")"
+          if [[ "$GITHUB_REF_NAME" != "$expected" ]]; then
+            echo "::error::tag $GITHUB_REF_NAME, but the properties name $expected"
+            exit 1
+          fi
+
+      # The pinned hashes are those of a build with Xcode 27.2: another Xcode
+      # compiles other bytes, and `check` would refuse them on the tag. The
+      # runner image carries cmake; ninja is not always there.
+      - name: Tools
+        run: |
+          xcode=/Applications/Xcode_27.2.app
+          if [[ ! -d "$xcode" ]]; then
+            echo "::error::$xcode is not on this runner: the pinned hashes need Xcode 27.2"
+            ls -d /Applications/Xcode*.app
+            exit 1
+          fi
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+          command -v ninja >/dev/null || brew install ninja
+          cmake --version | head -1
+
+      - name: Build
+        run: packages/amule_engine/tool/engine_ios.sh build "$RUNNER_TEMP/dist"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: engine-ios
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+
+      - name: Check against the pinned hashes
+        if: startsWith(github.ref, 'refs/tags/')
+        run: packages/amule_engine/tool/engine_ios.sh check "$RUNNER_TEMP/dist"
+
+  # The draft release with the two zips, the source archive and SHA256SUMS.
+  # The only job that writes to the repository.
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build]
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: engine-ios
+          path: dist
+
+      - run: |
+          ls -l dist
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft --verify-tag --latest=false \
+            --title "aMule engine for iOS ($GITHUB_REF_NAME)" \
+            --notes-file dist/SHA256SUMS

@@ -1,0 +1,24 @@
+# Configuration of `gen-l10n`, the generator of the translated texts.
+#
+# The template is Italian and not English: it is the language the texts are
+# first written in, and the one the owner proofreads. From the template the
+# generator takes placeholders and formats, which the other .arb files do not
+# redeclare — translating means rewriting the sentences, not the types.
+arb-dir: lib/l10n
+template-arb-file: app_it.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+
+# `AppLocalizations.of(context)` returns a non-nullable value: under the
+# MaterialApp that declares the delegate it is always there, and a `!` at
+# every use would be noise in every screen.
+nullable-getter: false
+
+# Flutter 3.50's gen-l10n still writes, in the generated file's
+# `localizationsDelegates` list, `flutter_localizations`' Material and Cupertino
+# delegates, deprecated in favour of `material_ui`'s and `cupertino_ui`'s. The
+# generated file is not edited by hand, and the app does not read that list
+# (it uses `appLocalizationsDelegates`, in `l10n.dart`): the silencing applies
+# to the generated files only, until Flutter's template changes.
+header: "// ignore_for_file: deprecated_member_use"

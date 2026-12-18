@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The small icon of the engine's notifications: a system icon until the app declares
+     its own under the same name (a drawable, or an alias like this one). -->
+<resources>
+    <item name="amule_engine_notification_icon" type="drawable">@android:drawable/stat_sys_download_done</item>
+</resources>

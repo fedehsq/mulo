@@ -1,0 +1,26 @@
+name: amule_player_example
+description: "Plays a local media file with amule_player's preview widget."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+# A member of the root workspace: it resolves with the local player and the
+# same `pubspec.lock`. Outside the repository (from the pub cache) remove this
+# line.
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  amule_player:
+    path: ..
+  material_ui: ^1.2.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

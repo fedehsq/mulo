@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The adaptive icon's monochrome layer (Android 13+, "themed icons"): the
+  system uses only its alpha and tints it with the theme's colours, so what
+  matters here is the silhouette, not the colour.
+
+  The geometry is not copied: it is mulo_mark.svg, on the same canvas and in
+  the same position as mulo_foreground.svg (1 unit = 0.098dp, inside the safe
+  zone: the reason is written there). The filter paints it opaque white,
+  including the inner lines of the ears, which are at 60% in the mark and
+  would half vanish in a tinted silhouette.
+
+  Not the glow: in one colour it would become a blurred halo around every
+  line. tool/brand_icons.sh removes it, rendering this file next to a copy of
+  mulo_mark.svg without `filter="url(#glow)"`. Rendered alone, here, the glow
+  is still there: to look at it, look at the script's output.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <defs>
+    <filter id="solid" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 0"/>
+    </filter>
+  </defs>
+  <image href="mulo_mark.svg" x="19.7" y="25.68" width="68.6" height="68.6" filter="url(#solid)"/>
+</svg>

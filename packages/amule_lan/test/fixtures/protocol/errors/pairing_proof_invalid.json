@@ -1,0 +1,9 @@
+{
+  "status": 403,
+  "body": {
+    "error": {
+      "code": "pairing_proof_invalid",
+      "message": "Pairing proof does not match."
+    }
+  }
+}

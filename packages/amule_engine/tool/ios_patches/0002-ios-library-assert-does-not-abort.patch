@@ -1,0 +1,105 @@
+diff --git a/src/amuled.cpp b/src/amuled.cpp
+index 2d35a09..4485fb4 100644
+--- a/src/amuled.cpp
++++ b/src/amuled.cpp
+@@ -53,6 +53,7 @@
+ #include <wx/utils.h>
+ 
+ #include <common/LocaleInit.h>  // Needed for aMuleInitLocale()
++#include <common/LibraryAssert.h> // Needed for InstallLibraryAssertHandler()
+ #include "Preferences.h"        // Needed for CPreferences
+ #include "PartFile.h"           // Needed for CPartFile
+ #include "PartFileHashThread.h" // Needed for EVT_PARTFILE_HASH_RESULT
+@@ -250,6 +251,8 @@ int main(int argc, char **argv)
+ 	if (AmuledWantsDaemonFork(argc, argv)) {
+ 		AmuledDaemonizeEarly();
+ 	}
++#else
++	InstallLibraryAssertHandler();
+ #endif
+ 	const int rc = wxEntry(argc, argv);
+ #endif
+diff --git a/src/libs/common/LibraryAssert.h b/src/libs/common/LibraryAssert.h
+new file mode 100644
+index 0000000..9a002f4
+--- /dev/null
++++ b/src/libs/common/LibraryAssert.h
+@@ -0,0 +1,58 @@
++//
++// iOS library mode: an assertion does not end the host app.
++//
++// This program is free software; you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation; either version 2 of the License, or
++// (at your option) any later version.
++//
++// This program is distributed in the hope that it will be useful,
++// but WITHOUT ANY WARRANTY; without even the implied warranty of
++// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++// GNU General Public License for more details.
++//
++
++#ifndef LIBRARYASSERT_H
++#define LIBRARYASSERT_H
++
++#ifdef AMULE_IOS_LIBRARY
++
++#include <wx/debug.h>
++#include <wx/string.h>
++
++#include <cstdio>
++
++// In library mode (iOS) amuled and amuleapi run inside the host app's process. wx's default
++// assert handler hands an assertion to the app's OnAssertFailure, which in aMule raises SIGABRT
++// when no dialog can be shown, and wx traps on an assertion raised while another is handled:
++// either ends the host app, not only the engine. Seen on an iPhone: the error log of a failed
++// wxMkdir asserted in wxCallStrftime ("strftime() failed"), and the whole app was aborted.
++// Here an assertion is written to stderr and execution goes on, as in a build without asserts.
++static void LibraryAssertHandler(
++	const wxString &file, int line, const wxString &func, const wxString &cond, const wxString &msg)
++{
++	// An assertion while reporting one is dropped rather than reported: reporting is what failed.
++	static thread_local bool reporting = false;
++	if (reporting) {
++		return;
++	}
++	reporting = true;
++	std::fprintf(stderr,
++		"Assertion failed: %s:%d: %s: '%s' %s\n",
++		static_cast<const char *>(file.utf8_str()),
++		line,
++		static_cast<const char *>(func.utf8_str()),
++		static_cast<const char *>(cond.utf8_str()),
++		static_cast<const char *>(msg.utf8_str()));
++	reporting = false;
++}
++
++// Called by the library entry points, before wxEntry.
++static inline void InstallLibraryAssertHandler()
++{
++	wxSetAssertHandler(LibraryAssertHandler);
++}
++
++#endif // AMULE_IOS_LIBRARY
++
++#endif // LIBRARYASSERT_H
+diff --git a/src/webapi/App.cpp b/src/webapi/App.cpp
+index daf9f34..1439e97 100644
+--- a/src/webapi/App.cpp
++++ b/src/webapi/App.cpp
+@@ -25,6 +25,7 @@
+ #include "App.h"
+ 
+ #include <common/MuleDebug.h> // Needed for SetFatalAbortRedirectFd
++#include <common/LibraryAssert.h> // Needed for InstallLibraryAssertHandler()
+ 
+ #include "Api.h"
+ #include "HttpServer.h"
+@@ -66,6 +67,7 @@
+ IMPLEMENT_APP_NO_MAIN(CamuleapiApp)
+ extern "C" __attribute__((visibility("default"))) int amuleapi_main(int argc, char **argv)
+ {
++	InstallLibraryAssertHandler();
+ 	return wxEntry(argc, argv);
+ }
+ #else

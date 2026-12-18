@@ -1,0 +1,56 @@
+Third-party software shipped in the app builds
+
+- The aMule engine, amuled and amuleapi (https://github.com/amule-org/amule),
+  GNU GPL 2.0 or later. Not stored in this repository: the build downloads the
+  release named in packages/amule_engine/amule_release.properties, verifies it
+  by SHA-256 and bundles it (on Android, patched for the app seccomp filter —
+  see docs/vendor/amule.md). The components bundled in aMule's binary
+  distributions keep their own licenses, listed in the release archive
+  (LICENSE.md, licenses/) and in aMule's docs/THIRDPARTY.md.
+
+- The preview player's native libraries, bundled by media_kit_libs_video
+  (media_kit itself is MIT) and linked dynamically: libmpv (GNU LGPL 2.1 or
+  later), FFmpeg (GNU LGPL 3.0 or later, built with --enable-version3), FriBidi
+  (GNU LGPL 2.1 or later), libass (ISC), FreeType (FreeType License), HarfBuzz
+  (MIT), dav1d (BSD 2-Clause), libxml2 (MIT), Mbed TLS (Apache 2.0), and on
+  macOS also uchardet (MPL 1.1) and libpng (libpng License), on Android also
+  zlib (zlib License), read from the versions the app pins. On Windows
+  (media_kit_libs_windows_video) libmpv-2.dll links more libraries
+  statically, among them libsoxr and GNU libiconv (GNU LGPL) and others
+  under permissive licences, and it ships with ANGLE (BSD 3-Clause),
+  SwiftShader and the Vulkan Loader (Apache 2.0) and Microsoft's
+  redistributable d3dcompiler_47.dll (media_kit also brings a zlib.dll,
+  which nothing loads and which the release zip and installer leave out). The
+  per-platform list, with what could not be verified, is
+  packages/amule_player/NOTICE.
+
+- The font, Plus Jakarta Sans (SIL Open Font License 1.1,
+  apps/shared/assets/fonts/OFL.txt).
+
+Licence texts in the release artifacts
+
+The licence texts and notices of all of the above are in
+apps/shared/assets/licenses/ (its README.md says where each comes from).
+They ship in every artifact: on the phone app's licence page (Settings, at
+the bottom) and among both APKs' assets, in Licenses/ in the macOS DMG, and
+in licenses\ next to Mulo.exe in the Windows zip and installer, which also
+carry this file and LICENSE.
+
+Source code
+
+The app's own source is at https://github.com/fedehsq/mulo (each release
+from the tag app-v<version>). aMule's binaries are those of its release
+3.2.0, whose source is at https://github.com/amule-org/amule/tree/3.2.0;
+on Android they are modified at build time by the code in this repository
+(patchSeccomp, packages/amule_engine/android/build.gradle.kts). libmpv,
+FFmpeg and the libraries they link are the unchanged builds of media-kit's
+build repositories (libmpv-android-video-build v1.1.7, libmpv-darwin-build
+v0.6.0, libmpv-win32-video-build 2023-09-24) and the ANGLE DLLs those of
+flutter-windows-ANGLE-OpenGL-ES v1.0.1; their build scripts are there, and
+the upstream sources at the addresses in packages/amule_player/NOTICE. The
+LGPL libraries are separate shared libraries, replaceable with a compatible
+build: libmpv.so inside the APK, the frameworks in Mulo.app/Contents/
+Frameworks on macOS, libmpv-2.dll next to Mulo.exe on Windows.
+apps/shared/assets/licenses/SOURCE.txt says the same in more detail.
+Not settled: these are pointers to the sources published by each project,
+not copies kept with the app's releases.

@@ -1,0 +1,176 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index c1fd8d4..09d546a 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -297,7 +297,7 @@ if (BUILD_DAEMON)
+ 		)
+ 	endif()
+ 
+-	if (APPLE)
++	if (APPLE AND NOT IOS)
+ 		# ProtocolHandlerManager_mac.mm calls
+ 		# LSCopyDefaultHandlerForURLScheme /
+ 		# LSSetDefaultHandlerForURLScheme from ApplicationServices.
+diff --git a/src/ProtocolHandlerManager_mac.mm b/src/ProtocolHandlerManager_mac.mm
+index 00485d4..85bdb2c 100644
+--- a/src/ProtocolHandlerManager_mac.mm
++++ b/src/ProtocolHandlerManager_mac.mm
+@@ -31,7 +31,16 @@
+ 
+ // Guard the whole body so the Linux clang-tidy runner skips it rather
+ // than failing on ApplicationServices/ApplicationServices.h.
+-#if defined(__APPLE__)
++#include <TargetConditionals.h>
++#if defined(__APPLE__) && TARGET_OS_IPHONE
++// iOS: no LaunchServices, nothing to register.
++#import <Foundation/Foundation.h>
++wxString MacOwnBundleId() { return wxString(); }
++wxString MacReadHandler(HandlerTarget) { return wxString(); }
++bool MacWrite(HandlerTarget, const wxString &) { return false; }
++bool MacRemove(HandlerTarget) { return false; }
++extern "C" void amule_url_log(const char *msg) { NSLog(@"[amuleurl] %s", msg); }
++#elif defined(__APPLE__)
+ 
+ #import <ApplicationServices/ApplicationServices.h>
+ #import <Foundation/Foundation.h>
+diff --git a/src/amuled.cpp b/src/amuled.cpp
+index 5c3bdf4..2d35a09 100644
+--- a/src/amuled.cpp
++++ b/src/amuled.cpp
+@@ -234,6 +234,9 @@ static void AmuledDaemonizeEarly()
+ 
+ #ifdef __WINDOWS__
+ int main()
++#elif defined(AMULE_IOS_LIBRARY)
++// iOS: amuled is a library inside the app's process; the host calls this on a thread of its own.
++extern "C" __attribute__((visibility("default"))) int amuled_main(int argc, char **argv)
+ #else
+ int main(int argc, char **argv)
+ #endif
+@@ -243,9 +246,11 @@ int main(int argc, char **argv)
+ 	// outside the ANSI code page (#1910). wxWidgets handles parsing and argument lifetime.
+ 	const int rc = wxEntry();
+ #else
++#ifndef AMULE_IOS_LIBRARY
+ 	if (AmuledWantsDaemonFork(argc, argv)) {
+ 		AmuledDaemonizeEarly();
+ 	}
++#endif
+ 	const int rc = wxEntry(argc, argv);
+ #endif
+ 	// Startup stopped before InitCommon reported, for example because another instance holds
+@@ -413,3 +418,58 @@ int CamuleDaemonApp::ShowAlert(wxString msg, wxString title, int flags)
+ }
+ 
+ // File_checked_for_headers
++
++#ifdef AMULE_IOS_LIBRARY
++#include "DownloadQueue.h"
++#include "KnownFileList.h"
++#include "ClientCreditsList.h"
++#include "Statistics.h"
++#include <chrono>
++#include <condition_variable>
++#include <memory>
++#include <mutex>
++
++// iOS ends a suspended app with SIGKILL, so the exit save never runs. The host calls this when
++// the app is hidden: it saves, on amuled's own thread, what ShutDown would have saved. Returns 0
++// once saved, 1 if the engine thread did not get to it within timeoutMs, -1 if not running.
++extern "C" __attribute__((visibility("default"))) int amuled_save_now(int timeoutMs)
++{
++	if (!wxTheApp || !theApp->IsRunning()) {
++		return -1;
++	}
++	struct Done {
++		std::mutex m;
++		std::condition_variable cv;
++		bool done = false;
++	};
++	auto done = std::make_shared<Done>();
++	theApp->CallAfter([done] {
++		if (theApp->IsRunning()) {
++			CDownloadQueue *queue = theApp->downloadqueue;
++			if (queue) {
++				for (unsigned int i = 0; i < queue->GetFileCount(); ++i) {
++					CPartFile *file = queue->GetFileByIndex(i);
++					if (file) {
++						file->FlushBuffer();
++						file->SavePartFile(true);
++					}
++				}
++				queue->SaveSourceSeeds();
++			}
++			if (theApp->knownfiles) {
++				theApp->knownfiles->Save();
++			}
++			if (theApp->clientcredits) {
++				theApp->clientcredits->SaveList();
++			}
++			theStats::Save();
++			AddLogLineNS(_("amuled: saved on request of the host"));
++		}
++		std::lock_guard<std::mutex> lock(done->m);
++		done->done = true;
++		done->cv.notify_all();
++	});
++	std::unique_lock<std::mutex> lock(done->m);
++	return done->cv.wait_for(lock, std::chrono::milliseconds(timeoutMs), [&] { return done->done; }) ? 0 : 1;
++}
++#endif // AMULE_IOS_LIBRARY
+diff --git a/src/webapi/Api.cpp b/src/webapi/Api.cpp
+index 15c729d..a8bb114 100644
+--- a/src/webapi/Api.cpp
++++ b/src/webapi/Api.cpp
+@@ -66,7 +66,7 @@
+ 
+ #include <wx/stdpaths.h>
+ #include <wx/filename.h>
+-#ifdef __WXMAC__
++#if defined(__WXMAC__) && !defined(__WXOSX_IPHONE__)
+ #include <CoreFoundation/CoreFoundation.h>
+ #include <CoreServices/CoreServices.h>
+ #include <wx/osx/core/cfstring.h>
+@@ -489,7 +489,7 @@ std::string ResolveDefaultStaticDir()
+ {
+ 	const std::string asset = "amuleapi-static";
+ 
+-#ifdef __WXMAC__
++#if defined(__WXMAC__) && !defined(__WXOSX_IPHONE__)
+ 	// LaunchServices lookup for the installed aMule.app. Picks up the bundled
+ 	// placeholder when the operator launched amuleapi from a path-registered .app.
+ 	CFArrayRef urls = LSCopyApplicationURLsForBundleIdentifier(CFSTR("org.amule.aMule"), NULL);
+diff --git a/src/webapi/App.cpp b/src/webapi/App.cpp
+index 2971e68..daf9f34 100644
+--- a/src/webapi/App.cpp
++++ b/src/webapi/App.cpp
+@@ -61,7 +61,16 @@
+ #endif
+ #endif
+ 
++#ifdef AMULE_IOS_LIBRARY
++// iOS: amuleapi is a library inside the app's process; the host calls this on a thread of its own.
++IMPLEMENT_APP_NO_MAIN(CamuleapiApp)
++extern "C" __attribute__((visibility("default"))) int amuleapi_main(int argc, char **argv)
++{
++	return wxEntry(argc, argv);
++}
++#else
+ IMPLEMENT_APP(CamuleapiApp)
++#endif
+ 
+ namespace
+ {
+diff --git a/src/webapi/CMakeLists.txt b/src/webapi/CMakeLists.txt
+index dbce877..b369982 100644
+--- a/src/webapi/CMakeLists.txt
++++ b/src/webapi/CMakeLists.txt
+@@ -124,7 +124,7 @@ if (HAVE_LIBREADLINE)
+ 	)
+ endif()
+ 
+-if (APPLE)
++if (APPLE AND NOT IOS)
+ 	# CoreServices / ApplicationServices — same set amuleweb links, used
+ 	# by wxStandardPaths::GetUserDataDir() on a .app bundle to look up
+ 	# Application Support/ correctly.

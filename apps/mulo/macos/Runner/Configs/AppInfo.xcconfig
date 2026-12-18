@@ -1,0 +1,23 @@
+// Application-level settings for the Runner target.
+//
+// This may be replaced with something auto-generated from metadata (e.g., pubspec.yaml) in the
+// future. If not, the values below would default to using the project name when this becomes a
+// 'flutter create' template.
+
+// The application's name. By default this is also the title of the Flutter window.
+// Without the dot: it is the name of the file (Mulo.app) and of the executable,
+// and «Mulo..app» reads as a mistake. The displayed name, «Mulo.», is in
+// Info.plist's CFBundleName and CFBundleDisplayName.
+PRODUCT_NAME = Mulo
+
+// The application's bundle identifier
+PRODUCT_BUNDLE_IDENTIFIER = com.fedeveloper.mule4dummies
+
+// The copyright displayed in application information
+PRODUCT_COPYRIGHT = Copyright © 2026 Federico Bernacca. Licensed under the GNU GPL v3.
+
+// Optional developer signing: whoever has an Apple Development certificate puts
+// the team and identity in Signing.local.xcconfig (ignored by git), so the
+// signature stays the same from one build to the next and the keychain does not
+// ask for «Allow» again. Without the file (CI, a fresh clone) it stays ad hoc.
+#include? "Signing.local.xcconfig"

@@ -1,0 +1,97 @@
+{
+  "description": "Interface names excluded from the link's h (spec 6.2): case-insensitive substring match.",
+  "substrings": [
+    "docker",
+    "br-",
+    "veth",
+    "vmnet",
+    "vboxnet",
+    "vethernet",
+    "bridge",
+    "vnic",
+    "vmware",
+    "virtualbox"
+  ],
+  "cases": [
+    {
+      "name": "en0",
+      "excluded": false
+    },
+    {
+      "name": "en1",
+      "excluded": false
+    },
+    {
+      "name": "eth0",
+      "excluded": false
+    },
+    {
+      "name": "wlan0",
+      "excluded": false
+    },
+    {
+      "name": "Wi-Fi",
+      "excluded": false
+    },
+    {
+      "name": "Ethernet",
+      "excluded": false
+    },
+    {
+      "name": "Ethernet 2",
+      "excluded": false
+    },
+    {
+      "name": "docker0",
+      "excluded": true
+    },
+    {
+      "name": "br-1a2b3c",
+      "excluded": true
+    },
+    {
+      "name": "veth12ab",
+      "excluded": true
+    },
+    {
+      "name": "vmnet8",
+      "excluded": true
+    },
+    {
+      "name": "vboxnet0",
+      "excluded": true
+    },
+    {
+      "name": "bridge100",
+      "excluded": true
+    },
+    {
+      "name": "vnic0",
+      "excluded": true
+    },
+    {
+      "name": "VMware Network Adapter VMnet8",
+      "excluded": true
+    },
+    {
+      "name": "VirtualBox Host-Only Network",
+      "excluded": true
+    },
+    {
+      "name": "vEthernet (WSL)",
+      "excluded": true
+    },
+    {
+      "name": "vEthernet (Default Switch)",
+      "excluded": true
+    },
+    {
+      "name": "Bridge",
+      "excluded": true
+    },
+    {
+      "name": "utun3",
+      "excluded": false
+    }
+  ]
+}

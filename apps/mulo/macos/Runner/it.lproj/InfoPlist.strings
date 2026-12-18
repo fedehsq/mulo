@@ -1,0 +1,12 @@
+/*
+  The Info.plist keys a person reads: today the reason for the local network
+  permission, which macOS shows the first time the app looks for the phone.
+  Equal to the value in Info.plist, which is the Italian of the development
+  region. The English twin is en.lproj/InfoPlist.strings.
+
+  The product name never appears mid-sentence (CLAUDE.md, *The product name
+  has one spelling*): the name guard reads this file too.
+*/
+
+/* Why the app asks for the local network */
+"NSLocalNetworkUsageDescription" = "L'app cerca il tuo telefono sulla rete di casa, per mostrarti qui i file che ha finito di scaricare e riprodurli.";

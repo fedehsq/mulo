@@ -1,0 +1,53 @@
+# What `flutter analyze` demands, on top of `flutter_lints`.
+include: package:flutter_lints/flutter.yaml
+
+# The project defends its architecture with `apps/mulo/test/architecture_test.dart`,
+# which reads the source: the analyzer covers the other half, the one a guard
+# test does not see — a `dynamic` crossing a boundary, a `Future` nobody
+# awaits.
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  # Generated code is not excluded here, on purpose: a `.g.dart` is a `part`
+  # of its library and the analyzer reads it with the library anyway, and an
+  # error in generated code (a builder of another version, a DTO changed
+  # without regenerating) is exactly what `analyze` must report. The list of
+  # generated files lives elsewhere: `apps/mulo/build.yaml`, `tool/format.sh`,
+  # `tool/coverage.sh` and `apps/mulo/test/architecture_test.dart`
+  # (`handwritten`). Only the folders that are not app code are here.
+  exclude:
+    - '**/build/**'
+    - '**/android/**'
+    - '**/ios/**'
+    - '**/web/**'
+    - '**/windows/**'
+    - '**/macos/**'
+    - '**/linux/**'
+    - spike/**
+
+linter:
+  # Rules chosen because they find **defects**, not because they make the style
+  # uniform.
+  #
+  # The three `strict-*` above are the part that pays off at once: a `dynamic`
+  # that crosses a mapper and reaches an enum conversion raises nothing until a
+  # user finds it.
+  #
+  # Tried and **dropped** on a real project, because they cost hundreds of
+  # changed lines for zero defects found:
+  #   avoid_redundant_argument_values  in Flutter, repeating a default is often
+  #                                    what makes the call readable.
+  #   directives_ordering              import order only.
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_const_literals_to_create_immutables
+    - prefer_final_locals
+    - require_trailing_commas
+    - unawaited_futures
+    - unnecessary_parenthesis
+    - use_super_parameters

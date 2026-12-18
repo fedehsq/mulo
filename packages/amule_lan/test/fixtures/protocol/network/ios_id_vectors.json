@@ -1,0 +1,115 @@
+{
+  "description": "iOS Wi-Fi facts (getifaddrs, the routing table, the resolver) -> wifiPrefix, canonical string and networkId (docs/plans/ios.md, section 6: the iOS recipe, amule-lan-net-ios-v1, with DHCP and domains always empty). expected null means noIpv4.",
+  "cases": [
+    {
+      "description": "home network",
+      "facts": {
+        "address": "192.168.1.37",
+        "prefixLength": 24,
+        "gateway": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ]
+      },
+      "expected": {
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n\n192.168.1.1\n",
+        "networkId": "5c49531e68426562982874d0e6b214a6602a90317880c10888f7e138b49bf530"
+      }
+    },
+    {
+      "description": "host bits masked",
+      "facts": {
+        "address": "192.168.1.200",
+        "prefixLength": 24,
+        "gateway": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ]
+      },
+      "expected": {
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n\n192.168.1.1\n",
+        "networkId": "5c49531e68426562982874d0e6b214a6602a90317880c10888f7e138b49bf530"
+      }
+    },
+    {
+      "description": "DNS out of order, IPv6 and duplicate dropped",
+      "facts": {
+        "address": "192.168.1.37",
+        "prefixLength": 24,
+        "gateway": "192.168.1.1",
+        "dnsServers": [
+          "8.8.8.8",
+          "192.168.1.1",
+          "2001:4860:4860::8888",
+          "8.8.8.8",
+          "1.1.1.1"
+        ]
+      },
+      "expected": {
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n\n1.1.1.1,8.8.8.8,192.168.1.1\n",
+        "networkId": "468be8fd92595ad18a2bf801fa943f7e754f89344c7aeeae3c6c3d59ab4fec4d"
+      }
+    },
+    {
+      "description": "no DNS",
+      "facts": {
+        "address": "192.168.1.37",
+        "prefixLength": 24,
+        "gateway": "192.168.1.1",
+        "dnsServers": []
+      },
+      "expected": {
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n\n\n",
+        "networkId": "6fd857ad36b00b99dfa4922c8bf9a64205a5a718fb9c234e2f871ae8f6ba58bf"
+      }
+    },
+    {
+      "description": "no gateway",
+      "facts": {
+        "address": "192.168.1.37",
+        "prefixLength": 24,
+        "gateway": null,
+        "dnsServers": [
+          "192.168.1.1"
+        ]
+      },
+      "expected": {
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n\n\n192.168.1.1\n",
+        "networkId": "5d48524663e9d2f3f6f4496be532f9d24be8a2b73cc36a2e60d01fc580544bb0"
+      }
+    },
+    {
+      "description": "ten slash eight",
+      "facts": {
+        "address": "10.20.30.40",
+        "prefixLength": 8,
+        "gateway": "10.0.0.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ]
+      },
+      "expected": {
+        "wifiPrefix": "10.0.0.0/8",
+        "canonical": "10.0.0.0/8\n10.0.0.1\n\n192.168.1.1\n",
+        "networkId": "0b9c7c0ff37f1e51a1fe35d1c0f1fda71351b43b53d35addf2f578333134a3b0"
+      }
+    },
+    {
+      "description": "no IPv4 is noIpv4",
+      "facts": {
+        "address": null,
+        "prefixLength": null,
+        "gateway": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ]
+      },
+      "expected": null
+    }
+  ]
+}

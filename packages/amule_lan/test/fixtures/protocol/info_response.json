@@ -1,0 +1,8 @@
+{
+  "protocolVersions": [
+    1
+  ],
+  "clientId": "0123456789abcdef0123456789abcdef",
+  "clientName": "Desktop",
+  "maxStreamsPerClient": 2
+}

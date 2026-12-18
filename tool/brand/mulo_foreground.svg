@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The Android adaptive icon's foreground: a 108dp canvas of which the system
+  shows only the central 72dp — the rest is margin for the launcher's mask
+  and the parallax. No inset beyond the one written here.
+
+  The mark is measured against the circle, not the tile: placed where it is
+  on the tile (mulo_mark.svg, 700 units = 72dp) the tips of the ears went out
+  of the 66dp safe zone and grazed the edge of the round mask, the Pixels'.
+  Hence 1 unit = 0.098dp (68.6dp wide) and centred on the point (350, 289)
+  instead of the tile's centre: it is the one equidistant from the ear tip
+  and the bottom of the muzzle, the two farthest points, which so sit ~30dp
+  from the centre, ~31 with the glow, inside the safe zone's 33. Compared to
+  the reference the mark drops by ~6dp on the tile and is a little smaller:
+  the price of the round mask, on purpose.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <image href="mulo_mark.svg" x="19.7" y="25.68" width="68.6" height="68.6"/>
+</svg>

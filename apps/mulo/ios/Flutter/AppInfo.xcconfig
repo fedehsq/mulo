@@ -1,0 +1,25 @@
+// The Runner target's own settings, in one place for Debug, Profile and
+// Release (Debug.xcconfig and Release.xcconfig include it).
+
+// The file's name, Mulo.app, without the dot: «Mulo..app» reads as a mistake.
+// The name under the icon, «Mulo.», is Info.plist's CFBundleDisplayName.
+PRODUCT_NAME = Mulo
+
+// The same as Android's and macOS's.
+PRODUCT_BUNDLE_IDENTIFIER = com.fedeveloper.mule4dummies
+
+// iOS 26 (docs/plans/ios.md, section 13), written here only: the engine's
+// frameworks are built for it, and the project file carries no other value
+// (guarded, with the Podfile's platform).
+IPHONEOS_DEPLOYMENT_TARGET = 26.0
+
+// The engine's frameworks have an arm64 Simulator slice only: an x86_64
+// Simulator build cannot link them (amule_engine's README, iOS).
+EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64
+
+// The signature: nothing is committed. Whoever builds for a device puts the
+// team (DEVELOPMENT_TEAM = …) in Signing.local.xcconfig, ignored by git, next
+// to this file; it may also override PRODUCT_BUNDLE_IDENTIFIER when a free
+// team has no App ID left for this one. Without it, the Simulator and
+// `flutter build ios --no-codesign` need none.
+#include? "Signing.local.xcconfig"

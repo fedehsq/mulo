@@ -1,0 +1,73 @@
+name: mulo_tv
+description: "Mulo. TV: plays the finished files of a paired phone on Fire TV and Android TV."
+# An app, not a package: it does not go to pub.dev. GPL-3.0 like the phone app
+# (the root `LICENSE`).
+publish_to: 'none'
+
+# Its own version line, separate from the phone app's.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+# A member of the root workspace: it resolves with the apps and the packages
+# and the same `pubspec.lock`, which sits at the root.
+resolution: workspace
+
+# No `amule_engine`, `amule_api` or `dio` (guarded): the TV starts no engine
+# and does not talk to `amuleapi`. The plugin would bring into the APK the
+# foreground service, its permissions and the engine binaries; only
+# `amule_lan`'s pinned client talks to the phones.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # `any` as in the phone app: the Flutter SDK sets the version.
+  intl: any
+  material_ui: ^1.2.0
+
+  hooks_riverpod: ^3.3.1
+  riverpod_annotation: ^4.0.2
+  go_router: ^18.0.1
+  # The home sharing protocol: the pinned client, discovery, the pairing
+  # listener, the proxy for mpv.
+  amule_lan:
+    path: ../../packages/amule_lan
+  # The player, with the bar that jumps with the remote.
+  amule_player:
+    path: ../../packages/amule_player
+  # Media3 first, mpv for a file it refuses: the TV's player. Only the TV
+  # takes it (guarded): the phone's APK carries no Media3.
+  amule_player_media3:
+    path: ../../packages/amule_player_media3
+  # What it shares with the phone app: the client's services, the paired
+  # phones, the colour tokens and the font.
+  mulo_shared:
+    path: ../shared
+  # The pairing QR: only the encoding, the drawing is a painter of the app's.
+  qr: ^4.0.1
+  # media_kit's exact versions, the same as the phone app's and for the same
+  # reason (see its pubspec): libmpv and ffmpeg decode strangers' files inside
+  # the process, and what the app ships is pinned by the app.
+  # Only the Android carrier: the TV has no other platforms.
+  media_kit: 1.2.6
+  media_kit_video: 2.0.1
+  media_kit_libs_video: 1.0.7
+  media_kit_libs_android_video: 1.3.8
+  logger: ^2.7.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_async: ^1.3.3
+  flutter_lints: ^6.0.0
+  build_runner: ^2.15.1
+  riverpod_generator: ^4.0.3
+
+flutter:
+  uses-material-design: true
+  # Regenerates `lib/l10n/generated/` from the .arb files, per `l10n.yaml`. The
+  # output is committed, as in the phone app.
+  generate: true

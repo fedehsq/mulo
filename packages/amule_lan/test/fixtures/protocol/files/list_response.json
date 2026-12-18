@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Future.mkv",
+      "sizeBytes": 10,
+      "mimeType": "video/x-matroska",
+      "kind": "video",
+      "state": "downloading",
+      "completedAtMs": 1763337600000,
+      "availableRanges": [
+        {
+          "start": 0,
+          "end": 9
+        }
+      ]
+    },
+    {
+      "id": "1870a8574271178938d92ccf4636f5a7",
+      "name": "Film.mkv",
+      "sizeBytes": 1048576,
+      "mimeType": "video/x-matroska",
+      "kind": "video",
+      "state": "complete",
+      "completedAtMs": 1763251200000,
+      "futureField": "ignored"
+    },
+    {
+      "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Book.epub",
+      "sizeBytes": 20,
+      "mimeType": "application/epub+zip",
+      "kind": "document",
+      "state": "complete",
+      "completedAtMs": 1763200000000
+    },
+    {
+      "id": "60f880101f5cfcdda68be53790ce3112",
+      "name": "hidden song.mp3",
+      "sizeBytes": 5242880,
+      "mimeType": "audio/mpeg",
+      "kind": "audio",
+      "state": "complete",
+      "completedAtMs": 1763164800000
+    }
+  ],
+  "futureTopLevel": true
+}

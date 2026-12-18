@@ -1,0 +1,205 @@
+{
+  "description": "File name in Incoming -> listed or not, kind, mimeType and the list's display name (spec 9.1). extension = fileExtensionOf(name): trailing spaces and dots dropped, text after the last dot, lowercased.",
+  "table": {
+    "mkv": {
+      "kind": "video",
+      "mimeType": "video/x-matroska"
+    },
+    "webm": {
+      "kind": "video",
+      "mimeType": "video/webm"
+    },
+    "mp4": {
+      "kind": "video",
+      "mimeType": "video/mp4"
+    },
+    "m4v": {
+      "kind": "video",
+      "mimeType": "video/mp4"
+    },
+    "mov": {
+      "kind": "video",
+      "mimeType": "video/quicktime"
+    },
+    "avi": {
+      "kind": "video",
+      "mimeType": "video/x-msvideo"
+    },
+    "mpg": {
+      "kind": "video",
+      "mimeType": "video/mpeg"
+    },
+    "mpeg": {
+      "kind": "video",
+      "mimeType": "video/mpeg"
+    },
+    "ts": {
+      "kind": "video",
+      "mimeType": "video/mp2t"
+    },
+    "m2ts": {
+      "kind": "video",
+      "mimeType": "video/mp2t"
+    },
+    "wmv": {
+      "kind": "video",
+      "mimeType": "video/x-ms-wmv"
+    },
+    "ogv": {
+      "kind": "video",
+      "mimeType": "video/ogg"
+    },
+    "mka": {
+      "kind": "audio",
+      "mimeType": "audio/x-matroska"
+    },
+    "mp3": {
+      "kind": "audio",
+      "mimeType": "audio/mpeg"
+    },
+    "m4a": {
+      "kind": "audio",
+      "mimeType": "audio/mp4"
+    },
+    "aac": {
+      "kind": "audio",
+      "mimeType": "audio/aac"
+    },
+    "flac": {
+      "kind": "audio",
+      "mimeType": "audio/flac"
+    },
+    "ogg": {
+      "kind": "audio",
+      "mimeType": "audio/ogg"
+    },
+    "oga": {
+      "kind": "audio",
+      "mimeType": "audio/ogg"
+    },
+    "opus": {
+      "kind": "audio",
+      "mimeType": "audio/ogg"
+    },
+    "wav": {
+      "kind": "audio",
+      "mimeType": "audio/wav"
+    },
+    "wma": {
+      "kind": "audio",
+      "mimeType": "audio/x-ms-wma"
+    }
+  },
+  "cases": [
+    {
+      "name": "Film.mkv",
+      "listed": true,
+      "extension": "mkv",
+      "kind": "video",
+      "mimeType": "video/x-matroska",
+      "displayName": "Film.mkv"
+    },
+    {
+      "name": "x.MKV ",
+      "listed": true,
+      "extension": "mkv",
+      "kind": "video",
+      "mimeType": "video/x-matroska",
+      "displayName": "x.MKV "
+    },
+    {
+      "name": "film.mkv.",
+      "listed": true,
+      "extension": "mkv",
+      "kind": "video",
+      "mimeType": "video/x-matroska",
+      "displayName": "film.mkv."
+    },
+    {
+      "name": "film.mkv. . ",
+      "listed": true,
+      "extension": "mkv",
+      "kind": "video",
+      "mimeType": "video/x-matroska",
+      "displayName": "film.mkv. . "
+    },
+    {
+      "name": ".mkv",
+      "listed": true,
+      "extension": "mkv",
+      "kind": "video",
+      "mimeType": "video/x-matroska",
+      "displayName": "mkv"
+    },
+    {
+      "name": "Clip.Mp4",
+      "listed": true,
+      "extension": "mp4",
+      "kind": "video",
+      "mimeType": "video/mp4",
+      "displayName": "Clip.Mp4"
+    },
+    {
+      "name": "song.OPUS",
+      "listed": true,
+      "extension": "opus",
+      "kind": "audio",
+      "mimeType": "audio/ogg",
+      "displayName": "song.OPUS"
+    },
+    {
+      "name": "a.m2ts",
+      "listed": true,
+      "extension": "m2ts",
+      "kind": "video",
+      "mimeType": "video/mp2t",
+      "displayName": "a.m2ts"
+    },
+    {
+      "name": "noext",
+      "listed": false,
+      "extension": ""
+    },
+    {
+      "name": "file.",
+      "listed": false,
+      "extension": ""
+    },
+    {
+      "name": "film.apk",
+      "listed": false,
+      "extension": "apk"
+    },
+    {
+      "name": "movie.mkv.exe",
+      "listed": false,
+      "extension": "exe"
+    },
+    {
+      "name": "archive.zip",
+      "listed": false,
+      "extension": "zip"
+    },
+    {
+      "name": "page.html",
+      "listed": false,
+      "extension": "html"
+    },
+    {
+      "name": ".hidden song.mp3",
+      "listed": true,
+      "extension": "mp3",
+      "kind": "audio",
+      "mimeType": "audio/mpeg",
+      "displayName": "hidden song.mp3"
+    },
+    {
+      "name": "Track 01.FLAC",
+      "listed": true,
+      "extension": "flac",
+      "kind": "audio",
+      "mimeType": "audio/flac",
+      "displayName": "Track 01.FLAC"
+    }
+  ]
+}

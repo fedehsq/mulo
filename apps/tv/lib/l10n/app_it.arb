@@ -1,0 +1,298 @@
+{
+  "@@locale": "it",
+  "phonesIntro": "Guarda qui i video e ascolta la musica che il telefono ha finito di scaricare, sulla rete di casa.",
+  "@phonesIntro": {
+    "description": "Under the title of the home screen."
+  },
+  "phonesEmpty": "Non hai ancora abbinato un telefono: abbinane uno per vedere i suoi file.",
+  "@phonesEmpty": {
+    "description": "The home screen with no paired phones."
+  },
+  "phonesLoadFailed": "Non riesco a leggere i telefoni abbinati.",
+  "@phonesLoadFailed": {
+    "description": "The keychain does not answer."
+  },
+  "phonesPairAction": "Abbina un telefono",
+  "@phonesPairAction": {
+    "description": "The card that shows the QR, and the title of that screen."
+  },
+  "phonePairedOn": "Abbinato il {date}",
+  "@phonePairedOn": {
+    "description": "Under the name of a paired phone: when. Names are not unique, the date tells them apart.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "actionRetry": "Riprova",
+  "@actionRetry": {
+    "description": "Does a failed operation again."
+  },
+  "actionCancel": "Annulla",
+  "@actionCancel": {
+    "description": "Closes a screen or a dialog without doing anything."
+  },
+  "pairingInstructions": "Sul telefono, accendi «Condividi in casa» nelle impostazioni dell'app, poi inquadra questo codice con la fotocamera.",
+  "@pairingInstructions": {
+    "description": "Next to the QR."
+  },
+  "pairingPrivacyNote": "Il codice vale due minuti, come una password: non mostrarlo ad altri.",
+  "@pairingPrivacyNote": {
+    "description": "Under the QR's instructions."
+  },
+  "pairingCountdown": "Il codice scade fra {time}",
+  "@pairingCountdown": {
+    "description": "Next to the QR, the time left; time is m:ss.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pairingPreparing": "Preparo il codice…",
+  "@pairingPreparing": {
+    "description": "The listener is opening."
+  },
+  "pairingClaiming": "«{name}» ha risposto: completo l'abbinamento…",
+  "@pairingClaiming": {
+    "description": "The phone announced itself; name is the name the phone gave itself.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pairingSucceeded": "Abbinato con «{name}».",
+  "@pairingSucceeded": {
+    "description": "The pairing succeeded; name is the phone's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pairingOpenFiles": "Vedi i file",
+  "@pairingOpenFiles": {
+    "description": "After the pairing, opens the phone's files."
+  },
+  "pairingExpired": "Il codice è scaduto senza che il telefono rispondesse. Controlla che la TV e il telefono siano sulla stessa rete di casa.",
+  "@pairingExpired": {
+    "description": "The QR expired."
+  },
+  "pairingNewCode": "Mostra un nuovo codice",
+  "@pairingNewCode": {
+    "description": "Reopens the listener with a new QR."
+  },
+  "pairingNoAddress": "La TV non ha un indirizzo sulla rete di casa: collegala al Wi-Fi o al cavo e riprova.",
+  "@pairingNoAddress": {
+    "description": "No network interface with a private address."
+  },
+  "pairingClaimRejected": "Il telefono ha rifiutato l'abbinamento: un altro dispositivo potrebbe aver usato il codice prima della TV. Sul telefono togli dai dispositivi abbinati quello che non riconosci, poi mostra un nuovo codice.",
+  "@pairingClaimRejected": {
+    "description": "The phone refused the claim."
+  },
+  "pairingWrongCertificate": "All'indirizzo del telefono ha risposto un altro dispositivo. Mostra un nuovo codice e riprova.",
+  "@pairingWrongCertificate": {
+    "description": "The certificate is not the one announced."
+  },
+  "pairingUnreachable": "Il telefono ha risposto, ma poi non sono riuscito a raggiungerlo. Mostra un nuovo codice e riprova.",
+  "@pairingUnreachable": {
+    "description": "The claim does not reach the phone."
+  },
+  "pairingBadResponse": "Il telefono ha risposto in un modo che non capisco: aggiorna l'app sul telefono e sulla TV.",
+  "@pairingBadResponse": {
+    "description": "An answer outside the protocol."
+  },
+  "pairingNotSaved": "Il telefono ha accettato l'abbinamento, ma la TV non è riuscita a salvarlo. Sul telefono togli dai dispositivi abbinati quello che qui non compare, poi mostra un nuovo codice.",
+  "@pairingNotSaved": {
+    "description": "The keychain did not save the pairing."
+  },
+  "phoneFilesSearching": "Cerco il telefono…",
+  "@phoneFilesSearching": {
+    "description": "Looking for the phone on the home network."
+  },
+  "phoneFilesEmpty": "Il telefono non ha file finiti da mostrare: qui compaiono i video e la musica che ha finito di scaricare.",
+  "@phoneFilesEmpty": {
+    "description": "The phone has no finished files."
+  },
+  "phoneFilesNotFound": "Non trovo il telefono.",
+  "@phoneFilesNotFound": {
+    "description": "No address showed the phone's certificate."
+  },
+  "phoneFilesNotFoundHint": "Controlla che sia sulla stessa rete di casa della TV e che «Condividi in casa» sia accesa. Se hai ripristinato il telefono o reinstallato l'app, abbinalo di nuovo.",
+  "@phoneFilesNotFoundHint": {
+    "description": "Under «Telefono non trovato»."
+  },
+  "phoneFilesRevoked": "Il telefono ha tolto la TV dai suoi dispositivi: abbinalo di nuovo per rivedere i suoi file.",
+  "@phoneFilesRevoked": {
+    "description": "The phone answers 401."
+  },
+  "phonePairAgain": "Abbina di nuovo",
+  "@phonePairAgain": {
+    "description": "Opens the QR to pair the phone again."
+  },
+  "phoneForget": "Dimentica",
+  "@phoneForget": {
+    "description": "Removes the phone from the TV's pairings."
+  },
+  "phoneForgetTitle": "Dimenticare «{name}»?",
+  "@phoneForgetTitle": {
+    "description": "Title of the dialog confirming that a phone is forgotten; name is the phone's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneForgetBody": "La TV non vedrà più i suoi file. Per riaverli dovrai abbinarlo di nuovo.",
+  "@phoneForgetBody": {
+    "description": "The body of the dialog confirming that a phone is forgotten."
+  },
+  "phoneForgetFailed": "Non sono riuscito a dimenticare il telefono. Riprova.",
+  "@phoneForgetFailed": {
+    "description": "«Dimentica» failed because the storage refused the removal: the phone stays in the list."
+  },
+  "phoneFileKindVideo": "Video",
+  "@phoneFileKindVideo": {
+    "description": "The type of a file on the phone."
+  },
+  "phoneFileKindAudio": "Audio",
+  "@phoneFileKindAudio": {
+    "description": "The type of a file on the phone."
+  },
+  "phoneFileDetails": "{kind} · {size}",
+  "@phoneFileDetails": {
+    "description": "Under the name of a file on the phone: type and size.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeBytes": "{value} B",
+  "@sizeBytes": {
+    "description": "Size in bytes.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sizeKilobytes": "{value} KB",
+  "@sizeKilobytes": {
+    "description": "Size in kilobytes.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sizeMegabytes": "{value} MB",
+  "@sizeMegabytes": {
+    "description": "Size in megabytes.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "sizeGigabytes": "{value} GB",
+  "@sizeGigabytes": {
+    "description": "Size in gigabytes.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
+  "phonePlayOpening": "Apro il file dal telefono…",
+  "@phonePlayOpening": {
+    "description": "The player is opening."
+  },
+  "phonePlayFileGone": "Il file non è più sul telefono.",
+  "@phonePlayFileGone": {
+    "description": "The file is no longer in the phone's list."
+  },
+  "phonePlayNotFound": "Non trovo il telefono: controlla che sia sulla stessa rete di casa della TV e che «Condividi in casa» sia accesa.",
+  "@phonePlayNotFound": {
+    "description": "The phone does not answer when a file is opened."
+  },
+  "phonePlayFailed": "Non riesco ad aprire il file dal telefono: torna indietro e riprova.",
+  "@phonePlayFailed": {
+    "description": "Something of ours did not start."
+  },
+  "playerPlay": "Riproduci",
+  "@playerPlay": {
+    "description": "The player's play button."
+  },
+  "playerPause": "Pausa",
+  "@playerPause": {
+    "description": "The player's pause button."
+  },
+  "playerBuffering": "Sto caricando",
+  "@playerBuffering": {
+    "description": "The player is waiting for data."
+  },
+  "playerSeekBar": "Posizione nel file: le frecce saltano di dieci secondi",
+  "@playerSeekBar": {
+    "description": "The label of the player's bar, for whoever reads it with TalkBack."
+  },
+  "playerError": "Non riesco a far partire questo file. Prova un altro punto, o riprova più tardi.",
+  "@playerError": {
+    "description": "The player stopped on an error."
+  },
+  "playerTime": "{minutes}:{seconds}",
+  "@playerTime": {
+    "description": "An instant of the file in the player: minutes and seconds, already written as digits.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "playerTimeHours": "{hours}:{minutes}:{seconds}",
+  "@playerTimeHours": {
+    "description": "An instant of the file in the player, from one hour up: hours, minutes and seconds, already written as digits.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "phonePlaySuspended": "Ho fermato la riproduzione quando sei uscito dall'app.",
+  "@phonePlaySuspended": {
+    "description": "Coming back to the app: the player had been closed in the background."
+  },
+  "phonePlayResume": "Riprendi",
+  "@phonePlayResume": {
+    "description": "Reopens the file from the start: after the background, or after the phone stopped the playback."
+  },
+  "phonePlayStoppedByPhone": "Il telefono ha interrotto la riproduzione.",
+  "@phonePlayStoppedByPhone": {
+    "description": "«Interrompi» was pressed on the phone: the TV's player stopped."
+  }
+}

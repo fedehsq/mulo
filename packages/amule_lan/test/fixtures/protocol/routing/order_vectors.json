@@ -1,0 +1,431 @@
+{
+  "description": "Phone request handling (spec 8 and 6.5). auth: none (no header), invalid (a well-formed token no client has), valid. The file index is empty. The pending pairing, when present, has the secret of pairing/vectors.json and the phone's fingerprint is that file's. A 401 carries WWW-Authenticate: Bearer; allow is the Allow header of a 405. A 200 on claim returns claim_response.json's shape (token and clientId are random).",
+  "cases": [
+    {
+      "method": "GET",
+      "target": "/",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/API/v1/files",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/vX/files",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v01/files",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v0/files",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "unsupported_version",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v2",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "unsupported_version",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v2/files",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "unsupported_version",
+      "allow": null
+    },
+    {
+      "method": "POST",
+      "target": "/api/v2/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": null,
+      "status": 404,
+      "code": "unsupported_version",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 401,
+      "code": "unauthorized",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 401,
+      "code": "unauthorized",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files",
+      "auth": "invalid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 401,
+      "code": "unauthorized",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/nothing",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 401,
+      "code": "unauthorized",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/nothing",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 200,
+      "code": null,
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files?x=1",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 200,
+      "code": null,
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files/",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "not_found",
+      "allow": null
+    },
+    {
+      "method": "HEAD",
+      "target": "/api/v1/files",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 405,
+      "code": "method_not_allowed",
+      "allow": "GET"
+    },
+    {
+      "method": "get",
+      "target": "/api/v1/files",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 405,
+      "code": "method_not_allowed",
+      "allow": "GET"
+    },
+    {
+      "method": "get",
+      "target": "/api/v1/files",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 401,
+      "code": "unauthorized",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/info",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 200,
+      "code": null,
+      "allow": null
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/info",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 405,
+      "code": "method_not_allowed",
+      "allow": "GET"
+    },
+    {
+      "method": "DELETE",
+      "target": "/api/v1/clients/self",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 204,
+      "code": null,
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/clients/self",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 405,
+      "code": "method_not_allowed",
+      "allow": "DELETE"
+    },
+    {
+      "method": "DELETE",
+      "target": "/api/v1/clients/self",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 401,
+      "code": "unauthorized",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/content",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "file_not_found",
+      "allow": null
+    },
+    {
+      "method": "HEAD",
+      "target": "/api/v1/files/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/content",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "file_not_found",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files/XYZ/content",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 404,
+      "code": "file_not_found",
+      "allow": null
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/files/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/content",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 405,
+      "code": "method_not_allowed",
+      "allow": "GET, HEAD"
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/files/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/content",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 401,
+      "code": "unauthorized",
+      "allow": null
+    },
+    {
+      "method": "GET",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": null,
+      "status": 405,
+      "code": "method_not_allowed",
+      "allow": "POST"
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": false,
+      "body": null,
+      "status": 403,
+      "code": "pairing_closed",
+      "allow": null
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "valid",
+      "pendingPairing": false,
+      "body": null,
+      "status": 403,
+      "code": "pairing_closed",
+      "allow": null
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": "{\"proof\":\"0000000000000000000000000000000000000000000000000000000000000000\"}",
+      "status": 403,
+      "code": "pairing_proof_invalid",
+      "allow": null,
+      "description": "wrong proof"
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": "{\"proof\":\"f36901195528345f62b9f97bccacffe55f30423c0f9576a397c40d2fd8930cba\"}",
+      "status": 200,
+      "code": null,
+      "allow": null,
+      "description": "right proof"
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": "{\"proof\":\"F36901195528345F62B9F97BCCACFFE55F30423C0F9576A397C40D2FD8930CBA\"}",
+      "status": 400,
+      "code": "bad_request",
+      "allow": null,
+      "description": "uppercase proof"
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": "{}",
+      "status": 400,
+      "code": "bad_request",
+      "allow": null,
+      "description": "no proof"
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": "proof",
+      "status": 400,
+      "code": "bad_request",
+      "allow": null,
+      "description": "not JSON"
+    },
+    {
+      "method": "POST",
+      "target": "/api/v1/pairing/claim",
+      "auth": "none",
+      "pendingPairing": true,
+      "body": "{\"proof\":\"f36901195528345f62b9f97bccacffe55f30423c0f9576a397c40d2fd8930cba\",\"x\":1}",
+      "status": 200,
+      "code": null,
+      "allow": null,
+      "description": "unknown key ignored"
+    }
+  ]
+}

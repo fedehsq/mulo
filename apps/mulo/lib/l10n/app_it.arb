@@ -1,0 +1,1927 @@
+{
+  "@@locale": "it",
+  "actionRetry": "Riprova",
+  "@actionRetry": {
+    "description": "The action on an error state, under the message."
+  },
+  "actionRefresh": "Aggiorna",
+  "@actionRefresh": {
+    "description": "Action that reads the state or the results again."
+  },
+  "actionClear": "Cancella testo di ricerca",
+  "@actionClear": {
+    "description": "Accessible label of the round button that clears the search bar."
+  },
+  "actionDownload": "Scarica",
+  "@actionDownload": {
+    "description": "Action that starts downloading a search result."
+  },
+  "actionDownloadQueued": "In coda",
+  "@actionDownloadQueued": {
+    "description": "State of the Download button when the file is already among the transfers."
+  },
+  "actionPause": "Pausa",
+  "@actionPause": {
+    "description": "Action that pauses a download."
+  },
+  "actionResume": "Riprendi",
+  "@actionResume": {
+    "description": "Action that resumes a paused download."
+  },
+  "downloadStatusCompleted": "Finito",
+  "@downloadStatusCompleted": {
+    "description": "State of a finished file where nobody copies it to the public folder (the desktop). Where there is a copy, the export* texts apply."
+  },
+  "downloadStatusPaused": "In pausa",
+  "@downloadStatusPaused": {
+    "description": "State of a paused download."
+  },
+  "errorGeneric": "Qualcosa è andato storto. Riprova tra poco.",
+  "@errorGeneric": {
+    "description": "The message for an error the UI cannot say more about. An error we can name deserves its own message."
+  },
+  "errorDaemonStarting": "Il motore si sta ancora avviando: aspetta un attimo.",
+  "@errorDaemonStarting": {
+    "description": "The daemon answered 503: it is alive but does not have its internal link yet."
+  },
+  "connectionOptimal": "Connesso",
+  "@connectionOptimal": {
+    "description": "Green traffic-light state: at least one network connected. In the header pill a limited connection too (LowID and Kad firewalled); in the technical details that one has its own label."
+  },
+  "connectionLimited": "Connessione limitata",
+  "@connectionLimited": {
+    "description": "Yellow label of the technical details: connected, but on no network reachable from outside (eD2k on LowID or down, Kad firewalled or down)."
+  },
+  "connectionConnecting": "Mi sto collegando",
+  "@connectionConnecting": {
+    "description": "Traffic-light state while connecting to the servers or to Kad."
+  },
+  "connectionDisconnected": "Non collegato",
+  "@connectionDisconnected": {
+    "description": "Traffic-light state when no network is connected."
+  },
+  "advancedOptionsTitle": "Dettagli tecnici",
+  "@advancedOptionsTitle": {
+    "description": "Title of the panel with the network's technical details, for expert users."
+  },
+  "advancedAntiFakeHint": "{count, plural, =0{Filtro anti-fake e ordinamento fonti attivi} =1{Filtro anti-fake attivo (1 risultato sospetto nascosto)} other{Filtro anti-fake attivo ({count} risultati sospetti nascosti)}}",
+  "@advancedAntiFakeHint": {
+    "description": "Note on the anti-fake filter in the advanced panel.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchInProgress": "Cerco «{query}»…",
+  "@searchInProgress": {
+    "description": "Shown while the results are arriving from the eD2k servers and from Kad.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "networkEd2kConnected": "eD2k: connesso a {server} ({idType})",
+  "@networkEd2kConnected": {
+    "description": "Status line for the eD2k network connected.",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "idType": {
+        "type": "String"
+      }
+    }
+  },
+  "networkEd2kDisconnected": "eD2k: non connesso",
+  "@networkEd2kDisconnected": {
+    "description": "Status line for the eD2k network disconnected."
+  },
+  "networkKadConnected": "Kad: connesso ({mode})",
+  "@networkKadConnected": {
+    "description": "Status line for the Kad network connected.",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "networkKadConnectedUnknownMode": "Kad: connesso",
+  "@networkKadConnectedUnknownMode": {
+    "description": "Status line for the Kad network connected when the engine does not say whether it is behind a firewall: nothing is written about the firewall."
+  },
+  "networkKadDisconnected": "Kad: non connesso",
+  "@networkKadDisconnected": {
+    "description": "Status line for the Kad network disconnected."
+  },
+  "idHigh": "HighID",
+  "@idHigh": {
+    "description": "Open eD2k ID."
+  },
+  "idLow": "LowID",
+  "@idLow": {
+    "description": "eD2k ID behind NAT."
+  },
+  "kadOpen": "aperto",
+  "@kadOpen": {
+    "description": "Kad state, not firewalled."
+  },
+  "kadFirewalled": "dietro firewall",
+  "@kadFirewalled": {
+    "description": "Kad state, firewalled."
+  },
+  "searchHint": "Cerca un file…",
+  "@searchHint": {
+    "description": "Placeholder of the search field."
+  },
+  "searchEmptyPrompt": "Scrivi cosa cerchi: un titolo, un artista, un nome.",
+  "@searchEmptyPrompt": {
+    "description": "Text shown before the first search."
+  },
+  "searchNoResults": "Non ho trovato niente per «{query}». Prova con altre parole.",
+  "@searchNoResults": {
+    "description": "Text shown when a search has not returned any results yet.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "brandName": "Mulo.",
+  "@brandName": {
+    "description": "The product name, in the app's header. Not translated: a proper name rewritten in another language is an invented name. It stays the same in every .arb."
+  },
+  "brandTagline": "Condivisione semplice, zero configurazione",
+  "@brandTagline": {
+    "description": "The brand's motto (docs/design/brand/naming_reference.png), under the name at the bottom of the settings."
+  },
+  "openSourceLicenses": "Licenze open source",
+  "@openSourceLicenses": {
+    "description": "The button at the bottom of the settings, under the motto, that opens the licence page of the software the app includes."
+  },
+  "statusPillOptimal": "Connesso",
+  "@statusPillOptimal": {
+    "description": "Green status pill: at least one network connected, in any way."
+  },
+  "statusPillConnecting": "Mi sto collegando",
+  "@statusPillConnecting": {
+    "description": "Compact label while connecting."
+  },
+  "statusPillDisconnected": "Non collegato",
+  "@statusPillDisconnected": {
+    "description": "Compact label when the engine is not connected."
+  },
+  "tabSearch": "Cerca",
+  "@tabSearch": {
+    "description": "Label of the Search tab in the bottom bar."
+  },
+  "tabDownloads": "Download",
+  "@tabDownloads": {
+    "description": "Label of the Downloads tab in the bottom bar."
+  },
+  "tabSettings": "Impostazioni",
+  "@tabSettings": {
+    "description": "Label of the Settings tab in the bottom bar."
+  },
+  "categoryAll": "Tutti",
+  "@categoryAll": {
+    "description": "Category filter: all files."
+  },
+  "categoryDocuments": "Documenti e libri",
+  "@categoryDocuments": {
+    "description": "Category filter: documents and books."
+  },
+  "categoryVideo": "Video",
+  "@categoryVideo": {
+    "description": "Category filter: video."
+  },
+  "categoryAudio": "Musica e audio",
+  "@categoryAudio": {
+    "description": "Category filter: audio and music."
+  },
+  "categorySoftware": "Programmi",
+  "@categorySoftware": {
+    "description": "Category filter: programs."
+  },
+  "searchResultsFoundTitle": "Ecco cosa ho trovato",
+  "@searchResultsFoundTitle": {
+    "description": "Header of the search results list."
+  },
+  "searchOtherResults": "Altri risultati",
+  "@searchOtherResults": {
+    "description": "Divider above the results missing a word of the search."
+  },
+  "searchResultsReadyBadge": "{count, plural, =0{0 file pronti} =1{1 file pronto} other{{count} file pronti}}",
+  "@searchResultsReadyBadge": {
+    "description": "Badge with the number of results ready.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "availabilityGood": "Lo hanno in diversi",
+  "@availabilityGood": {
+    "description": "Availability of a result: a fair number of people have the file."
+  },
+  "searchAntiFakeBanner": "{count, plural, =0{Nascondo i file che dal nome sembrano pericolosi. È solo un controllo sul nome: non posso garantire che gli altri siano sicuri.} =1{Ho nascosto 1 file che dal nome sembrava pericoloso. È solo un controllo sul nome: non posso garantire che gli altri siano sicuri.} other{Ho nascosto {count} file che dal nome sembravano pericolosi. È solo un controllo sul nome: non posso garantire che gli altri siano sicuri.}}",
+  "@searchAntiFakeBanner": {
+    "description": "The filter: it is a heuristic, and this text must never call it a verification.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyFooterLead": "Da sapere:",
+  "@privacyFooterLead": {
+    "description": "Bold opening of the privacy note at the bottom of the Search screen."
+  },
+  "privacyFooterBody": "come ogni app di questo tipo, condivide con gli altri i file che scarichi, e chi li scambia con te può vedere il tuo indirizzo Internet. Scarica solo ciò che hai il diritto di condividere.",
+  "@privacyFooterBody": {
+    "description": "Rest of the privacy note, after privacyFooterLead."
+  },
+  "transfersActivityTitle": "Scaricamenti e invii",
+  "@transfersActivityTitle": {
+    "description": "Title of the summary card in the Downloads tab."
+  },
+  "totalDownloadSpeedLabel": "In arrivo",
+  "@totalDownloadSpeedLabel": {
+    "description": "Label of the total download speed."
+  },
+  "totalUploadSpeedLabel": "In uscita",
+  "@totalUploadSpeedLabel": {
+    "description": "Label of the total upload speed."
+  },
+  "downloadsTabActive": "In corso",
+  "@downloadsTabActive": {
+    "description": "Selector of the active transfers."
+  },
+  "downloadsTabCompleted": "Finiti",
+  "@downloadsTabCompleted": {
+    "description": "Selector of the completed transfers."
+  },
+  "downloadsEmptyActive": "Non sto scaricando niente. Cerca un file e comincio.",
+  "@downloadsEmptyActive": {
+    "description": "Message when there are no active downloads."
+  },
+  "downloadsEmptyCompleted": "Qui trovi i file finiti. Per ora non ce n'è nessuno.",
+  "@downloadsEmptyCompleted": {
+    "description": "Message when there are no completed downloads. Not «recently»: the list survives restarts."
+  },
+  "uploadsCardTitle": "File che invii agli altri",
+  "@uploadsCardTitle": {
+    "description": "Title of the outgoing sharing card."
+  },
+  "uploadsThankYouTitle": "Grazie per mantenere attiva la rete!",
+  "@uploadsThankYouTitle": {
+    "description": "Title of the P2P thank-you box."
+  },
+  "uploadsThankYouBody": "I file che hai scaricato restano disponibili anche per gli altri, come quelli degli altri lo sono per te.",
+  "@uploadsThankYouBody": {
+    "description": "Text of the P2P thank-you box."
+  },
+  "worldNetworkTitle": "La rete nel mondo",
+  "@worldNetworkTitle": {
+    "description": "Title of the global statistics in the Downloads tab."
+  },
+  "worldIndexedFilesLabel": "File disponibili",
+  "@worldIndexedFilesLabel": {
+    "description": "Label of the counter of files on the network."
+  },
+  "worldConnectedUsersLabel": "Persone collegate alla rete",
+  "@worldConnectedUsersLabel": {
+    "description": "Label of the counter of users on the network."
+  },
+  "verifyAndUpdateTitle": "Problemi di collegamento?",
+  "@verifyAndUpdateTitle": {
+    "description": "Title of the connection refresh card."
+  },
+  "verifyAndUpdateSubtitle": "Se qualcosa non è collegato, riprovo subito.",
+  "@verifyAndUpdateSubtitle": {
+    "description": "Description of the connection refresh card."
+  },
+  "actionReconnectNetwork": "Riprova a collegarti",
+  "@actionReconnectNetwork": {
+    "description": "Label of the reconnect button."
+  },
+  "advancedTechnicalLink": "Dettagli tecnici",
+  "@advancedTechnicalLink": {
+    "description": "Last entry of Settings: opens the technical details screen."
+  },
+  "settingsStorageSectionTitle": "Download e spazio",
+  "@settingsStorageSectionTitle": {
+    "description": "Title of the storage section in Settings."
+  },
+  "settingsStorageSectionHint": "Su questo dispositivo",
+  "@settingsStorageSectionHint": {
+    "description": "Subtitle of the storage section in Settings."
+  },
+  "settingsSaveFolderTitle": "Cartella di salvataggio",
+  "@settingsSaveFolderTitle": {
+    "description": "Label of the save folder."
+  },
+  "settingsSaveFolderPath": "Memoria interna > Download > Mulo",
+  "@settingsSaveFolderPath": {
+    "description": "Friendly path of the save folder."
+  },
+  "settingsSaveFolderAppDocuments": "File > Su iPhone > Mulo.",
+  "@settingsSaveFolderAppDocuments": {
+    "description": "Path of the save folder on iOS: the app's own folder, as the Files app shows it (the last step is the app's name, which Files shows with its dot)."
+  },
+  "settingsSaveFolderAppDocumentsIpad": "File > Su iPad > Mulo.",
+  "@settingsSaveFolderAppDocumentsIpad": {
+    "description": "The same path on an iPad, where Files names the place after the iPad."
+  },
+  "badgeAutomatic": "Automatico",
+  "@badgeAutomatic": {
+    "description": "Badge for a setting managed automatically."
+  },
+  "actionChangeFolder": "Cambia",
+  "@actionChangeFolder": {
+    "description": "Opens the system picker to choose the folder for the copies."
+  },
+  "actionResetFolder": "Ripristina",
+  "@actionResetFolder": {
+    "description": "Goes back to the automatic folder Download > Mulo."
+  },
+  "saveFolderUnavailable": "Non trovo più la cartella che hai scelto: per ora salvo in Download > Mulo, e se ricompare torno a usarla.",
+  "@saveFolderUnavailable": {
+    "description": "Permission lost or folder gone: the copies go to the automatic folder."
+  },
+  "saveFolderDownloadsUnavailable": "Non posso scrivere nella cartella Download, quindi salvo qui. Se mi dai l'accesso, al prossimo avvio torno a usarla.",
+  "@saveFolderDownloadsUnavailable": {
+    "description": "Desktop: access denied to the folder under Downloads, so the finished files go to the engine's data folder, shown above."
+  },
+  "saveFolderCopiesHalted": "Non riesco a leggere l'elenco delle copie già fatte: per non rifarle tutte, per ora non ne faccio. I file finiti restano nella cartella del motore.",
+  "@saveFolderCopiesHalted": {
+    "description": "Desktop: the record of the copies made cannot be read, and the copies are halted so as not to duplicate every file."
+  },
+  "saveFolderChooseFailed": "Non posso usare questa cartella: scegline un'altra.",
+  "@saveFolderChooseFailed": {
+    "description": "SnackBar: the chosen folder cannot be used (Android did not grant the permission; on the desktop it is not writable or is inside the engine's data folder)."
+  },
+  "settingsDiskSpaceTitle": "Spazio per i download",
+  "@settingsDiskSpaceTitle": {
+    "description": "Title of the free-space row until the engine's settings are read: without a switch, the stop's title would promise a state nobody knows."
+  },
+  "settingsDiskStopTitle": "Mi fermo se lo spazio finisce",
+  "@settingsDiskStopTitle": {
+    "description": "Switch of the stop of downloads below the free-space threshold."
+  },
+  "settingsDiskStopSubtitle": "Spazio libero: {free}. Mi fermo se ne restano meno di {threshold}.",
+  "@settingsDiskStopSubtitle": {
+    "description": "Subtitle of the low-space stop switch, when it is on: the free space and the fixed threshold read from the engine.",
+    "placeholders": {
+      "free": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "diskStopOffTitle": "Togliere il limite di spazio?",
+  "@diskStopOffTitle": {
+    "description": "Dialog before turning off the low-space stop."
+  },
+  "diskStopOffBody": "Senza limite posso riempire tutto lo spazio libero: le altre app smetterebbero di funzionare bene, e i file che sto scaricando potrebbero rovinarsi.",
+  "@diskStopOffBody": {
+    "description": "Body of the dialog before turning off the low-space stop."
+  },
+  "diskStopOffConfirm": "Togli il limite",
+  "@diskStopOffConfirm": {
+    "description": "Confirm: turns off the low-space stop."
+  },
+  "diskStopOffKeep": "Lascia acceso",
+  "@diskStopOffKeep": {
+    "description": "Cancel: the low-space stop stays on."
+  },
+  "settingsSpeedSectionTitle": "Velocità",
+  "@settingsSpeedSectionTitle": {
+    "description": "Title of the speed profiles section."
+  },
+  "settingsSpeedTapHint": "Tocca per cambiare",
+  "@settingsSpeedTapHint": {
+    "description": "Hint of the speed profiles section."
+  },
+  "speedProfileMaxTitle": "Massima velocità",
+  "@speedProfileMaxTitle": {
+    "description": "Title of the maximum speed profile."
+  },
+  "speedProfileMaxBadge": "Predefinito",
+  "@speedProfileMaxBadge": {
+    "description": "Badge of the default profile."
+  },
+  "speedProfileMaxBody": "Scarico più in fretta che posso, senza limiti.",
+  "@speedProfileMaxBody": {
+    "description": "Description of the maximum speed profile."
+  },
+  "speedProfileBalancedTitle": "Bilanciata",
+  "@speedProfileBalancedTitle": {
+    "description": "Title of the balanced speed profile."
+  },
+  "speedProfileBalancedBody": "Vado più piano, per lasciare spazio alle altre cose che fai su Internet.",
+  "@speedProfileBalancedBody": {
+    "description": "Description of the balanced speed profile."
+  },
+  "speedProfileNightTitle": "Leggera",
+  "@speedProfileNightTitle": {
+    "description": "Title of the night speed profile."
+  },
+  "speedProfileNightBody": "Scarico piano, per non disturbare chi usa la tua stessa connessione.",
+  "@speedProfileNightBody": {
+    "description": "Description of the night speed profile."
+  },
+  "settingsMobileDataSectionTitle": "Dati mobili",
+  "@settingsMobileDataSectionTitle": {
+    "description": "Title of the section about the mobile network."
+  },
+  "settingsWifiOnlyTitle": "Scarica solo con Wi-Fi",
+  "@settingsWifiOnlyTitle": {
+    "description": "Title of the Wi-Fi only switch."
+  },
+  "settingsWifiOnlySubtitle": "Così non consumo i giga del tuo abbonamento",
+  "@settingsWifiOnlySubtitle": {
+    "description": "Subtitle of the Wi-Fi only switch."
+  },
+  "settingsKeepAliveTitle": "Continua a scaricare a schermo spento",
+  "@settingsKeepAliveTitle": {
+    "description": "Title of the background keep-alive switch (iOS: a silent audio session while downloading)."
+  },
+  "settingsKeepAliveSubtitle": "Tengo il motore acceso con un audio silenzioso. Consuma molta più batteria, e iOS può fermarlo lo stesso, per esempio durante una chiamata.",
+  "@settingsKeepAliveSubtitle": {
+    "description": "Subtitle of the background keep-alive switch: honest about its cost and its limits (docs/plans/ios.md, section 3)."
+  },
+  "actionDownloadAlreadyHave": "Già scaricato",
+  "@actionDownloadAlreadyHave": {
+    "description": "The Download button when the server says the file has already been downloaded."
+  },
+  "downloadStartFailed": "Non sono riuscito ad avviare il download. Riprova tra poco.",
+  "@downloadStartFailed": {
+    "description": "Error SnackBar of the Download button."
+  },
+  "linkAccepted": "Fatto: trovi il file nella scheda Download.",
+  "@linkAccepted": {
+    "description": "Positive outcome of a link pasted into the search."
+  },
+  "linkRejected": "Non riesco a usare questo link: controlla che sia completo. Forse il file è già tra i tuoi download.",
+  "@linkRejected": {
+    "description": "The daemon rejected the link (207 with ok:false)."
+  },
+  "statusPillUnavailable": "Non risponde",
+  "@statusPillUnavailable": {
+    "description": "Status pill when the local daemon does not answer."
+  },
+  "statusPillStarting": "In avvio",
+  "@statusPillStarting": {
+    "description": "Status pill before the first read from the daemon."
+  },
+  "errorEngineNotResponding": "Il motore non risponde: continuo a riprovare, non devi fare nulla.",
+  "@errorEngineNotResponding": {
+    "description": "The transport does not reach the local daemon."
+  },
+  "networkOptimalTitle": "Connesso",
+  "@networkOptimalTitle": {
+    "description": "Title: at least one network connected, in any way."
+  },
+  "networkOptimalBody": "Sei collegato: puoi cercare e scaricare.",
+  "@networkOptimalBody": {
+    "description": "Body: at least one network connected, in any way."
+  },
+  "networkConnectingTitle": "Mi sto collegando",
+  "@networkConnectingTitle": {
+    "description": "Title: connecting."
+  },
+  "networkConnectingBody": "Sto cercando altre persone a cui collegarmi: non devi fare niente, ci vuole un attimo.",
+  "@networkConnectingBody": {
+    "description": "Body: connecting."
+  },
+  "networkDisconnectedTitle": "Non sei collegato",
+  "@networkDisconnectedTitle": {
+    "description": "Title: no network connected."
+  },
+  "networkDisconnectedBody": "Ora non puoi cercare né scaricare. Controlla la connessione a Internet, poi tocca «Riprova a collegarti» qui sotto.",
+  "@networkDisconnectedBody": {
+    "description": "Body: no network connected, with what to do."
+  },
+  "networkUnavailableTitle": "Il motore non risponde",
+  "@networkUnavailableTitle": {
+    "description": "Title: the local daemon does not answer."
+  },
+  "networkUnavailableBody": "Continuo a riprovare. Se non si sblocca, chiudi l'app e riaprila.",
+  "@networkUnavailableBody": {
+    "description": "Body: the local daemon does not answer, with what to do."
+  },
+  "networkStartingTitle": "Sto avviando il motore",
+  "@networkStartingTitle": {
+    "description": "Title: no read has succeeded yet."
+  },
+  "networkStartingBody": "Non devi fare niente: ci vuole un attimo.",
+  "@networkStartingBody": {
+    "description": "Body: no read has succeeded yet."
+  },
+  "valueUnknown": "—",
+  "@valueUnknown": {
+    "description": "A number the daemon did not report: a dash is better than an invented number."
+  },
+  "worldCounter": "{value}",
+  "@worldCounter": {
+    "description": "Global counter, abbreviated according to the language.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "compact"
+      }
+    }
+  },
+  "speedKilobytes": "{value} KB/s",
+  "@speedKilobytes": {
+    "description": "Speed in kilobytes per second.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "speedMegabytes": "{value} MB/s",
+  "@speedMegabytes": {
+    "description": "Speed in megabytes per second.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "sizeBytes": "{value} B",
+  "@sizeBytes": {
+    "description": "Size in bytes.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sizeKilobytes": "{value} KB",
+  "@sizeKilobytes": {
+    "description": "Size in kilobytes.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sizeMegabytes": "{value} MB",
+  "@sizeMegabytes": {
+    "description": "Size in megabytes.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "sizeGigabytes": "{value} GB",
+  "@sizeGigabytes": {
+    "description": "Size in gigabytes.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
+  "storageMegabytes": "{value} MB",
+  "@storageMegabytes": {
+    "description": "Free-space threshold below a gigabyte.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storageGigabytes": "{value} GB",
+  "@storageGigabytes": {
+    "description": "Free-space threshold in gigabytes, with the decimals if there are any.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "itemCount": "{count}",
+  "@itemCount": {
+    "description": "A count on its own (badge, selector, groups)",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "reconnectRequested": "Ci riprovo: lo stato qui sopra si aggiorna da solo.",
+  "@reconnectRequested": {
+    "description": "Outcome of the reconnect button: the engine accepted, nothing more is promised."
+  },
+  "reconnectNotNeeded": "Sei già collegato: non serve fare altro.",
+  "@reconnectNotNeeded": {
+    "description": "Outcome of the button when there is nothing to reconnect."
+  },
+  "reconnectFailed": "Non ci sono riuscito: riprova tra poco.",
+  "@reconnectFailed": {
+    "description": "The reconnect button failed."
+  },
+  "downloadStatusHashing": "Sto controllando il file",
+  "@downloadStatusHashing": {
+    "description": "State hashing."
+  },
+  "downloadStatusAllocating": "Sto preparando lo spazio per il file",
+  "@downloadStatusAllocating": {
+    "description": "State allocating."
+  },
+  "downloadStatusCompleting": "Quasi finito: sto salvando il file",
+  "@downloadStatusCompleting": {
+    "description": "State completing."
+  },
+  "downloadStatusErroneous": "Questo file si è bloccato per un errore. Annullalo e cercalo di nuovo.",
+  "@downloadStatusErroneous": {
+    "description": "State erroneous."
+  },
+  "downloadStatusInsufficientDisk": "Spazio quasi finito: libera spazio, poi tocca Riprendi. Puoi anche togliere dalla lista i file finiti con la X.",
+  "@downloadStatusInsufficientDisk": {
+    "description": "State insufficient_disk."
+  },
+  "downloadStatusUnknown": "Non riesco a capire a che punto è questo file. Prova ad aggiornare.",
+  "@downloadStatusUnknown": {
+    "description": "State unknown."
+  },
+  "downloadsLoadFailed": "Non riesco a leggere l'elenco dei download.",
+  "@downloadsLoadFailed": {
+    "description": "Error state of the downloads list, above the Retry button."
+  },
+  "downloadActionFailed": "Non ci sono riuscito. Riprova tra poco.",
+  "@downloadActionFailed": {
+    "description": "Error SnackBar of pause, resume and cancel."
+  },
+  "actionRemoveFromList": "Togli dall'elenco",
+  "@actionRemoveFromList": {
+    "description": "The X on a completed download: removes only that one."
+  },
+  "actionCancelDownload": "Annulla il download",
+  "@actionCancelDownload": {
+    "description": "The X on an unfinished download."
+  },
+  "cancelDownloadTitle": "Annullare questo download?",
+  "@cancelDownloadTitle": {
+    "description": "Title of the cancel confirmation."
+  },
+  "cancelDownloadBody": "Smetto di scaricare «{name}» e cancello la parte già arrivata.",
+  "@cancelDownloadBody": {
+    "description": "Body of the cancel confirmation.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelDownloadConfirm": "Sì, annulla",
+  "@cancelDownloadConfirm": {
+    "description": "Confirms the cancellation."
+  },
+  "cancelDownloadKeep": "No, continua",
+  "@cancelDownloadKeep": {
+    "description": "Gives up the cancellation."
+  },
+  "preferencesLoadFailed": "Non riesco a leggere le impostazioni.",
+  "@preferencesLoadFailed": {
+    "description": "Loading the preferences failed."
+  },
+  "settingsSaveFailed": "Non sono riuscito a salvare la modifica. Riprova tra poco.",
+  "@settingsSaveFailed": {
+    "description": "The PATCH of the preferences failed."
+  },
+  "searchSortMostAvailableFirst": "Prima i più facili da scaricare",
+  "@searchSortMostAvailableFirst": {
+    "description": "Sort indicator: true because the order follows how many people have the file."
+  },
+  "availabilityHigh": "Lo hanno in tanti",
+  "@availabilityHigh": {
+    "description": "Availability of a result: many people have the file."
+  },
+  "availabilityLow": "Lo hanno in pochi",
+  "@availabilityLow": {
+    "description": "Availability of a result: few people have the file."
+  },
+  "availabilityNone": "Per ora non lo ha nessuno",
+  "@availabilityNone": {
+    "description": "Availability of a result with no sources."
+  },
+  "fileTypeVideo": "Video",
+  "@fileTypeVideo": {
+    "description": "File type of a result."
+  },
+  "fileTypeAudio": "Musica o audio",
+  "@fileTypeAudio": {
+    "description": "File type of a result."
+  },
+  "fileTypePicture": "Immagine",
+  "@fileTypePicture": {
+    "description": "File type of a result."
+  },
+  "fileTypeText": "Testo o libro",
+  "@fileTypeText": {
+    "description": "File type of a result: `.txt`, `.pdf`, `.epub`."
+  },
+  "fileTypeProgram": "Programma",
+  "@fileTypeProgram": {
+    "description": "File type of a result."
+  },
+  "fileTypeArchive": "Archivio compresso",
+  "@fileTypeArchive": {
+    "description": "File type of a result."
+  },
+  "fileTypeDiscImage": "Immagine di un disco",
+  "@fileTypeDiscImage": {
+    "description": "File type of a result: `.iso` and the like."
+  },
+  "fileTypeUnknown": "File",
+  "@fileTypeUnknown": {
+    "description": "File type the engine does not recognise."
+  },
+  "fileTypeLinkList": "Elenco di link",
+  "@fileTypeLinkList": {
+    "description": "Type of a result that is an eMule collection (`.emulecollection`): a list of ed2k links, not the files."
+  },
+  "linkListExplanation": "Contiene solo i link ai file, non i file.",
+  "@linkListExplanation": {
+    "description": "Line on the card of an eMule collection: explains why it weighs a few KB and that the app does not open it."
+  },
+  "completedGroupVideo": "Video",
+  "@completedGroupVideo": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "completedGroupAudio": "Musica e audio",
+  "@completedGroupAudio": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "completedGroupPicture": "Immagini",
+  "@completedGroupPicture": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "completedGroupText": "Testi e libri",
+  "@completedGroupText": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "completedGroupProgram": "Programmi",
+  "@completedGroupProgram": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "completedGroupArchive": "Archivi compressi",
+  "@completedGroupArchive": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "completedGroupDiscImage": "Immagini di dischi",
+  "@completedGroupDiscImage": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "completedGroupOther": "Altri file",
+  "@completedGroupOther": {
+    "description": "Title of the group of completed files of this type, in the Downloads tab."
+  },
+  "searchStillRunning": "Sto ancora cercando…",
+  "@searchStillRunning": {
+    "description": "Above the results, while the search goes on."
+  },
+  "searchClosedNote": "Questa ricerca è scaduta: rifalla per scaricare da qui.",
+  "@searchClosedNote": {
+    "description": "The engine closed the search: the results are shown but can no longer be downloaded."
+  },
+  "actionSearchAgain": "Cerca di nuovo",
+  "@actionSearchAgain": {
+    "description": "Runs a closed search again."
+  },
+  "fileDoesNotFit": "Questo file non ci sta: servono circa {size} liberi. Libera spazio e riprova: puoi anche togliere dalla lista i file finiti con la X.",
+  "@fileDoesNotFit": {
+    "description": "Before starting a download, if there is not enough space. The number accounts for the copy in the Download folder.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadsSending": "Ora stai inviando a {speed}",
+  "@uploadsSending": {
+    "description": "Subtitle of the sending card: the measured speed.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadsIdle": "Ora non stai inviando niente",
+  "@uploadsIdle": {
+    "description": "Subtitle of the sending card at zero speed."
+  },
+  "storageFreeLabel": "Spazio libero: {size}",
+  "@storageFreeLabel": {
+    "description": "Line in the Downloads tab; in the settings, subtitle of the low-space stop when it is off or not read yet.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadEtaUnderMinute": "Manca meno di un minuto",
+  "@downloadEtaUnderMinute": {
+    "description": "Time left, from the moving average."
+  },
+  "downloadEtaMinutes": "Mancano circa {count} minuti",
+  "@downloadEtaMinutes": {
+    "description": "Time left rounded to 5 minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadEtaHours": "{count, plural, =1{Manca circa 1 ora} other{Mancano circa {count} ore}}",
+  "@downloadEtaHours": {
+    "description": "Time left in hours.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadEtaDays": "{count, plural, =1{Manca circa 1 giorno} other{Mancano circa {count} giorni}}",
+  "@downloadEtaDays": {
+    "description": "Time left in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadEtaVeryLong": "Ci vorrà molto tempo: più di un mese",
+  "@downloadEtaVeryLong": {
+    "description": "Beyond a month no number is given."
+  },
+  "reconnectAlreadyConnecting": "Sto già provando a collegarmi: aspetta un attimo.",
+  "@reconnectAlreadyConnecting": {
+    "description": "Outcome of the button when a network is already connecting."
+  },
+  "statusPillNotReady": "Non pronto",
+  "@statusPillNotReady": {
+    "description": "Pill: amuleapi answers but is not attached to amuled (`ec_connected:false`)."
+  },
+  "networkNotReadyTitle": "Il motore non è pronto",
+  "@networkNotReadyTitle": {
+    "description": "Title: `ec_connected:false`, it is not a matter of the Internet."
+  },
+  "networkNotReadyBody": "Aspetta un attimo. Se non si sblocca, chiudi l'app e riaprila.",
+  "@networkNotReadyBody": {
+    "description": "Body: `ec_connected:false`."
+  },
+  "exportPreparing": "Sto preparando il file",
+  "exportReady": "Pronto: è nella cartella di salvataggio",
+  "exportNoSpace": "Non c'è spazio per copiarlo. Libera qualcosa sul telefono: poi riprovo da solo.",
+  "exportFailed": "Non sono riuscito a copiarlo. Riprovo da solo.",
+  "actionOpenFile": "Apri",
+  "actionShowInFolder": "Mostra nella cartella",
+  "@actionShowInFolder": {
+    "description": "Desktop: shows the finished file in its folder, in the system's file manager (the Finder on macOS)."
+  },
+  "openNoApp": "Non trovo un'app che apra questo file",
+  "openMissing": "Il file non è più nella cartella di salvataggio",
+  "openNotAllowed": "Per sicurezza questo tipo di file non lo apro da qui: lo trovi nella cartella.",
+  "removeCompletedTitle": "Togliere dalla lista?",
+  "removeCompletedBody": "Il file resta nella cartella di salvataggio. Smetto di condividerlo con gli altri.",
+  "removeCompletedConfirm": "Sì, togli",
+  "removeCompletedKeep": "No, lascia",
+  "removeNotConfirmed": "Non riesco a controllare la copia nella cartella di salvataggio: non tolgo niente. Riprova tra poco.",
+  "removeOnlyCopyTitle": "Cancellare il file?",
+  "removeOnlyCopyBody": "Nella cartella di salvataggio non trovo una copia di questo file: togliendolo dalla lista lo cancello anche dal disco, e smetto di condividerlo.",
+  "removeOnlyCopyConfirm": "Sì, cancella",
+  "removeCopyGone": "La copia nella cartella di salvataggio non c'è più: non tolgo niente. Tocca di nuovo la X se vuoi cancellare il file.",
+  "statusPillWaitingWifi": "Aspetto il Wi-Fi",
+  "waitingWifiTitle": "Aspetto il Wi-Fi: poi riparto da solo",
+  "waitingWifiBody": "Il telefono è sui dati mobili: non devi fare niente. Anche l'hotspot di un altro telefono conta come dati mobili.",
+  "downloadWaitingWifi": "Aspetto il Wi-Fi",
+  "statusPillStopped": "Fermo",
+  "engineStoppedTitle": "Il motore è fermo",
+  "engineStoppedBody": "L'hai fermato tu: non scarica e non invia file. Resta fermo finché non tocchi «Riavvia».",
+  "downloadEngineStopped": "Fermo",
+  "statusPillFailed": "Non parte",
+  "engineFailedTitle": "Il motore non riesce a partire",
+  "engineFailedMissingBinaries": "Manca una parte dell'app. Prova a reinstallarla.",
+  "engineFailedGaveUp": "Ci ho provato più volte, ma non riesco.",
+  "engineFailedStorage": "Non riesco a raggiungere la memoria in cui tengo i file. Controlla la scheda di memoria.",
+  "engineFailedRefused": "Qualcosa sul dispositivo non ha lasciato partire il motore.",
+  "engineFailedPortInUse": "Un altro programma occupa la porta che serve al motore. Chiudi quel programma, poi chiudi l'app e riaprila.",
+  "engineFailedStaleLock": "Nella cartella dei dati del motore c'è un file muleLock lasciato da un altro avvio, e non riesco a provare che sia mio. Se il motore non è acceso altrove, cancella quel file, poi chiudi l'app e riaprila.",
+  "engineFailedAdviceRestart": "Tocca «Riavvia».",
+  "engineFailedAdviceReopen": "Chiudi l'app e riaprila.",
+  "engineFailedBody": "{reason} {advice}",
+  "@engineFailedBody": {
+    "description": "Why the engine does not start (engineFailedGaveUp, engineFailedRefused, engineFailedStorage) and what to do: engineFailedAdviceRestart where there is the «Riavvia» button, engineFailedAdviceReopen where there is not (the desktop).",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "advice": {
+        "type": "String"
+      }
+    }
+  },
+  "actionRestartEngine": "Riavvia",
+  "wifiOnlyOffWarning": "Attenzione: ora posso consumare i dati mobili.",
+  "searchStillConnecting": "Mi sto ancora collegando: riprova tra poco.",
+  "errorEngineTryAgain": "Il motore non risponde. Riprova tra poco.",
+  "removeCopyMissing": "La copia nella cartella di salvataggio non c'è più: la sto rifacendo. Il file resta qui.",
+  "removeDifferentFile": "Questo file non è quello che ho copiato: non lo tolgo.",
+  "openRecopying": "La copia nella cartella di salvataggio non c'è più: la sto rifacendo.",
+  "exportWaitingEngine": "Lo copio nella cartella quando riavvii il motore",
+  "meteredWifiTitle": "Questo Wi-Fi conta i dati",
+  "meteredWifiBody": "È come l'hotspot di un telefono, quindi i download aspettano. Se per te va bene, spegni «Scarica solo con Wi-Fi».",
+  "actionOpenWifiSwitch": "Vai all'interruttore",
+  "settingsEngineSectionTitle": "Motore",
+  "settingsSharingNote": "Mentre è attivo, il motore invia agli altri i pezzi dei file che hai scaricato: questa rete funziona così.",
+  "actionStopEngine": "Ferma il motore",
+  "notificationsOffNote": "Gli avvisi sono spenti: non ti dico quando un file è pronto. Lo vedi comunque nella scheda Download.",
+  "actionOpenSystemSettings": "Apri le impostazioni",
+  "fileReadyOfferTitle": "Vuoi un avviso quando un file è pronto?",
+  "fileReadyOfferBody": "Il telefono ti chiederà il permesso. Serve solo per questo, e funziono anche senza.",
+  "fileReadyOfferAccept": "Sì, avvisami",
+  "fileReadyOfferDecline": "No, grazie",
+  "downloadStatusStoppedBelow": "Spazio quasi finito: mi fermo se restano meno di {size}. Libera spazio, poi tocca Riprendi. Puoi anche togliere dalla lista i file finiti con la X.",
+  "@downloadStatusStoppedBelow": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "wifiOnlyRefused": "Non sono riuscito a cambiare l'impostazione: resta com'era. Riprova tra poco.",
+  "@wifiOnlyRefused": {
+    "description": "SnackBar: the native side did not accept the change of a switch («solo Wi-Fi», the background keep-alive)."
+  },
+  "speedProfileCustomTitle": "Limiti personalizzati",
+  "@speedProfileCustomTitle": {
+    "description": "Title of the card when the bandwidth limits match no profile."
+  },
+  "speedProfileCustomBody": "Impostati altrove: in arrivo {down}, in uscita {up}. Tocca un profilo per cambiarli.",
+  "@speedProfileCustomBody": {
+    "description": "Description of the custom limits, with the real values read from the engine.",
+    "placeholders": {
+      "down": {
+        "type": "String"
+      },
+      "up": {
+        "type": "String"
+      }
+    }
+  },
+  "speedLimitNone": "nessun limite",
+  "@speedLimitNone": {
+    "description": "A bandwidth limit of zero: unlimited. Goes inside speedProfileCustomBody."
+  },
+  "conflictDownloadCompleted": "Questo file è già finito: lo trovi tra i Finiti.",
+  "@conflictDownloadCompleted": {
+    "description": "The engine refuses an action (409 download_completed) because the download is already complete."
+  },
+  "conflictDownloadHashing": "Sto ancora controllando questo file. Riprova tra poco.",
+  "@conflictDownloadHashing": {
+    "description": "The engine refuses an action (409 download_hashing) because it is verifying the file."
+  },
+  "conflictSelectionChanged": "Nel frattempo il file è cambiato. Riprova.",
+  "@conflictSelectionChanged": {
+    "description": "The engine refuses an action (409 selection_changed): the file changed between the read and the confirmation."
+  },
+  "privacyFooter": "{lead} {body}",
+  "@privacyFooter": {
+    "description": "The whole privacy note: privacyFooterLead, which the UI highlights, and privacyFooterBody.",
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadProgressLine": "{done} di {total} • {percent}",
+  "@downloadProgressLine": {
+    "description": "How much of a download has arrived, under the file name.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "storageFreeStopsBelow": "Spazio libero: {size}. I download si fermano se ne restano meno di {threshold}.",
+  "@storageFreeStopsBelow": {
+    "description": "Line in the Downloads tab when the engine stops at a threshold.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "speedDown": "↓ {speed}",
+  "@speedDown": {
+    "description": "An incoming speed, with the arrow.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "speedUp": "↑ {speed}",
+  "@speedUp": {
+    "description": "An outgoing speed, with the arrow.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "serversTitle": "Server eD2k",
+  "@serversTitle": {
+    "description": "Title of the section with the server list, in the technical details."
+  },
+  "serversAutoPriorityNote": "La priorità di ogni server la scelgo da solo, in base a quanti utenti ha e a quanto risponde in fretta.",
+  "@serversAutoPriorityNote": {
+    "description": "Note under the servers' title: the priority is not changed by hand."
+  },
+  "serverPriorityHigh": "Priorità alta",
+  "@serverPriorityHigh": {
+    "description": "Label of a server at high priority."
+  },
+  "serverPriorityNormal": "Priorità normale",
+  "@serverPriorityNormal": {
+    "description": "Label of a server at normal priority."
+  },
+  "serverPriorityLow": "Priorità bassa",
+  "@serverPriorityLow": {
+    "description": "Label of a server at low priority."
+  },
+  "serverConnectedBadge": "Collegato",
+  "@serverConnectedBadge": {
+    "description": "Mark on the server the engine is connected to."
+  },
+  "serverStatsLine": "Utenti {users} · File {files} · Ping {ping}",
+  "@serverStatsLine": {
+    "description": "A server's numbers; an unknown value is a dash.",
+    "placeholders": {
+      "users": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      },
+      "ping": {
+        "type": "String"
+      }
+    }
+  },
+  "serverPingValue": "{ms} ms",
+  "@serverPingValue": {
+    "description": "A server's ping in milliseconds.",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "actionConnectToServer": "Collegati",
+  "@actionConnectToServer": {
+    "description": "Button: connect to this server."
+  },
+  "actionRemoveServer": "Togli",
+  "@actionRemoveServer": {
+    "description": "Button: remove this server from the list."
+  },
+  "removeServerTitle": "Togliere questo server?",
+  "@removeServerTitle": {
+    "description": "Title of the confirmation before removing a server."
+  },
+  "removeServerBody": "«{name}» non sarà più nella lista. Puoi sempre aggiungerlo di nuovo.",
+  "@removeServerBody": {
+    "description": "Text of the confirmation before removing a server.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeServerKeep": "No, tienilo",
+  "@removeServerKeep": {
+    "description": "Button that cancels the removal of a server."
+  },
+  "removeServerConfirm": "Sì, togli",
+  "@removeServerConfirm": {
+    "description": "Button that confirms the removal of a server."
+  },
+  "serverListEmpty": "Nessun server nella lista.",
+  "@serverListEmpty": {
+    "description": "The server list is empty."
+  },
+  "actionAddServer": "Aggiungi un server",
+  "@actionAddServer": {
+    "description": "Button and title of the dialog that adds a server."
+  },
+  "serverAddressLabel": "Indirizzo (IP:porta)",
+  "@serverAddressLabel": {
+    "description": "Field of the address of a server or a node."
+  },
+  "serverAddressHint": "203.0.113.5:4661",
+  "@serverAddressHint": {
+    "description": "Example in the address field."
+  },
+  "serverAddressInvalid": "Scrivi un IP e una porta, per esempio 203.0.113.5:4661.",
+  "@serverAddressInvalid": {
+    "description": "Error under an address that is not IP:port."
+  },
+  "serverNameLabel": "Nome (facoltativo)",
+  "@serverNameLabel": {
+    "description": "Field of the name of a server to add."
+  },
+  "actionAdd": "Aggiungi",
+  "@actionAdd": {
+    "description": "Button that confirms the addition."
+  },
+  "actionCancel": "Annulla",
+  "@actionCancel": {
+    "description": "Button that closes a dialog without doing anything."
+  },
+  "actionUpdateServerList": "Aggiorna la lista da un URL",
+  "@actionUpdateServerList": {
+    "description": "Button that downloads a server.met."
+  },
+  "urlLabel": "Indirizzo web (URL)",
+  "@urlLabel": {
+    "description": "Field of the URL a list is downloaded from."
+  },
+  "urlInvalid": "Scrivi un indirizzo che comincia con http:// o https://.",
+  "@urlInvalid": {
+    "description": "Error under an invalid URL."
+  },
+  "actionUpdate": "Aggiorna",
+  "@actionUpdate": {
+    "description": "Button that confirms an update from a URL."
+  },
+  "serverConnectRequested": "Provo a collegarmi a {name}.",
+  "@serverConnectRequested": {
+    "description": "After asking to connect to a server.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serverRemoved": "Server tolto dalla lista.",
+  "@serverRemoved": {
+    "description": "After removing a server."
+  },
+  "serverAdded": "Server aggiunto: comparirà nella lista fra poco.",
+  "@serverAdded": {
+    "description": "After adding a server."
+  },
+  "serverListUpdateRequested": "Download avviato: i server nuovi compariranno fra poco.",
+  "@serverListUpdateRequested": {
+    "description": "After asking to update the server list."
+  },
+  "engineRejectedReason": "Il motore ha rifiutato: {reason}",
+  "@engineRejectedReason": {
+    "description": "A refusal from the engine, with the reason written by the engine itself (not translated).",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "kadTitle": "Rete Kad",
+  "@kadTitle": {
+    "description": "Title of the Kad section, in the technical details."
+  },
+  "actionUpdateKadNodes": "Aggiorna i nodi da un URL",
+  "@actionUpdateKadNodes": {
+    "description": "Button that downloads a nodes.dat."
+  },
+  "updateKadNodesNote": "Kad si ferma un momento e riparte con i nodi nuovi.",
+  "@updateKadNodesNote": {
+    "description": "Warning in the Kad nodes dialog."
+  },
+  "kadNodesUpdateRequested": "Download avviato: Kad ripartirà con i nodi nuovi.",
+  "@kadNodesUpdateRequested": {
+    "description": "After asking to update the Kad nodes."
+  },
+  "actionBootstrapKad": "Avvia da un nodo",
+  "@actionBootstrapKad": {
+    "description": "Button and title of the dialog that bootstraps Kad from a known node."
+  },
+  "kadBootstrapRequested": "Richiesta inviata al nodo.",
+  "@kadBootstrapRequested": {
+    "description": "After asking to bootstrap Kad from a node."
+  },
+  "actionPreview": "Anteprima",
+  "@actionPreview": {
+    "description": "On the card of an audio/video download that can already be watched: opens the preview."
+  },
+  "previewTitle": "Anteprima",
+  "@previewTitle": {
+    "description": "Title of the preview screen."
+  },
+  "previewNote": "È solo un'anteprima, per capire se il file è quello giusto: si vede soltanto la parte già arrivata.",
+  "@previewNote": {
+    "description": "Under the player: explains that it is not watching the whole file."
+  },
+  "previewOpening": "Preparo l'anteprima…",
+  "@previewOpening": {
+    "description": "While the preview session opens."
+  },
+  "previewWaitingParts": "Aspetto i pezzi del file che servono per cominciare: parto appena arrivano.",
+  "@previewWaitingParts": {
+    "description": "Parts are missing without which no player starts: the beginning, or the index some formats keep at the end."
+  },
+  "previewHeld": "Questo pezzo del file non è ancora arrivato: riparto da solo appena c'è.",
+  "@previewHeld": {
+    "description": "The player is reading a missing part and waits for it to arrive."
+  },
+  "previewSuspended": "Ho fermato l'anteprima quando sei uscito dall'app.",
+  "@previewSuspended": {
+    "description": "The app went to the background while the preview was open: server and player stopped until it is resumed."
+  },
+  "previewResume": "Riprendi",
+  "@previewResume": {
+    "description": "Button that reopens the suspended preview."
+  },
+  "previewFailedUnsupported": "Non so fare l'anteprima di questo tipo di file.",
+  "@previewFailedUnsupported": {
+    "description": "A format the preview does not read."
+  },
+  "previewFailedNotFound": "Il download non c'è più.",
+  "@previewFailedNotFound": {
+    "description": "The download was cancelled or removed while it was being watched."
+  },
+  "previewFailedUnavailable": "Non riesco a leggere il file adesso. Riprova tra poco.",
+  "@previewFailedUnavailable": {
+    "description": "The engine does not answer or the file does not open."
+  },
+  "previewPlay": "Riproduci",
+  "@previewPlay": {
+    "description": "Player button."
+  },
+  "previewPause": "Pausa",
+  "@previewPause": {
+    "description": "Player button."
+  },
+  "previewBuffering": "Sto caricando",
+  "@previewBuffering": {
+    "description": "Screen-reader label of the player's waiting indicator."
+  },
+  "previewSeekBar": "Posizione nel file: puoi saltare solo nei pezzi già arrivati",
+  "@previewSeekBar": {
+    "description": "Screen-reader label of the player's bar."
+  },
+  "previewPlayerError": "Non riesco a far partire questo file. Prova un altro punto, o riprova più tardi.",
+  "@previewPlayerError": {
+    "description": "Over the video: the player stopped with an error (a file that does not decode, or the player's security options not applied)."
+  },
+  "previewTime": "{minutes}:{seconds}",
+  "@previewTime": {
+    "description": "An instant of the file in the player: minutes and seconds, already written as digits (the minutes without a thousands separator, the seconds on two digits).",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "previewTimeHours": "{hours}:{minutes}:{seconds}",
+  "@previewTimeHours": {
+    "description": "An instant of the file in the player, from one hour up: hours, minutes and seconds, already written as digits (the hours without a thousands separator, minutes and seconds on two digits).",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actionClose": "Chiudi",
+  "@actionClose": {
+    "description": "Button that closes a screen after an outcome or an error."
+  },
+  "lanSectionTitle": "Condividi in casa",
+  "@lanSectionTitle": {
+    "description": "Title of the settings section on sharing the finished files with the paired devices, on the home network."
+  },
+  "lanToggleTitle": "Condividi i file finiti",
+  "@lanToggleTitle": {
+    "description": "Title of the row with the home sharing switch."
+  },
+  "lanStateListening": "Attiva: i dispositivi abbinati vedono i file finiti, sulla rete di casa.",
+  "@lanStateListening": {
+    "description": "Under the switch, when the phone is sharing."
+  },
+  "lanStateOff": "Spenta: nessun dispositivo vede i tuoi file.",
+  "@lanStateOff": {
+    "description": "Under the switch, when sharing is off."
+  },
+  "lanStateStarting": "Si sta avviando…",
+  "@lanStateStarting": {
+    "description": "Under the switch, on but the service has not started yet."
+  },
+  "lanStateNoWifi": "In pausa: non sei collegato a un Wi-Fi.",
+  "@lanStateNoWifi": {
+    "description": "Under the switch, on but without Wi-Fi."
+  },
+  "lanStateNoIpv4": "In pausa: questo Wi-Fi non mi dà un indirizzo che posso usare.",
+  "@lanStateNoIpv4": {
+    "description": "Under the switch, on but the Wi-Fi has no IPv4 address."
+  },
+  "lanStateUnknownNetwork": "In pausa: su questa rete non hai ancora abbinato un dispositivo.",
+  "@lanStateUnknownNetwork": {
+    "description": "Under the switch: sharing stops on the networks where no pairing has succeeded."
+  },
+  "lanStateBindFailed": "In pausa: la porta è occupata da un'altra app.",
+  "@lanStateBindFailed": {
+    "description": "Under the switch: another app holds the sharing port."
+  },
+  "lanEngineStoppedNote": "Il motore è fermo: condivido solo i file in casa.",
+  "@lanEngineStoppedNote": {
+    "description": "Note under the switch: sharing was turned on again with the engine stopped («Ferma» turns it off)."
+  },
+  "lanUploadLoweredNote": "Mentre guardi un file su un altro dispositivo, invio meno agli altri, così il video non si blocca.",
+  "@lanUploadLoweredNote": {
+    "description": "Note under the switch, while a paired device is playing a file."
+  },
+  "lanPairHint": "Per abbinare un computer o una TV, inquadra con la fotocamera il codice QR che mostrano.",
+  "@lanPairHint": {
+    "description": "How a device is paired: from the computer, which shows a QR."
+  },
+  "lanClientsTitle": "Dispositivi abbinati",
+  "@lanClientsTitle": {
+    "description": "Title of the list of paired devices."
+  },
+  "lanClientsEmpty": "Non hai ancora abbinato nessun dispositivo.",
+  "@lanClientsEmpty": {
+    "description": "The list of paired devices is empty."
+  },
+  "lanClientPairedOn": "Abbinato il {date}",
+  "@lanClientPairedOn": {
+    "description": "Under the name of a paired device: when. Names are not unique, the date tells them apart.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "lanRevokeTooltip": "Togli il dispositivo",
+  "@lanRevokeTooltip": {
+    "description": "Accessible label of the button that removes a paired device."
+  },
+  "lanRevokeTitle": "Togliere «{name}»?",
+  "@lanRevokeTitle": {
+    "description": "Title of the dialog confirming the removal of a paired device; name is the name the device gave itself.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lanRevokeBody": "Non vedrà più i tuoi file. Per riaverlo dovrai abbinarlo di nuovo.",
+  "@lanRevokeBody": {
+    "description": "Body of the dialog confirming the removal of a paired device."
+  },
+  "lanRevokeConfirm": "Togli",
+  "@lanRevokeConfirm": {
+    "description": "Button that confirms the removal of a paired device."
+  },
+  "pairTitle": "Abbina un dispositivo",
+  "@pairTitle": {
+    "description": "Title of the screen the computer's QR opens on the phone."
+  },
+  "pairReadyQuestion": "Vuoi che questo dispositivo veda i file finiti del telefono, sulla rete di casa?",
+  "@pairReadyQuestion": {
+    "description": "Under the name of the device asking to pair."
+  },
+  "pairAddress": "Indirizzo: {host}",
+  "@pairAddress": {
+    "description": "The address the phone will contact to pair; host is an IPv4.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pairUnknownNetworkWarning": "Questa rete è nuova: abbina solo se il codice è sul tuo schermo, adesso.",
+  "@pairUnknownNetworkWarning": {
+    "description": "Prominent warning when the pairing would happen on a network where no pairing has succeeded yet."
+  },
+  "pairAction": "Abbina",
+  "@pairAction": {
+    "description": "Button that confirms the pairing."
+  },
+  "pairInProgress": "Sto abbinando…",
+  "@pairInProgress": {
+    "description": "While the phone announces itself to the computer and waits for it to confirm."
+  },
+  "pairNoOffer": "Non c'è nessun abbinamento da confermare.",
+  "@pairNoOffer": {
+    "description": "The pairing screen opened without a code to confirm."
+  },
+  "pairInvalid": "Questo codice non funziona: inquadralo di nuovo.",
+  "@pairInvalid": {
+    "description": "The QR's link was rejected."
+  },
+  "pairExpired": "Il codice è scaduto: fanne mostrare uno nuovo sull'altro schermo.",
+  "@pairExpired": {
+    "description": "The code's two minutes have passed."
+  },
+  "pairUnavailable": "Su questo dispositivo la condivisione in casa non è disponibile.",
+  "@pairUnavailable": {
+    "description": "The feature does not exist on this device."
+  },
+  "pairSharingOff": "Per abbinare un dispositivo, accendi la condivisione in casa.",
+  "@pairSharingOff": {
+    "description": "Sharing is off; below is the button that turns it on."
+  },
+  "pairTurnOnSharing": "Accendi la condivisione",
+  "@pairTurnOnSharing": {
+    "description": "Button that turns sharing on from the pairing screen."
+  },
+  "pairServiceStopped": "La condivisione si sta avviando, riprova tra poco.",
+  "@pairServiceStopped": {
+    "description": "The sharing service has not started yet."
+  },
+  "pairBindFailed": "La porta è occupata da un'altra app: non posso abbinare.",
+  "@pairBindFailed": {
+    "description": "Another app holds the sharing port."
+  },
+  "pairNoWifi": "Collegati al Wi-Fi di casa.",
+  "@pairNoWifi": {
+    "description": "The phone is not on a Wi-Fi."
+  },
+  "pairNoIpv4": "Questo Wi-Fi non mi dà un indirizzo che posso usare: non posso abbinare.",
+  "@pairNoIpv4": {
+    "description": "The phone's Wi-Fi has no IPv4 address."
+  },
+  "pairNotSameNetwork": "Questo dispositivo non è sulla tua rete di casa.",
+  "@pairNotSameNetwork": {
+    "description": "None of the computer's addresses is in the phone's Wi-Fi network."
+  },
+  "pairAnnounceFailed": "L'altro dispositivo non ha risposto. Se è un computer, controlla che il suo firewall consenta l'app e che la sua rete non sia impostata come «pubblica».",
+  "@pairAnnounceFailed": {
+    "description": "The announce to the other device (a computer or a TV) failed; on a computer often because of its firewall."
+  },
+  "pairCancelled": "Abbinamento annullato.",
+  "@pairCancelled": {
+    "description": "The pairing was cancelled."
+  },
+  "pairPaired": "Abbinato! Controlla che anche l'altro dispositivo dica che è andata a buon fine: se non lo dice, togli «{name}» dai dispositivi abbinati.",
+  "@pairPaired": {
+    "description": "The pairing succeeded; name is the other device's (a computer or a TV). If it does not confirm, someone else may have taken its place.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tabPhones": "Sul telefono",
+  "@tabPhones": {
+    "description": "Label of the tab, on the computer, with the finished files of the paired phones."
+  },
+  "phonesTitle": "Telefoni abbinati",
+  "@phonesTitle": {
+    "description": "Title of the list of phones paired with this computer."
+  },
+  "phonesIntro": "Guarda qui i video e ascolta la musica che il telefono ha finito di scaricare, sulla rete di casa.",
+  "@phonesIntro": {
+    "description": "Under the tab's title: what it is for."
+  },
+  "phonesEmpty": "Non hai ancora abbinato un telefono.",
+  "@phonesEmpty": {
+    "description": "The list of paired phones is empty."
+  },
+  "phonesLoadFailed": "Non riesco a leggere i telefoni abbinati dal portachiavi.",
+  "@phonesLoadFailed": {
+    "description": "The system keychain did not give the pairings (for instance, access was denied)."
+  },
+  "phonesPairAction": "Abbina un telefono",
+  "@phonesPairAction": {
+    "description": "Button and title of the screen that shows the QR to scan with the phone."
+  },
+  "phonePairingInstructions": "Sul telefono, accendi «Condividi in casa» nelle impostazioni dell'app, poi inquadra questo codice con la fotocamera.",
+  "@phonePairingInstructions": {
+    "description": "Above the QR: how the phone is paired."
+  },
+  "phonePairingPrivacyNote": "Il codice vale due minuti, come una password: non mostrarlo ad altri.",
+  "@phonePairingPrivacyNote": {
+    "description": "Under the QR: whoever sees it during the two minutes can pair in the computer's place."
+  },
+  "phonePairingCountdown": "Il codice scade fra {time}",
+  "@phonePairingCountdown": {
+    "description": "Under the QR, the time left; time is m:ss.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "phonePairingPreparing": "Preparo il codice…",
+  "@phonePairingPreparing": {
+    "description": "Before the QR is ready."
+  },
+  "phonePairingClaiming": "«{name}» ha risposto: completo l'abbinamento…",
+  "@phonePairingClaiming": {
+    "description": "The phone announced itself; name is the name the phone gave itself.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phonePairingSucceeded": "Abbinato con «{name}».",
+  "@phonePairingSucceeded": {
+    "description": "The pairing succeeded; name is the phone's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phonePairingOpenFiles": "Vedi i file",
+  "@phonePairingOpenFiles": {
+    "description": "Button that, after the pairing, opens the phone's files."
+  },
+  "phonePairingExpired": "Il codice è scaduto senza che il telefono rispondesse.",
+  "@phonePairingExpired": {
+    "description": "The QR's two minutes have passed without a valid announce."
+  },
+  "phonePairingFirewallHint": "Se il telefono dice che il computer non ha risposto, controlla il firewall di questo computer: deve consentire le connessioni in entrata all'app e, su Windows, la rete non deve essere impostata come «pubblica».",
+  "@phonePairingFirewallHint": {
+    "description": "Under the expired code: macOS's firewall and Windows' «Public» networks block the phone's announce."
+  },
+  "phonePairingNewCode": "Mostra un nuovo codice",
+  "@phonePairingNewCode": {
+    "description": "Button that opens a new pairing, with a new QR."
+  },
+  "phonePairingNoAddress": "Questo computer non ha un indirizzo sulla rete di casa: collegalo al Wi-Fi o al cavo e riprova.",
+  "@phonePairingNoAddress": {
+    "description": "No interface with a private address: there is no QR to show."
+  },
+  "phonePairingClaimRejected": "Il telefono ha rifiutato l'abbinamento: un altro dispositivo potrebbe aver usato il codice prima di questo computer. Sul telefono togli dai dispositivi abbinati quello che non riconosci, poi mostra un nuovo codice.",
+  "@phonePairingClaimRejected": {
+    "description": "The phone refused the token request (someone may have used the QR first)."
+  },
+  "phonePairingWrongCertificate": "All'indirizzo del telefono ha risposto un altro dispositivo. Mostra un nuovo codice e riprova.",
+  "@phonePairingWrongCertificate": {
+    "description": "The certificate at the announced address is not the one announced."
+  },
+  "phonePairingUnreachable": "Il telefono ha risposto, ma poi non sono riuscito a raggiungerlo. Se il computer ha chiesto l'accesso alla rete locale, consentilo; poi mostra un nuovo codice e riprova.",
+  "@phonePairingUnreachable": {
+    "description": "After the announce the phone no longer answers."
+  },
+  "phonePairingBadResponse": "Il telefono ha risposto in un modo che non capisco: aggiorna l'app sul telefono e su questo computer.",
+  "@phonePairingBadResponse": {
+    "description": "The phone's answer does not follow the protocol."
+  },
+  "phoneFilesSearching": "Cerco il telefono…",
+  "@phoneFilesSearching": {
+    "description": "While the computer looks for the phone on the home network."
+  },
+  "phoneFilesEmpty": "Il telefono non ha file finiti da mostrare: qui compaiono i video e la musica che ha finito di scaricare.",
+  "@phoneFilesEmpty": {
+    "description": "The phone answers but its list is empty."
+  },
+  "phoneFilesNotFound": "Non trovo il telefono.",
+  "@phoneFilesNotFound": {
+    "description": "No address answered with the paired phone's certificate."
+  },
+  "phoneFilesNotFoundHint": "Controlla che sia sulla stessa rete Wi-Fi di questo computer e che «Condividi in casa» sia accesa. Se hai ripristinato il telefono o reinstallato l'app, abbinalo di nuovo.",
+  "@phoneFilesNotFoundHint": {
+    "description": "Under «Telefono non trovato»: what to check, and when a new QR is needed."
+  },
+  "phoneFilesRevoked": "Il telefono ha tolto questo computer dai suoi dispositivi: abbinalo di nuovo per rivedere i suoi file.",
+  "@phoneFilesRevoked": {
+    "description": "The phone answers 401: the pairing was revoked."
+  },
+  "phonePairAgain": "Abbina di nuovo",
+  "@phonePairAgain": {
+    "description": "Button that opens a new pairing, after a revocation or a phone not found."
+  },
+  "phoneForget": "Dimentica",
+  "@phoneForget": {
+    "description": "Button that removes a paired phone from this computer."
+  },
+  "phoneForgetTitle": "Dimenticare «{name}»?",
+  "@phoneForgetTitle": {
+    "description": "Title of the dialog confirming that a phone is forgotten; name is the phone's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneForgetBody": "Questo computer non vedrà più i suoi file. Per riaverli dovrai abbinarlo di nuovo.",
+  "@phoneForgetBody": {
+    "description": "Body of the dialog confirming that a phone is forgotten."
+  },
+  "phoneForgetFailed": "Non sono riuscito a dimenticare il telefono. Riprova.",
+  "@phoneForgetFailed": {
+    "description": "«Dimentica» failed because the removal could not be saved: the phone stays in the list."
+  },
+  "phoneFileKindVideo": "Video",
+  "@phoneFileKindVideo": {
+    "description": "The type of a file on the phone."
+  },
+  "phoneFileKindAudio": "Audio",
+  "@phoneFileKindAudio": {
+    "description": "The type of a file on the phone."
+  },
+  "phoneFileDetails": "{kind} · {size}",
+  "@phoneFileDetails": {
+    "description": "Under the name of a file on the phone: type and size.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "phonePlayOpening": "Apro il file dal telefono…",
+  "@phonePlayOpening": {
+    "description": "While the computer reaches the phone and opens the file in the player."
+  },
+  "phonePlayFileGone": "Il file non è più sul telefono.",
+  "@phonePlayFileGone": {
+    "description": "The chosen file is no longer in the phone's list."
+  },
+  "phonePlayNotFound": "Non trovo il telefono: controlla che sia sulla stessa rete Wi-Fi di questo computer e che «Condividi in casa» sia accesa.",
+  "@phonePlayNotFound": {
+    "description": "In the player, when the phone does not answer with its certificate."
+  },
+  "phonePlayFailed": "Non riesco ad aprire il file dal telefono: chiudi e riprova.",
+  "@phonePlayFailed": {
+    "description": "In the player, when something of ours did not start (the proxy, the keychain)."
+  },
+  "phonePairingNotSaved": "Il telefono ha accettato l'abbinamento, ma questo computer non è riuscito a salvarlo. Sul telefono togli dai dispositivi abbinati quello che qui non compare, poi mostra un nuovo codice.",
+  "@phonePairingNotSaved": {
+    "description": "The phone gave the token but this computer's keychain did not save it (access denied or an unreadable item): an orphan pairing stays on the phone."
+  },
+  "seriesEpisodeCount": "{count, plural, =1{1 episodio} other{{count} episodi}}",
+  "@seriesEpisodeCount": {
+    "description": "How many episodes of a series are among the results: only those found, never those missing.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesSeasonCount": "{count, plural, =1{1 stagione} other{{count} stagioni}}",
+  "@seriesSeasonCount": {
+    "description": "How many seasons of a series are among the results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesSummary": "{episodes} · {seasons}",
+  "@seriesSummary": {
+    "description": "Line under the title of a series: the number of episodes and of seasons, already written.",
+    "placeholders": {
+      "episodes": {
+        "type": "String"
+      },
+      "seasons": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonTitle": "Stagione {number}",
+  "@seasonTitle": {
+    "description": "Header of a season inside an open series.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "seasonSpecials": "Speciali",
+  "@seasonSpecials": {
+    "description": "Header of season 0, the special episodes."
+  },
+  "episodesWithoutSeason": "Episodi",
+  "@episodesWithoutSeason": {
+    "description": "Header of the episodes whose name does not say the season."
+  },
+  "episodeExtra": "Extra",
+  "@episodeExtra": {
+    "description": "Line of episode 0 of a season: a recap or special content, not an episode."
+  },
+  "episodeTitle": "Episodio {number}",
+  "@episodeTitle": {
+    "description": "Line of an episode inside an open series.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "episodeRangeTitle": "Episodi {first}–{last}",
+  "@episodeRangeTitle": {
+    "description": "Line of a file that holds several consecutive episodes.",
+    "placeholders": {
+      "first": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "last": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "episodeVariantsShow": "{count, plural, =1{Un'altra versione} other{Altre {count} versioni}}",
+  "@episodeVariantsShow": {
+    "description": "Shows the other files of the same episode.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "episodeVariantsHide": "Nascondi le altre versioni",
+  "@episodeVariantsHide": {
+    "description": "Hides the other files of the same episode."
+  },
+  "episodeOtherVersionTaken": "Hai già un'altra versione",
+  "@episodeOtherVersionTaken": {
+    "description": "Under the file that stands for an episode, when another version of the same episode is already queued, requested or downloaded."
+  },
+  "seriesFileCount": "{count, plural, =1{1 file} other{{count} file}}",
+  "@seriesFileCount": {
+    "description": "How many files a series with only extras (episode 0) has, in place of the number of episodes, under the title.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesEpisodeCountSoFar": "{count, plural, =1{1 episodio trovato finora} other{{count} episodi trovati finora}}",
+  "@seriesEpisodeCountSoFar": {
+    "description": "Under the title of a series while the search is still running: how many episodes have arrived, without the seasons, because the number grows and is not a total.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesExpand": "Mostra gli episodi",
+  "@seriesExpand": {
+    "description": "Tooltip and semantics of the arrow that opens a series."
+  },
+  "seriesCollapse": "Nascondi gli episodi",
+  "@seriesCollapse": {
+    "description": "Tooltip and semantics of the arrow that closes a series."
+  },
+  "seasonDownloadCount": "{count, plural, =1{Scarica l'episodio} other{Scarica {count} episodi}}",
+  "@seasonDownloadCount": {
+    "description": "Action on the header of a season of an open series (or of the specials, or of the episodes without a season): downloads one file for each episode not yet had, and says how many, because those found may be only part of the season.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonDownloadConfirmTitle": "{count, plural, =1{Scarico 1 episodio, {size}} other{Scarico {count} episodi, {size}}}",
+  "@seasonDownloadConfirmTitle": {
+    "description": "Confirmation before downloading a season's episodes: how many and how much they weigh in all.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonDownloadConfirmBody": "Gli episodi che hai già o che stai scaricando restano come sono.",
+  "@seasonDownloadConfirmBody": {
+    "description": "Body of the confirmation: what is not downloaded again."
+  },
+  "seasonDownloadConfirm": "Scarica",
+  "@seasonDownloadConfirm": {
+    "description": "Confirms downloading the season."
+  },
+  "seasonDownloadKeep": "No, lascia stare",
+  "@seasonDownloadKeep": {
+    "description": "Gives up downloading the season."
+  },
+  "seasonQueued": "{count, plural, =1{1 episodio in coda} other{{count} episodi in coda}}",
+  "@seasonQueued": {
+    "description": "SnackBar: all the season's episodes have started.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonPartlyQueued": "{started} di {total} episodi in coda",
+  "@seasonPartlyQueued": {
+    "description": "SnackBar: the engine refused some episodes; those keep their Download button.",
+    "placeholders": {
+      "started": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonDoesNotFit": "Questi episodi non ci stanno: servono circa {size} liberi. Libera spazio e riprova: puoi anche togliere dalla lista i file finiti con la X.",
+  "@seasonDoesNotFit": {
+    "description": "Before downloading a season, if there is not enough space for all the episodes: none of them starts. The number accounts for the copy in the Download folder.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "lanOpenCamera": "Apri la fotocamera",
+  "@lanOpenCamera": {
+    "description": "Button under the pairing hint: opens the system camera to scan the computer's QR."
+  },
+  "lanCameraMissing": "Da qui non riesco ad aprire la fotocamera: aprila tu e inquadra il codice.",
+  "@lanCameraMissing": {
+    "description": "Under «Apri la fotocamera», when the app cannot open it: no camera app, or a system that lets no app open it (iOS)."
+  },
+  "phonePlayStoppedByPhone": "Il telefono ha interrotto la riproduzione.",
+  "@phonePlayStoppedByPhone": {
+    "description": "«Interrompi» was pressed on the phone: this computer's player stopped."
+  },
+  "phonePlayResume": "Riprendi",
+  "@phonePlayResume": {
+    "description": "Reopens the phone's file from the start, after the phone stopped the playback."
+  },
+  "settingsStopAlsoStopsSharing": "Ferma anche la condivisione in casa.",
+  "@settingsStopAlsoStopsSharing": {
+    "description": "Under «Ferma il motore», with home sharing on: «Ferma» turns it off too."
+  },
+  "lanPlaybackPlaying": "In riproduzione su {device}: «{file}»",
+  "@lanPlaybackPlaying": {
+    "description": "Banner at the top of the app on the phone: a paired device is playing a shared file. The two names are not translated.",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "lanPlaybackStop": "Interrompi",
+  "@lanPlaybackStop": {
+    "description": "In the banner of whoever is playing: closes that device's streams; it stays paired and can reopen the file."
+  }
+}

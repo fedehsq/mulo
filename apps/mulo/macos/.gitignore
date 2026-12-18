@@ -1,0 +1,10 @@
+# Flutter-related
+**/Flutter/ephemeral/
+**/Pods/
+
+# Xcode-related
+**/dgph
+**/xcuserdata/
+
+# La firma di ogni sviluppatore (vedi Runner/Configs/AppInfo.xcconfig)
+**/Signing.local.xcconfig

@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "bad_request",
+      "message": "Malformed request."
+    }
+  }
+}

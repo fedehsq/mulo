@@ -1,0 +1,19 @@
+/*
+  The macOS runner's texts that are not in the app's menu: the menu bar item,
+  the notifications and the folder picker. In Italian, like the development
+  region: a Mac in a third language reads these, as with the menu (CLAUDE.md,
+  *Platforms*). The English twin is en.lproj/Localizable.strings.
+
+  The product name never appears mid-sentence (CLAUDE.md, *The product name
+  has one spelling*): the name guard reads this file too.
+*/
+
+/* The menu bar */
+"statusMenu.showWindow" = "Mostra finestra";
+"statusMenu.quit" = "Esci";
+
+/* A finished file's notification: the body is the file name */
+"notification.downloadFinished.title" = "Il tuo file è pronto";
+
+/* The copies folder picker: the button that confirms */
+"folderPanel.prompt" = "Scegli";

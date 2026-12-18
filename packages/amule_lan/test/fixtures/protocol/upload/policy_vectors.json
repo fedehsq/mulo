@@ -1,0 +1,324 @@
+{
+  "description": "decideUpload (spec 5.5) with cap 100 KiB/s. prefs null: login refused or amuleapi not answering.",
+  "capKibps": 100,
+  "cases": [
+    {
+      "description": "lower from Bilanciata",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": {
+        "down": 2048,
+        "up": 256
+      },
+      "record": null,
+      "expected": {
+        "type": "lower",
+        "patchUp": 100,
+        "record": {
+          "previousUp": 256,
+          "applied": {
+            "down": 2048,
+            "up": 100
+          }
+        }
+      }
+    },
+    {
+      "description": "lower from Massima (unlimited)",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": {
+        "down": 0,
+        "up": 0
+      },
+      "record": null,
+      "expected": {
+        "type": "lower",
+        "patchUp": 100,
+        "record": {
+          "previousUp": 0,
+          "applied": {
+            "down": 0,
+            "up": 100
+          }
+        }
+      }
+    },
+    {
+      "description": "Notte (128) is above the cap: lowered",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": {
+        "down": 512,
+        "up": 128
+      },
+      "record": null,
+      "expected": {
+        "type": "lower",
+        "patchUp": 100,
+        "record": {
+          "previousUp": 128,
+          "applied": {
+            "down": 512,
+            "up": 100
+          }
+        }
+      }
+    },
+    {
+      "description": "already at or below the cap",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": {
+        "down": 0,
+        "up": 100
+      },
+      "record": null,
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "below the cap",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": {
+        "down": 0,
+        "up": 50
+      },
+      "record": null,
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "engine not active",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": false,
+      "prefs": {
+        "down": 2048,
+        "up": 256
+      },
+      "record": null,
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "amuleapi not answering",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": null,
+      "record": null,
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "record already there (stream restarted within 60 s)",
+      "trigger": "streamStarted",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": {
+        "down": 2048,
+        "up": 100
+      },
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "restore after idle",
+      "trigger": "idle60s",
+      "activeStreams": 0,
+      "engineActive": true,
+      "prefs": {
+        "down": 2048,
+        "up": 100
+      },
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "restore",
+        "patchUp": 256,
+        "deleteRecord": true
+      }
+    },
+    {
+      "description": "Notte chosen mid-stream: forget, keep Notte",
+      "trigger": "idle60s",
+      "activeStreams": 0,
+      "engineActive": true,
+      "prefs": {
+        "down": 512,
+        "up": 128
+      },
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "forget",
+        "deleteRecord": true
+      }
+    },
+    {
+      "description": "download changed only: forget",
+      "trigger": "idle60s",
+      "activeStreams": 0,
+      "engineActive": true,
+      "prefs": {
+        "down": 1024,
+        "up": 100
+      },
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "forget",
+        "deleteRecord": true
+      }
+    },
+    {
+      "description": "restore at engine start",
+      "trigger": "engineReady",
+      "activeStreams": 0,
+      "engineActive": true,
+      "prefs": {
+        "down": 2048,
+        "up": 100
+      },
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "restore",
+        "patchUp": 256,
+        "deleteRecord": true
+      }
+    },
+    {
+      "description": "engine start while a stream runs: wait",
+      "trigger": "engineReady",
+      "activeStreams": 1,
+      "engineActive": true,
+      "prefs": {
+        "down": 2048,
+        "up": 100
+      },
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "no record",
+      "trigger": "idle60s",
+      "activeStreams": 0,
+      "engineActive": true,
+      "prefs": {
+        "down": 2048,
+        "up": 256
+      },
+      "record": null,
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "amuleapi not answering: keep record",
+      "trigger": "engineReady",
+      "activeStreams": 0,
+      "engineActive": true,
+      "prefs": null,
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "engine suspended: keep record",
+      "trigger": "idle60s",
+      "activeStreams": 0,
+      "engineActive": false,
+      "prefs": {
+        "down": 2048,
+        "up": 100
+      },
+      "record": {
+        "previousUp": 256,
+        "applied": {
+          "down": 2048,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "none"
+      }
+    },
+    {
+      "description": "restore to unlimited",
+      "trigger": "idle60s",
+      "activeStreams": 0,
+      "engineActive": true,
+      "prefs": {
+        "down": 0,
+        "up": 100
+      },
+      "record": {
+        "previousUp": 0,
+        "applied": {
+          "down": 0,
+          "up": 100
+        }
+      },
+      "expected": {
+        "type": "restore",
+        "patchUp": 0,
+        "deleteRecord": true
+      }
+    }
+  ]
+}

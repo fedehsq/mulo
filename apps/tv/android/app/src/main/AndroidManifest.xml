@@ -1,0 +1,76 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- `flutter create` puts it only in the debug and profile manifests: without
+         this line a release build opens no socket to the phone, and the log —
+         off in release — does not say so. A guard test holds it. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- The MulticastLock MainActivity takes while the app is in the foreground:
+         without it, many Wi-Fi drivers drop multicast, and the mDNS search for a
+         phone that changed address sees nothing. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+    <!-- The permission above makes Android declare Wi-Fi as required: a TV on
+         a cable (Fire TV Cube, an Ethernet adapter) does not need it, and there
+         the lock is harmless. -->
+    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+    <!-- A TV is driven with the remote: neither touch nor Leanback is
+         required, so the APK installs on Fire TV (which does not declare
+         Leanback) as well as on Android TV. -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <!-- No backup and no device-to-device transfer: a keychain restored
+         without its Keystore key cannot be read, as in the phone app.
+         allowBackup for Android 11 and older, dataExtractionRules from 12
+         (res/xml/data_extraction_rules.xml). Cleartext to the loopback proxy
+         only, for Media3 (res/xml/network_security_config.xml); no
+         usesCleartextTraffic. -->
+    <application
+        android:label="Mulo. TV"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <!-- LEANBACK_LAUNCHER for Android TV's apps row, LAUNCHER for Fire
+                 TV's app library: harmless where not needed. No VIEW filter:
+                 the TV shows the pairing link, it does not receive it. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

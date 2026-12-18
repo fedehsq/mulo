@@ -1,0 +1,12 @@
+/*
+  The Info.plist keys a person reads: today the reason for the local network
+  permission, which iOS shows the first time the engine asks the router to
+  open its ports, or home sharing announces the phone. Equal to the value in Info.plist, which is the Italian of
+  the development region. The English twin is en.lproj/InfoPlist.strings.
+
+  The product name never appears mid-sentence (CLAUDE.md, *The product name
+  has one spelling*): the name guard reads this file too.
+*/
+
+/* Why the app asks for the local network */
+"NSLocalNetworkUsageDescription" = "Il motore chiede al router di aprirgli le porte (NAT-PMP, PCP), per scaricare più in fretta; e la condivisione in casa mostra i file finiti ai tuoi dispositivi.";

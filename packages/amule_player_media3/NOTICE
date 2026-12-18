@@ -1,0 +1,20 @@
+amule_player_media3
+Copyright (c) 2026 The amule_player authors
+Licensed under the MIT License (see LICENSE).
+
+This package depends on third-party software:
+
+- AndroidX Media3 (androidx.media3:media3-exoplayer and the modules it
+  brings: -common, -container, -database, -datasource, -decoder, -extractor)
+  https://github.com/androidx/media
+  Apache License, Version 2.0. Copyright The Android Open Source Project.
+
+- Guava (com.google.guava:guava, failureaccess), brought by Media3
+  https://github.com/google/guava
+  Apache License, Version 2.0. Copyright The Guava Authors.
+
+None of them ships a NOTICE file. An application that ships them includes the
+Apache License 2.0 text.
+
+- amule_player (MIT), and through it media_kit, libmpv and FFmpeg, for the
+  fallback: see amule_player's NOTICE.

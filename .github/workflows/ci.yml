@@ -1,0 +1,431 @@
+# The CI. Five independent jobs, in parallel:
+#
+#   checks         analysis, formatting and every Dart suite, goldens excluded
+#   kotlin         the plugins' JUnit suites (the engine's, the two players')
+#   android-build  the debug APK, and the engine binaries inside it
+#   macos-build    the goldens, the debug macOS app, and the engine really starting
+#   ios-build      the iPhone app for the Simulator, and its engine really starting
+#
+# Flutter is always the one in `.fvmrc`, read by flutter-action: a version
+# written here too would drift from the first, and the goldens depend on the
+# engine (CLAUDE.md, Testing).
+name: CI
+
+# Push only on main and on tags: pushing another branch with a pull request
+# open would run everything twice. Branches without a pull request do not run.
+on:
+  push:
+    branches: [main]
+    tags: ["*"]
+  pull_request:
+
+# A new push to the same ref makes the previous run useless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    timeout-minutes: 25
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # A workflow GitHub finds invalid runs nothing and says only «workflow
+      # file issue»: `${{ runner.temp }}` in a job-level env did that to
+      # ci.yml and engine-ios.yml for every push after 854f7b1. Pinned by
+      # version and the SHA-256 of its release's checksums file.
+      - name: actionlint
+        run: |
+          archive="$RUNNER_TEMP/actionlint_1.7.12_linux_amd64.tar.gz"
+          curl -fsSL -o "$archive" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      # A lock rewritten by the CI is the sign of an SDK other than the pinned
+      # one: better to stop than to test with different dependencies.
+      - run: flutter pub get --enforce-lockfile
+
+      # From the root it analyzes packages/ too: it is a pub workspace.
+      - run: flutter analyze
+
+      # Without fvm the script falls back to the `dart` on the PATH, which here
+      # is the one of the SDK just installed.
+      - run: tool/format.sh --check
+
+      # The goldens run in the macOS job. Even with text drawn as blocks (the
+      # «CI» goldens, test/flutter_test_config.dart) Linux draws some rounded
+      # corners differently: tried with Flutter 3.50 in Docker, on Linux x64
+      # and arm64 (identical to each other), 6 goldens out of 14 differ from
+      # those generated on the Mac by 2-205 pixels.
+      - run: flutter test --exclude-tags golden
+        working-directory: apps/mulo
+
+      # What the two apps share, and the TV app: no goldens.
+      - run: flutter test
+        working-directory: apps/shared
+
+      - run: flutter test
+        working-directory: apps/tv
+
+      - run: dart test
+        working-directory: packages/amule_api
+
+      - run: flutter test
+        working-directory: packages/amule_engine
+
+      - run: flutter test
+        working-directory: packages/amule_player
+
+      # The TV's Media3 player, on a fake bridge.
+      - run: flutter test
+        working-directory: packages/amule_player_media3
+
+      # The MCP server, pure Dart; its end-to-end test runs
+      # `dart bin/amule_mcp.dart` against a fake amuleapi, with no engine.
+      - run: dart test
+        working-directory: packages/amule_mcp
+
+      # The home sharing client, pure Dart; its protocol fixtures are read by
+      # the `kotlin` job's JUnit suite too.
+      - run: dart test
+        working-directory: packages/amule_lan
+
+  kotlin:
+    timeout-minutes: 25
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # The app's Gradle build includes the Flutter plugin and the workspace's
+      # plugins: without the SDK and `pub get` it does not even configure.
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      # android/gradlew, gradle-wrapper.jar and local.properties are not in git
+      # (android/.gitignore), and `pub get` does not write them: the first
+      # build does. `--config-only` generates just those, building nothing.
+      - run: flutter build apk --config-only --debug
+        working-directory: apps/mulo
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - run: ./gradlew :amule_engine:testDebugUnitTest
+        working-directory: apps/mulo/android
+
+      # The player's Kotlin decisions (the frame-rate call, the surface references), through
+      # the same Gradle project: the phone app takes the player too.
+      - run: ./gradlew :amule_player:testDebugUnitTest
+        working-directory: apps/mulo/android
+
+      # The Media3 player's Kotlin decisions (retries, keep-screen-on, the state), through
+      # the TV's Gradle project: the phone app does not take that plugin (guarded), so its
+      # project does not include it. Its wrapper is written the same way.
+      - run: flutter build apk --config-only --debug
+        working-directory: apps/tv
+
+      - run: ./gradlew :amule_player_media3:testDebugUnitTest
+        working-directory: apps/tv/android
+
+  android-build:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      # The runner's disk is not enough: Gradle 9.5, AGP 9.3, the NDK AGP
+      # installs, media_kit's libmpv jars and the engine filled it, and
+      # `flutter build apk` died with «No space left on device» (run
+      # 43418902551). Remove the preinstalled toolchains this job does not use:
+      # .NET, Haskell, Boost, CodeQL, Swift, Julia, PowerShell, Azure CLI.
+      # The Android SDK (/usr/local/lib/android) stays: the build uses it.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL \
+            /usr/share/swift /usr/local/julia* /usr/local/share/powershell \
+            /opt/az /opt/microsoft
+          df -h /
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # The aMule archive the fetchAmuleBinaries* task downloads (~27 MB).
+      # Keyed on the file that pins its version and hash: when that changes, it
+      # is downloaded again. The task verifies it again at every use anyway.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/caches/amule_engine
+          key: amule-engine-android-${{ hashFiles('packages/amule_engine/amule_release.properties') }}
+
+      - run: flutter pub get --enforce-lockfile
+
+      # arm64 only, like the APK that is distributed (abiFilters in
+      # apps/mulo/android/app/build.gradle.kts): without it, Flutter also prepares
+      # arm and x64, which the filter then drops. Less work and less disk, same APK.
+      - run: flutter build apk --debug --target-platform android-arm64
+        working-directory: apps/mulo
+
+      # An APK without the engine installs and then has nothing to start.
+      - name: Check engine binaries in the APK
+        run: |
+          apk=apps/mulo/build/app/outputs/flutter-apk/app-debug.apk
+          listing="$(unzip -l "$apk")"
+          for lib in libamuled.so libamuleapi.so; do
+            if ! grep -q "lib/arm64-v8a/$lib\$" <<<"$listing"; then
+              echo "::error::lib/arm64-v8a/$lib missing from $apk"
+              exit 1
+            fi
+          done
+
+  macos-build:
+    timeout-minutes: 45
+    runs-on: macos-latest
+    env:
+      APP: apps/mulo/build/macos/Build/Products/Debug/Mulo.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      # The goldens here and not in `checks`: they are generated on a Mac, and
+      # on Linux some rounded corners are drawn differently (see `checks`).
+      # From one Mac to another only glyph rasterisation changed — the goldens
+      # with real text failed here because of it — and the «CI» goldens do not
+      # draw the text. Those with the real fonts (`goldens/macos/`) are not
+      # committed and do not run with `CI` in the environment.
+      - run: flutter test --tags golden
+        working-directory: apps/mulo
+
+      # alchemist's diff images: without them, a red golden in CI cannot be
+      # looked at.
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: golden-failures
+          path: apps/mulo/test/**/failures/
+
+      # The engine plugin's Swift decisions (iOS), on the Mac with no
+      # Simulator: the variable makes the manifest declare them and their
+      # tests only, without the Flutter package an app's build provides.
+      - name: Swift decisions of the engine plugin
+        run: swift test
+        working-directory: packages/amule_engine/ios/amule_engine
+        env:
+          AMULE_ENGINE_HOST_TESTS: '1'
+
+      # The aMule DMG (~60 MB) that engine_binaries.sh downloads from the Xcode
+      # build phase; AMULE_ENGINE_CACHE tells it where to keep it.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/amule_engine
+          key: amule-engine-macos-${{ hashFiles('packages/amule_engine/amule_release.properties') }}
+
+      - run: flutter build macos --debug
+        working-directory: apps/mulo
+        env:
+          AMULE_ENGINE_CACHE: ${{ runner.temp }}/amule_engine
+
+      # An app without the engine, or with the engine without its dylibs,
+      # starts and downloads nothing.
+      - name: Check engine binaries in the bundle
+        run: |
+          res="$APP/Contents/Resources"
+          for bin in amuled amuleapi; do
+            if [[ ! -x "$res/bin/$bin" ]]; then
+              echo "::error::$res/bin/$bin missing or not executable"
+              exit 1
+            fi
+          done
+          if ! compgen -G "$res/libs/*.dylib" >/dev/null; then
+            echo "::error::no .dylib in $res/libs"
+            exit 1
+          fi
+
+      # The bundle's engine, alone, on non-default ports and a scratch folder,
+      # with no eD2K/Kad networks and no UPnP. Not the app: it wants the
+      # keychain. `ec_connected: true` in the health says amuled started with
+      # its dylibs, launched amuleapi, and the two talk to each other.
+      - name: Smoke test the bundled engine
+        run: |
+          bin="$PWD/$APP/Contents/Resources/bin"
+          work="$RUNNER_TEMP/amule_smoke"
+          mkdir -p "$work/conf" "$work/temp" "$work/incoming"
+          api_port=14713
+          cat > "$work/conf/amule.conf" <<CONF
+          [eMule]
+          Port=14662
+          UDPPort=14672
+          UDPEnable=0
+          Autoconnect=0
+          ConnectToED2K=0
+          ConnectToKad=0
+          TempDir=$work/temp
+          IncomingDir=$work/incoming
+          UPnPEnabled=0
+          GeoIPEnabled=0
+          GeoIPAutoUpdate=0
+          [ExternalConnect]
+          AcceptExternalConnections=1
+          ECAddress=127.0.0.1
+          ECPort=14712
+          ECPassword=$(openssl rand -hex 16 | md5 -q)
+          [AmuleApi]
+          Enabled=1
+          BindAddress=127.0.0.1
+          HttpPort=$api_port
+          Path=$bin/amuleapi
+          CONF
+          openssl rand -hex 16 | HOME="$work/conf" "$bin/amuleapi" --config-dir="$work/conf" --set-admin-pass-stdin
+          HOME="$work/conf" "$bin/amuled" --config-dir="$work/conf" --log-stdout >"$work/amuled.log" 2>&1 &
+          amuled=$!
+          health=""
+          for _ in $(seq 1 60); do
+            health="$(curl -fsS "http://127.0.0.1:$api_port/api/v1/health" || true)"
+            if [[ "$health" == *'"ec_connected":true'* ]]; then break; fi
+            sleep 1
+          done
+          echo "health: $health"
+          # amuled, on exit, stops the amuleapi it launched. On SIGTERM it saves
+          # and exits within a second; an unbounded `wait`, with a stuck amuled,
+          # would hold the job until the timeout: after 30 s it is killed.
+          kill "$amuled" || true
+          for _ in $(seq 1 30); do
+            kill -0 "$amuled" 2>/dev/null || break
+            sleep 1
+          done
+          if kill -0 "$amuled" 2>/dev/null; then
+            echo "::warning::amuled did not exit within 30 s: kill -9"
+            kill -9 "$amuled" || true
+          fi
+          wait "$amuled" || true
+          if [[ "$health" != *'"ec_connected":true'* ]]; then
+            cat "$work/amuled.log"
+            echo "::error::amuleapi does not answer, or is not connected to amuled"
+            exit 1
+          fi
+
+  # The iPhone app (docs/plans/ios.md, phase 3). A job of its own and not a
+  # step of macos-build: the engine's frameworks are built from source when
+  # the cache misses (wxBase, Crypto++ and aMule, twice), which would push
+  # that job past its timeout.
+  ios-build:
+    timeout-minutes: 60
+    runs-on: macos-26
+    steps:
+      # Not a job-level env: the runner context does not exist there, and
+      # GitHub rejects the whole file.
+      - name: Paths
+        run: |
+          echo "AMULE_ENGINE_CACHE=$RUNNER_TEMP/amule_engine" >> "$GITHUB_ENV"
+          echo "DIST=$RUNNER_TEMP/engine-ios-dist" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      # The runner's default Xcode, unlike engine-ios.yml, which pins 27.2 for
+      # the published hashes: here the frameworks are only linked, never
+      # compared with them. Printed, and part of the engine cache's key, so
+      # that frameworks built by one Xcode are not linked by another.
+      - name: Xcode
+        id: xcode
+        run: |
+          xcodebuild -version
+          echo "version=$(xcodebuild -version | tr '\n' ' ' | tr -s ' ' '-')" >> "$GITHUB_OUTPUT"
+
+      # The engine's release (amule-ios-<version>-<revision>) does not exist
+      # until a person publishes it, so the URL in Package.swift does not
+      # resolve: the job builds the frameworks itself, as the engine-ios
+      # workflow does, and keeps them while the properties, the script and
+      # the patches stay the same.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: engine
+        with:
+          path: ${{ runner.temp }}/engine-ios-dist
+          key: engine-ios-${{ steps.xcode.outputs.version }}-${{ hashFiles('packages/amule_engine/amule_release.properties', 'packages/amule_engine/tool/engine_ios.sh', 'packages/amule_engine/tool/ios_patches/**') }}
+
+      - name: Build the engine's frameworks
+        if: steps.engine.outputs.cache-hit != 'true'
+        run: |
+          command -v ninja >/dev/null || brew install ninja
+          packages/amule_engine/tool/engine_ios.sh build "$DIST"
+
+      # LocalEngine/, which Package.swift takes with AMULE_ENGINE_IOS_LOCAL.
+      - run: packages/amule_engine/tool/engine_ios.sh install-local "$DIST"
+
+      - run: flutter build ios --simulator --debug
+        working-directory: apps/mulo
+        env:
+          AMULE_ENGINE_IOS_LOCAL: '1'
+
+      # The app itself, on a Simulator, starting its engine on two threads:
+      # the Simulator shares the Mac's loopback, so its amuleapi answers on
+      # 4713 here. `ec_connected: true` says the plugin wrote the
+      # configuration, started amuled and amuleapi in-process, and the two
+      # talk to each other. A Simulator debug build runs without the tool.
+      - name: Smoke test the engine on the Simulator
+        run: |
+          # An iPhone on iOS 26 or later: the app's deployment target. A
+          # runtime is named like ...SimRuntime.iOS-26-0.
+          udid="$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for runtime, list_ in devices.items()
+                     if (m := re.search(r"\.iOS-(\d+)-", runtime)) and int(m.group(1)) >= 26
+                     for d in list_ if d["name"].startswith("iPhone")))')"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" apps/mulo/build/ios/iphonesimulator/Mulo.app
+          xcrun simctl launch "$udid" com.fedeveloper.mule4dummies
+          health=""
+          for _ in $(seq 1 120); do
+            health="$(curl -fsS http://127.0.0.1:4713/api/v1/health || true)"
+            if [[ "$health" == *'"ec_connected":true'* ]]; then break; fi
+            sleep 1
+          done
+          echo "health: $health"
+          xcrun simctl terminate "$udid" com.fedeveloper.mule4dummies || true
+          xcrun simctl shutdown "$udid" || true
+          if [[ "$health" != *'"ec_connected":true'* ]]; then
+            echo "::error::the app's engine did not answer, or is not connected to amuled"
+            exit 1
+          fi

@@ -1,0 +1,89 @@
+{
+  "description": "sanitizeDeviceName (spec 6.2). Strings are JSON-escaped; lengths are UTF-16 code units. U+200B is not in the whitespace set and is kept. A final unpaired high surrogate is dropped with or without truncation; any other unpaired surrogate is kept.",
+  "cases": [
+    {
+      "raw": "Desktop",
+      "sanitized": "Desktop"
+    },
+    {
+      "raw": "  Desktop  ",
+      "sanitized": "Desktop"
+    },
+    {
+      "raw": "Desk\ttop",
+      "sanitized": "Desktop"
+    },
+    {
+      "raw": "Desktop",
+      "sanitized": "Desktop"
+    },
+    {
+      "raw": " Desktop﻿",
+      "sanitized": "Desktop"
+    },
+    {
+      "raw": " Living room　",
+      "sanitized": "Living room"
+    },
+    {
+      "raw": "Line\nbreak",
+      "sanitized": "Linebreak"
+    },
+    {
+      "raw": "Café",
+      "sanitized": "Café"
+    },
+    {
+      "raw": "",
+      "sanitized": ""
+    },
+    {
+      "raw": "   ",
+      "sanitized": ""
+    },
+    {
+      "raw": "\u0001\u0002",
+      "sanitized": ""
+    },
+    {
+      "raw": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "sanitized": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "raw": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA😀",
+      "sanitized": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "raw": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA😀x",
+      "sanitized": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA😀"
+    },
+    {
+      "raw": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA B",
+      "sanitized": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "raw": "Desktop ​",
+      "sanitized": "Desktop ​"
+    },
+    {
+      "raw": "abc\ud800",
+      "sanitized": "abc"
+    },
+    {
+      "raw": "abc\ud800 ",
+      "sanitized": "abc"
+    },
+    {
+      "raw": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\ud800xyz",
+      "sanitized": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "raw": "abc\udc00",
+      "sanitized": "abc\udc00"
+    },
+    {
+      "raw": "a\udc00b",
+      "sanitized": "a\udc00b"
+    }
+  ]
+}

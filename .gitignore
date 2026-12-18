@@ -1,0 +1,85 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/apps/*/build/
+/apps/*/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/apps/*/android/app/debug
+/apps/*/android/app/profile
+/apps/*/android/app/release
+
+# FVM Version Cache
+.fvm/
+# Output di tool/coverage.sh
+coverage/
+
+# Dove tool/amule_binaries.sh (non c'e' piu') scriveva i binari di aMule nel plugin:
+# restano nei cloni vecchi, ~100 MB, e vanno cancellati a mano. Ignorati perche'
+# `pub publish` non li porti con se'. Oggi i binari li scaricano il build Gradle del
+# plugin e packages/amule_engine/tool/engine_binaries.sh, in una cache per utente.
+packages/amule_engine/android/src/main/jniLibs/
+packages/amule_engine/bin/*
+# Tranne gli eseguibili Dart che le app host chiamano dal loro build (la fase
+# Xcode, `dart run amule_engine:bundle_macos`; il passo di install CMake,
+# `dart run amule_engine:bundle_windows`): `bin/` e' la cartella degli
+# eseguibili di un pacchetto, e pub lo pubblica solo se git non lo ignora.
+!packages/amule_engine/bin/bundle_macos.dart
+!packages/amule_engine/bin/bundle_windows.dart
+packages/amule_engine/libs/
+# The iOS engine built locally, put there by `engine_ios.sh install-local` for
+# the Swift package to take by path: ~25 MB of frameworks, never published.
+packages/amule_engine/ios/amule_engine/LocalEngine/
+# Dove li scaricava tool/amule_binaries.sh prima del plugin: restano nei cloni vecchi,
+# ~100 MB, e i .so in jniLibs dell'app finirebbero nell'APK accanto a quelli del plugin.
+/bin/
+/libs/
+apps/mulo/android/app/src/main/jniLibs/
+# Materiale temporaneo dello spike.
+/spike/
+
+# Le immagini di scarto che alchemist scrive quando un golden fallisce.
+**/failures/
+# Dei riferimenti si versionano solo i golden «CI», con il testo a rettangoli: quelli
+# con i font veri dipendono dalla macchina (test/flutter_test_config.dart).
+apps/*/test/**/goldens/macos/
+
+# Le build Gradle e Flutter dei pacchetti e dei loro esempi, a ogni profondita'
+# (la radice e le app hanno gia' le loro): pub pubblica cio' che git non ignora.
+packages/**/build/

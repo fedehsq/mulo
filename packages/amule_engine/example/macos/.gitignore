@@ -1,0 +1,11 @@
+# Flutter-related
+**/Flutter/ephemeral/
+**/Pods/
+
+# Xcode-related
+**/dgph
+**/xcuserdata/
+
+# Written empty by Xcode at every build with Swift Package Manager: they do not
+# belong in the pub.dev archive.
+**/xcshareddata/swiftpm/configuration/

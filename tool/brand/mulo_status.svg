@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The icon in the macOS menu bar (NSStatusItem): a "template" image, of which
+  the system uses only the alpha and which it tints itself for the light or
+  dark theme, so what matters here is the silhouette, not the colour.
+
+  The geometry is not copied: it is mulo_mark.svg, cropped around the mark
+  (the 700 tile leaves margins that at 18 points of height would make it
+  tiny). The filter paints it opaque, including the inner lines of the ears,
+  which are at 60% in the mark.
+
+  Not the glow, as for mulo_monochrome.svg: tool/brand_icons.sh removes it,
+  rendering this file next to a copy of mulo_mark.svg without
+  `filter="url(#glow)"`. Thickening the lines with feMorphology was tried:
+  rsvg-convert, at 18-36 pixels, smears the mark into a blot.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 20 400 580" width="400" height="580">
+  <defs>
+    <filter id="solid" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.7 0"/>
+    </filter>
+  </defs>
+  <image href="mulo_mark.svg" x="0" y="0" width="700" height="700" filter="url(#solid)"/>
+</svg>

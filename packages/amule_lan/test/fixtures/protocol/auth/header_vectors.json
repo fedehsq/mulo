@@ -1,0 +1,123 @@
+{
+  "description": "Authorization header lines of one request -> accepted format or 401 (spec 7). 'valid' is about the format only; the hash must then match a stored client.",
+  "cases": [
+    {
+      "description": "Bearer exact",
+      "headers": [
+        "Bearer 4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": true
+    },
+    {
+      "description": "lowercase scheme",
+      "headers": [
+        "bearer 4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": true
+    },
+    {
+      "description": "uppercase scheme",
+      "headers": [
+        "BEARER 4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": true
+    },
+    {
+      "description": "surrounding spaces and tab trimmed",
+      "headers": [
+        " \tBearer 4444444444444444444444444444444444444444444444444444444444444444 "
+      ],
+      "valid": true
+    },
+    {
+      "description": "missing",
+      "headers": [],
+      "valid": false
+    },
+    {
+      "description": "two headers",
+      "headers": [
+        "Bearer 4444444444444444444444444444444444444444444444444444444444444444",
+        "Bearer 4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": false
+    },
+    {
+      "description": "two spaces",
+      "headers": [
+        "Bearer  4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": false
+    },
+    {
+      "description": "tab separator",
+      "headers": [
+        "Bearer\t4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": false
+    },
+    {
+      "description": "uppercase token",
+      "headers": [
+        "Bearer AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ],
+      "valid": false
+    },
+    {
+      "description": "63 chars",
+      "headers": [
+        "Bearer 444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": false
+    },
+    {
+      "description": "65 chars",
+      "headers": [
+        "Bearer 44444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": false
+    },
+    {
+      "description": "other scheme",
+      "headers": [
+        "Basic 4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": false
+    },
+    {
+      "description": "no scheme",
+      "headers": [
+        "4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "valid": false
+    },
+    {
+      "description": "non-hex",
+      "headers": [
+        "Bearer gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+      ],
+      "valid": false
+    },
+    {
+      "description": "empty",
+      "headers": [
+        ""
+      ],
+      "valid": false
+    }
+  ],
+  "tokenHashes": [
+    {
+      "token": "4444444444444444444444444444444444444444444444444444444444444444",
+      "tokenSha256": "f435f2420b50c70ec80865cf8e20b169874165fb8576b48633caf2a8176d2e4a"
+    },
+    {
+      "token": "0000000000000000000000000000000000000000000000000000000000000000",
+      "tokenSha256": "60e05bd1b195af2f94112fa7197a5c88289058840ce7c6df9693756bc6250f55"
+    },
+    {
+      "token": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "tokenSha256": "a8ae6e6ee929abea3afcfc5258c8ccd6f85273e0d4626d26c7279f3250f77c8e"
+    }
+  ]
+}

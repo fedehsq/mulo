@@ -1,0 +1,389 @@
+{
+  "description": "Wi-Fi LinkProperties facts -> bind address, wifiPrefix, canonical string and networkId (spec 4.1, 4.2). expected null means noIpv4.",
+  "cases": [
+    {
+      "description": "spec example",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "8d887803ee6df1f663d37aa0860f2a8fe8f9b834015106623d4c9ec772218b30"
+      }
+    },
+    {
+      "description": "IPv6 address ignored",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "8d887803ee6df1f663d37aa0860f2a8fe8f9b834015106623d4c9ec772218b30"
+      }
+    },
+    {
+      "description": "two IPv4 addresses, lowest chosen",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.50/24",
+          "192.168.1.9/24"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.9",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "8d887803ee6df1f663d37aa0860f2a8fe8f9b834015106623d4c9ec772218b30"
+      }
+    },
+    {
+      "description": "same two in the other order",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.9/24",
+          "192.168.1.50/24"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.9",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "8d887803ee6df1f663d37aa0860f2a8fe8f9b834015106623d4c9ec772218b30"
+      }
+    },
+    {
+      "description": "DHCP 0.0.0.0 is empty",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "0.0.0.0",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n\n192.168.1.1\n",
+        "networkId": "84b33040690e6365e53d6fda59e01abbd73be515862dbab9bcf6995634b177ed"
+      }
+    },
+    {
+      "description": "DHCP null is empty",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": null,
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n\n192.168.1.1\n",
+        "networkId": "84b33040690e6365e53d6fda59e01abbd73be515862dbab9bcf6995634b177ed"
+      }
+    },
+    {
+      "description": "API 29 has no DHCP field",
+      "facts": {
+        "apiLevel": 29,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n\n192.168.1.1\n",
+        "networkId": "84b33040690e6365e53d6fda59e01abbd73be515862dbab9bcf6995634b177ed"
+      }
+    },
+    {
+      "description": "DNS out of order, IPv6 and duplicate dropped",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "8.8.8.8",
+          "192.168.1.1",
+          "2001:4860:4860::8888",
+          "8.8.8.8",
+          "1.1.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n192.168.1.1\n1.1.1.1,8.8.8.8,192.168.1.1\n",
+        "networkId": "b0fea607d4b686106cb6dfc6403edd15eddc6fcb88d36e0ca1d306453630a466"
+      }
+    },
+    {
+      "description": "domains kept as returned",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": "lan home.arpa"
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n192.168.1.1\n192.168.1.1\nlan home.arpa",
+        "networkId": "2dc6b2bfac14c09768b3e0b3d1bb4d53adefd9b372b810bfbdda83b9400c3013"
+      }
+    },
+    {
+      "description": "first default IPv4 route with a gateway",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": false,
+            "gateway": "192.168.1.254"
+          },
+          {
+            "isDefaultRoute": true,
+            "gateway": "fe80::1"
+          },
+          {
+            "isDefaultRoute": true,
+            "gateway": "0.0.0.0"
+          },
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.254"
+          },
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.254\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "e6c52a88f5c562c8c953a9861a07a5f8e499db3acfcc4155db7cdca31cce16eb"
+      }
+    },
+    {
+      "description": "no default route",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.37/24",
+          "fe80::1/64"
+        ],
+        "routes": [],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.37",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "84f2d565cf1215fea2404cb25fc41fc5bce7d51f382ba6e52f147f9033c0bce7"
+      }
+    },
+    {
+      "description": "ten slash eight",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "10.20.30.40/8"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "10.0.0.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "10.20.30.40",
+        "wifiPrefix": "10.0.0.0/8",
+        "canonical": "10.0.0.0/8\n10.0.0.1\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "acdff6bddc4d6c27a8b904125c0997ec7c40016c76f1518effa5b41ca8c5fa94"
+      }
+    },
+    {
+      "description": "no IPv4 is noIpv4",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "fe80::1/64"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": null
+    },
+    {
+      "description": "ISP default collides with the spec example",
+      "facts": {
+        "apiLevel": 34,
+        "linkAddresses": [
+          "192.168.1.200/24"
+        ],
+        "routes": [
+          {
+            "isDefaultRoute": true,
+            "gateway": "192.168.1.1"
+          }
+        ],
+        "dhcpServer": "192.168.1.1",
+        "dnsServers": [
+          "192.168.1.1"
+        ],
+        "domains": null
+      },
+      "expected": {
+        "bindAddress": "192.168.1.200",
+        "wifiPrefix": "192.168.1.0/24",
+        "canonical": "192.168.1.0/24\n192.168.1.1\n192.168.1.1\n192.168.1.1\n",
+        "networkId": "8d887803ee6df1f663d37aa0860f2a8fe8f9b834015106623d4c9ec772218b30"
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+name: mulo_shared
+description: "What the Mulo. apps run in common: the home sharing client's services, the paired phones in the keychain, the design tokens, the font and the licence texts of what they ship."
+# The apps' private code, with their identity (the brand, the keychain key):
+# it does not go to pub.dev, and that is why it lives in `apps/` and not in
+# `packages/`, where the identity rules stay as they always were.
+# GPL-3.0 like the apps: the root `LICENSE`.
+publish_to: none
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+# A member of the root workspace, like the apps that import it.
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The home sharing protocol: the pinned client, discovery, the pairing
+  # listener, the proxy for mpv.
+  amule_lan:
+    path: ../../packages/amule_lan
+  # The player's gateway, which playing a phone's file opens.
+  amule_player:
+    path: ../../packages/amule_player
+  # The paired phones, in the system keychain: each one's token is worth a
+  # password to its files.
+  flutter_secure_storage: ^11.1.0
+  logger: ^2.7.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_async: ^1.3.3
+
+flutter:
+  # The family of every type role in the mockups (OFL licence, text in
+  # assets/fonts/OFL.txt). Declared here, by the package: the apps use it with
+  # `fontFamily: 'PlusJakartaSans', package: 'mulo_shared'`. Three static
+  # weights and not the variable font: Flutter picks the file from the
+  # `fontWeight` only if the weights are declared.
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+
+  # The licence texts and notices of what the apps ship (assets/licenses/
+  # README.md says where each comes from): the phone app's licence page reads
+  # them, and with them in the bundle both APKs carry them — the TV's the
+  # aMule ones too, which it does not need: one set for both apps, harmless.
+  # A folder declared takes only its own files, not its subfolders: each is
+  # listed. The top folder is not declared, only its SOURCE.txt: the README
+  # is for developers, and no page shows it.
+  assets:
+    - assets/licenses/SOURCE.txt
+    - assets/licenses/texts/
+    - assets/licenses/font/
+    - assets/licenses/player/
+    - assets/licenses/media3/
+    - assets/licenses/amule/
+    - assets/licenses/amule/android/
+    - assets/licenses/amule/android/cryptopp/
+    - assets/licenses/amule/android/libupnp/
+    - assets/licenses/amule/android/wxwidgets/
+    - assets/licenses/amule/ios/boost/
+    - assets/licenses/amule/ios/cryptopp/
+    - assets/licenses/amule/ios/pcre2/
+    - assets/licenses/amule/ios/wxwidgets/

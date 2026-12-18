@@ -1,0 +1,9 @@
+{
+  "status": 404,
+  "body": {
+    "error": {
+      "code": "unsupported_version",
+      "message": "Unsupported protocol version."
+    }
+  }
+}

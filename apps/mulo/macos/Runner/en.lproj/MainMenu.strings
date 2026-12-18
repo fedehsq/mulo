@@ -1,0 +1,8 @@
+/*
+  Empty on purpose: the English is already in Base.lproj/MainMenu.xib. The
+  file exists so that English is a language of the bundle: without en.lproj
+  macOS would not find it, and would give a Mac in English the development
+  language, which is Italian (developmentRegion = it in the project, like the
+  app, which shows Italian to a language it does not have: CLAUDE.md,
+  *Localization*).
+*/

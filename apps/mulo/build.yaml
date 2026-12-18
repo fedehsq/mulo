@@ -1,0 +1,37 @@
+# More than one generator writes into lib/, and not all of them are
+# build_runner builders. Without this file build_runner would treat the others'
+# output as sources too, and the two would delete each other's — silently.
+#
+# Regeneration order, from the input to the final code (from `apps/mulo/`):
+#   (cd ../../packages/amule_engine && dart run pigeon --input pigeons/engine_bridge.dart)
+#                                                              # pigeons/ -> lib/src/bridges/, android/
+#   dart run pigeon --input pigeons/desktop_shell.dart         # pigeons/ -> lib/bridges/, macos/Runner/
+#   flutter gen-l10n                                           # lib/l10n/*.arb -> lib/l10n/generated/
+#   dart run build_runner build --delete-conflicting-outputs   # riverpod's .g.dart
+#   (cd ../../packages/amule_api && dart run build_runner build --delete-conflicting-outputs)
+#                                                              # retrofit's and json's .g.dart
+targets:
+  $default:
+    sources:
+      include:
+        - lib/**
+        - test/**
+        - pubspec.yaml
+      # The list of generated files lives in four places that do not look at
+      # each other: here, `tool/format.sh`, `tool/coverage.sh` and
+      # `test/architecture_test.dart` (`handwritten`). Only the output of
+      # generators that are **not** build_runner builders goes here; a new
+      # generator is still added to all four.
+      #
+      # The retrofit client and the DTOs are no longer here: they are in
+      # `packages/amule_api/`, which has its own `build.yaml`. Nor is the
+      # engine's pigeon output: it is in `packages/amule_engine/`, where
+      # build_runner does not run.
+      exclude:
+        # gen-l10n's output, for the same reason. It is regenerated from the
+        # .arb files, which are the input: those stay inside lib/l10n/ because
+        # that is where the generator looks for them.
+        - lib/l10n/generated/**
+        # pigeon's output (the bridge to the macOS runner): not a build_runner
+        # builder, and regenerated from the schema in pigeons/.
+        - lib/bridges/**

@@ -1,0 +1,19 @@
+Media3 in Mulo. TV
+
+The TV app plays a phone's files with AndroidX Media3 (ExoPlayer). The APK
+carries these Java libraries, all under the Apache License, Version 2.0
+(texts/Apache-2.0.txt). None of them ships a NOTICE file.
+
+Component                        Version          Source
+-------------------------------  ---------------  ----------------------------------------
+androidx.media3:media3-exoplayer  1.11.1          https://github.com/androidx/media
+androidx.media3:media3-common     1.11.1          https://github.com/androidx/media
+androidx.media3:media3-container  1.11.1          https://github.com/androidx/media
+androidx.media3:media3-database   1.11.1          https://github.com/androidx/media
+androidx.media3:media3-datasource 1.11.1          https://github.com/androidx/media
+androidx.media3:media3-decoder    1.11.1          https://github.com/androidx/media
+androidx.media3:media3-extractor  1.11.1          https://github.com/androidx/media
+com.google.guava:guava            33.3.1-android  https://github.com/google/guava
+com.google.guava:failureaccess    1.0.2           https://github.com/google/guava
+
+Copyright The Android Open Source Project; copyright The Guava Authors.

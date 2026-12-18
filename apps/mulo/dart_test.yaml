@@ -1,0 +1,11 @@
+# The tag alchemist puts on the goldens. Declaring it here is what makes
+# `flutter test --exclude-tags golden` valid: without it, the command works but
+# prints a warning on every run.
+tags:
+  golden:
+    description: Tests that compare images. Regenerate them with --update-goldens.
+  screenshots:
+    description: >-
+      The README's images (docs/images/). Skipped by default: regenerate them
+      with --run-skipped --tags screenshots --update-goldens.
+    skip: "README images: --run-skipped --tags screenshots"

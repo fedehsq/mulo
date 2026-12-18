@@ -1,0 +1,30 @@
+amule_engine
+Copyright (c) 2026 The amule_engine authors
+Licensed under the GNU General Public License v3.0 (see LICENSE).
+
+Third-party software this plugin fetches and bundles into the host app:
+
+- The aMule engine, amuled and amuleapi (https://github.com/amule-org/amule),
+  GNU GPL 2.0 or later. Not part of this package: the host app's build
+  downloads the release named in amule_release.properties, verifies each
+  artifact by SHA-256 and bundles it — on Android through the Gradle task
+  fetchAmuleBinaries<Variant> (android/build.gradle.kts), on the desktop
+  through tool/engine_binaries.sh. On Android the binaries are modified at
+  build time so they run under the seccomp filter of Android ARM64 apps:
+  accept() is redirected to accept4, and the system calls the filter blocks
+  return -ENOSYS (patchSeccomp in android/build.gradle.kts). The source of the release is published by the
+  aMule project at the URL above. The components bundled in aMule's binary
+  distributions keep their own licenses, listed in the release archive
+  (LICENSE.md, licenses/) and in aMule's docs/THIRDPARTY.md; on the desktop
+  tool/engine_binaries.sh copies those files next to the binaries
+  (Contents/Resources/amule-licenses on macOS, bin\licenses on Windows). On
+  Android they do not reach the APK through this plugin: the host app ships
+  them. An application that ships the engine must comply with the GPL,
+  including offering the corresponding source.
+
+Data files shipped in this package:
+
+- android/src/main/assets/amule_engine/server.met and nodes.dat: starting
+  lists of eD2k servers and Kad nodes, copied into the engine's data folder
+  on Android when missing (amuled rewrites both with what it learns). They are
+  lists of network addresses, not software.

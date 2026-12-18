@@ -1,0 +1,44 @@
+{
+  "description": "What each side does with files/list_response.json (spec 9). The client keeps keptIds in that order; the phone, given phoneFiles in Incoming, encodes exactly encodedFiles (the response's known entries without unknown fields).",
+  "keptIds": [
+    "1870a8574271178938d92ccf4636f5a7",
+    "60f880101f5cfcdda68be53790ce3112"
+  ],
+  "phoneFiles": [
+    {
+      "name": ".hidden song.mp3",
+      "sizeBytes": 5242880,
+      "lastModified": 1763164800000
+    },
+    {
+      "name": "Film.mkv",
+      "sizeBytes": 1048576,
+      "lastModified": 1763251200000
+    },
+    {
+      "name": "setup.exe",
+      "sizeBytes": 100,
+      "lastModified": 1763300000000
+    }
+  ],
+  "encodedFiles": [
+    {
+      "id": "1870a8574271178938d92ccf4636f5a7",
+      "name": "Film.mkv",
+      "sizeBytes": 1048576,
+      "mimeType": "video/x-matroska",
+      "kind": "video",
+      "state": "complete",
+      "completedAtMs": 1763251200000
+    },
+    {
+      "id": "60f880101f5cfcdda68be53790ce3112",
+      "name": "hidden song.mp3",
+      "sizeBytes": 5242880,
+      "mimeType": "audio/mpeg",
+      "kind": "audio",
+      "state": "complete",
+      "completedAtMs": 1763164800000
+    }
+  ]
+}
