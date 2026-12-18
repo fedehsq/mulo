@@ -79,10 +79,10 @@ if !hostTests {
             .target(name: "AmuleLanResolver", linkerSettings: [.linkedLibrary("resolv")]),
             engine(
                 "AmuleDaemon",
-                checksum: "d9c4957d25e19f8b0b90edd60b59dee99e9d891e789b626f95fb92120bdf0872"),
+                checksum: "ba6089580c618d756f31eb694723032217395292e24f457659b41256e66bc4cf"),
             engine(
                 "AmuleApi",
-                checksum: "7c1c1e10420b6d143330c4f27a1e58f037b91679b03dbc2e2174ca78222496b1"),
+                checksum: "6ca5fca59bd9cadac452c5683cfe792a0ae920ef321f47e164fcf7c012aac782"),
         ]
     )
 } else {

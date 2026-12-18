@@ -1764,9 +1764,9 @@ Verified:
 **Open before the first real tag**:
 
 1. Create the public repository and publish the engine: `engine-ios.yml` on
-   the tag `amule-ios-3.2.0-1`, check that the runner's Xcode 27.2 rebuilds
-   the pinned hashes (otherwise pin the runner's, section 14), publish the
-   draft. Until then the `ios` job fails by design.
+   the tag `amule-ios-3.2.0-1`, check that the runner's Xcode rebuilds
+   the pinned hashes (26.6 since 2026-12-18: the runner has no 27.2, and
+   the hashes were re-pinned from its build), publish the draft. Until then the `ios` job fails by design.
 2. That `macos-26` carries `/Applications/Xcode_27.2.app` (unverified, like
    `engine-ios.yml`'s), and the job's duration there. **2026-12-18**: it
    does not (Xcode 26.0 to 26.6 only); both workflows pin 26.6, and the
