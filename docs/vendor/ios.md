@@ -368,6 +368,10 @@ and Ninja 1.13 from pip, as in phase 0.
   in the XCFramework's `Info.plist`; the script now sorts them. No build path
   is left in the binaries (`strings`). Not tried: another Mac, or the CI
   runner's Xcode, which may differ (`docs/plans/ios.md`, section 14).
+- **2026-12-18**: no CI runner can rebuild these hashes — `macos-26` carries
+  Xcode 26.0 to 26.6, no 27.x — so `engine-ios.yml` and the release's `ios`
+  job pin Xcode 26.6, and the published hashes are re-pinned from that
+  workflow's build. The table above stays as what the 27.2 build gave.
 - The hashes above are those of the build with the frameworks' bundle ids
   `amule.engine.ios.*`; the device run below used the build before that
   rename (`org.amule.ios.*`, otherwise identical), and the Simulator was run

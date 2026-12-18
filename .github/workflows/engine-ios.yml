@@ -56,14 +56,16 @@ jobs:
             exit 1
           fi
 
-      # The pinned hashes are those of a build with Xcode 27.2: another Xcode
-      # compiles other bytes, and `check` would refuse them on the tag. The
-      # runner image carries cmake; ninja is not always there.
+      # The pinned hashes are those of a build with Xcode 26.6: another Xcode
+      # compiles other bytes, and `check` would refuse them on the tag. 26.6,
+      # the newest macos-26 carries (2026-12-18), so the hashes come from
+      # this workflow's own build. The runner image carries cmake; ninja is
+      # not always there.
       - name: Tools
         run: |
-          xcode=/Applications/Xcode_27.2.app
+          xcode=/Applications/Xcode_26.6.app
           if [[ ! -d "$xcode" ]]; then
-            echo "::error::$xcode is not on this runner: the pinned hashes need Xcode 27.2"
+            echo "::error::$xcode is not on this runner: the pinned hashes need Xcode 26.6"
             ls -d /Applications/Xcode*.app
             exit 1
           fi

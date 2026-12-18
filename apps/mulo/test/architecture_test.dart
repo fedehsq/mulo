@@ -4744,9 +4744,10 @@ void main() {
         if (step['name'] == name)
           for (final line in (step['run'] as String).split('\n')) line.trim(),
     ];
-    // The Xcode the published frameworks were built and tried with: the same
-    // line as engine-ios.yml's.
-    const xcode = 'xcode=/Applications/Xcode_27.2.app';
+    // The Xcode the published frameworks are built with: the same line as
+    // engine-ios.yml's. 26.6, the newest the macos-26 runner carries: a
+    // 27.2 pin failed the tag run, the runner having no such Xcode.
+    const xcode = 'xcode=/Applications/Xcode_26.6.app';
     expect(lines('Xcode'), contains(xcode));
     expect(
       File('$_repoRoot/.github/workflows/engine-ios.yml').readAsStringSync(),

@@ -362,7 +362,7 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
-      # The runner's default Xcode, unlike engine-ios.yml, which pins 27.2 for
+      # The runner's default Xcode, unlike engine-ios.yml, which pins 26.6 for
       # the published hashes: here the frameworks are only linked, never
       # compared with them. Printed, and part of the engine cache's key, so
       # that frameworks built by one Xcode are not linked by another.

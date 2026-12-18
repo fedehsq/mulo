@@ -3400,7 +3400,7 @@ committed `apps/mulo/windows/installer/mulo.iss`; guarded: the workflow
 compiles that script on that folder, and the script keeps its `AppId`,
 installs per user, shows no folder page, refuses a `/DIR=` over a folder
 with files and deletes nothing at uninstall); and `ios` (`macos-26`, Xcode
-27.2 selected as in `engine-ios.yml`: `flutter build ios --release
+26.6 selected as in `engine-ios.yml`: `flutter build ios --release
 --no-codesign`, packed as `Payload/Mulo.app` into
 `Mulo-<version>-ios-unsigned.ipa`, which SideStore or AltStore sign with the
 person's own Apple ID. The engine is the published `amule-ios-…` release
@@ -3421,8 +3421,8 @@ commit whose CI is already green, and the draft is published only once the
 tag's own `ci.yml` run is green too.
 
 `.github/workflows/engine-ios.yml` builds the iOS engine (`engine_ios.sh
-build`, on a macOS runner with Xcode 27.2 selected — the pinned hashes are
-that Xcode's bytes — its zips uploaded as an artifact) on a pull request that
+build`, on a macOS runner with Xcode 26.6 selected, the newest `macos-26`
+carries — the pinned hashes are that Xcode's bytes — its zips uploaded as an artifact) on a pull request that
 changes the properties file, the script or the patches, by hand, and on a tag
 `amule-ios-<version>-<revision>` — which must name the properties' `version`
 and `ios.revision` — where it also runs `engine_ios.sh check`: the zips must

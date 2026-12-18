@@ -382,13 +382,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The Xcode engine-ios.yml builds the frameworks with, so that what
-      # links them is what was tried on the iPhone (docs/vendor/ios.md).
+      # The Xcode engine-ios.yml builds the frameworks with (26.6), so that
+      # the app is linked by the same toolchain that built them.
       - name: Xcode
         run: |
-          xcode=/Applications/Xcode_27.2.app
+          xcode=/Applications/Xcode_26.6.app
           if [[ ! -d "$xcode" ]]; then
-            echo "::error::$xcode is not on this runner: the iOS release is built with Xcode 27.2"
+            echo "::error::$xcode is not on this runner: the iOS release is built with Xcode 26.6"
             ls -d /Applications/Xcode*.app
             exit 1
           fi

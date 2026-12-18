@@ -913,7 +913,10 @@ taken on the way, with the owner away:
   workflow selects `/Applications/Xcode_27.2.app` and fails, saying so, when
   the runner does not have it. Both the `macos-26` label and the Xcode it
   carries are **unverified until the first run** of the workflow; the
-  repository does not exist yet.
+  repository does not exist yet. **2026-12-18**: the first tag run failed
+  there — `macos-26` carries Xcode 26.0 to 26.6 only, no 27.x — so the
+  workflow pins **Xcode 26.6** (`/Applications/Xcode_26.6.app`), and the
+  hashes are re-pinned from that workflow's own build.
 - **The pinned hashes today** are those of the owner's Mac build (Xcode 27.2),
   the one verified on the Simulator and the iPhone (`docs/vendor/ios.md`,
   *Phase 1*). The repository `github.com/fedehsq/mulo` does not
@@ -1169,7 +1172,7 @@ decisions taken with the owner away:
   own engine answers `ec_connected` on 4713 (the Simulator shares the Mac's
   loopback); the Simulator is an iPhone on an iOS 26 or later runtime. The
   job uses the runner's **default Xcode**, unlike `engine-ios.yml`, which
-  pins 27.2 for the published hashes: here the frameworks are only linked,
+  pins 26.6 (27.2 until 2026-12-18) for the published hashes: here the frameworks are only linked,
   so the version is printed and made part of the engine cache's key instead.
   **Not run yet**: the repository has no remote; the runner's Xcode and the
   build's duration there are to be seen on the first run.
@@ -1664,7 +1667,8 @@ remote). What it is, and the decisions taken with the owner away:
 
 - **The `ios` job of `release.yml`**, on an `app-v<version>` tag, beside
   the others: `macos-26`, 60 minutes, Xcode 27.2 selected and required as
-  in `engine-ios.yml` (the Xcode the frameworks were built and tried with),
+  in `engine-ios.yml` (the Xcode the frameworks were built and tried with;
+  26.6 since 2026-12-18, section 14),
   `flutter build ios --release --no-codesign`, then `Payload/Mulo.app`
   zipped into **`Mulo-<version>-ios-unsigned.ipa`** — the name the task
   asked for, not section 7's `-ios.ipa`: "unsigned" in the file name says
@@ -1764,7 +1768,9 @@ Verified:
    the pinned hashes (otherwise pin the runner's, section 14), publish the
    draft. Until then the `ios` job fails by design.
 2. That `macos-26` carries `/Applications/Xcode_27.2.app` (unverified, like
-   `engine-ios.yml`'s), and the job's duration there.
+   `engine-ios.yml`'s), and the job's duration there. **2026-12-18**: it
+   does not (Xcode 26.0 to 26.6 only); both workflows pin 26.6, and the
+   hashes are re-pinned from `engine-ios.yml`'s build (section 14).
 3. Install a real release's IPA through SideStore with a free Apple ID
    that is not the owner's development one: whether SideStore rewrites the
    bundle id, whether it accepts the source (`appPermissions`, `sha256`),
