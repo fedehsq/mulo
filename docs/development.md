@@ -203,7 +203,7 @@ A tag `app-v<version>` (`app-v1.0.0`) runs
 [`.github/workflows/release.yml`](../.github/workflows/release.yml), which
 builds the six downloads and the SideStore source and attaches them to a
 **draft** GitHub release, to be looked at and published by hand. The `app-` prefix keeps the app's tags
-apart from the packages' future pub.dev tags. The version in the tag must be
+apart from the repository's other tags (`amule-ios-…`, the iOS engine's). The version in the tag must be
 the one in both `apps/mulo/pubspec.yaml` and `apps/tv/pubspec.yaml`, without
 the `+build`, which both must carry — it is Android's `versionCode`, and has
 to grow from one release to the next — or the run stops.

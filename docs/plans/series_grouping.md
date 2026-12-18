@@ -236,7 +236,7 @@ In the app, not in the engine package:
 
 Why the app and not the package: how a series is read and shown — Italian
 long forms, ITA/ENG tokens, how variants collapse — is a product choice of
-this app, not part of the reusable engine client that may go to pub.dev; and
+this app, not part of the reusable engine client; and
 the package's other consumer, the MCP server, deliberately does not use it.
 The anti-fake filter stays in the package because it is a safety rule for
 every consumer; that precedent does not apply here.

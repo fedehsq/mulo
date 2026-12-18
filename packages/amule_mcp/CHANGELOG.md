@@ -3,7 +3,7 @@
 ## 0.1.0
 
 - First version: an MCP server over stdio for `amuleapi`, built on
-  `amule_api` and installed with `dart install amule_mcp`, with
+  `amule_api` and installed with `dart install`, with
   thirteen tools (status, search, search results, download a
   result or a link, list, pause, resume and remove downloads, preferences,
   speed profile, stop on low disk space, reconnect).

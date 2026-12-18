@@ -289,7 +289,7 @@ The repository is a pub workspace: two apps and the code they share under
 | [`packages/amule_mcp`](packages/amule_mcp) | An MCP server over stdio, so an AI agent can search and download on the engine the desktop app runs (see below). | MIT |
 | app ([`apps/mulo`](apps/mulo)) | UI, state, routing, theme, translations, branding. It calls `AmuleEngine.start` once, from `lib/bootstrap.dart`. | GPL-3.0 |
 | TV app ([`apps/tv`](apps/tv)) | «Mulo. TV»: pairs with a phone, lists its finished files and plays them, driven by the remote. No engine. | GPL-3.0 |
-| [`apps/shared`](apps/shared) | What the two apps run in common: the home sharing client's services, the paired phones in the keychain, the colour tokens and the font. Not published. | GPL-3.0 |
+| [`apps/shared`](apps/shared) | What the two apps run in common: the home sharing client's services, the paired phones in the keychain, the colour tokens and the font. It carries the apps' identity, so it lives in `apps/`, not `packages/`. | GPL-3.0 |
 
 The engine binaries are **not** in the repository. Their version and the
 SHA-256 of every artifact live in one file,

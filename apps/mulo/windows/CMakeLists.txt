@@ -113,7 +113,7 @@ install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
 # The engine (amuled, amuleapi, their DLLs) in bin/ next to the executable,
 # where `DesktopDaemonService` looks for it: without it, the app starts and the
 # engine does not. The block is the one amule_engine's README gives the apps
-# that take it from pub.dev, compared whole by a guard test. FLUTTER_ROOT is
+# that take it from git, compared whole by a guard test. FLUTTER_ROOT is
 # read from the `flutter/` folder, which defines it only for itself. `dart.exe`
 # and not `dart.bat`: a .bat goes through cmd, which reads `/Users` in
 # `C:/Users/...` as an option («Sintassi del comando errata», tried on

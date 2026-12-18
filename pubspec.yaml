@@ -19,7 +19,7 @@ workspace:
   - packages/amule_player_media3
   - packages/amule_mcp
   - packages/amule_lan
-  # The examples pub.dev shows next to the packages: in the workspace so the
+  # The packages' runnable examples: in the workspace so the
   # root's `flutter analyze` and `pub get` cover them with the same lock.
   - packages/amule_engine/example
   - packages/amule_player/example

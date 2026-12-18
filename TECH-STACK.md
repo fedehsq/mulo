@@ -101,7 +101,7 @@ its own would bring colours and sizes from outside the design system.
 The JUnit suite reads the shared protocol fixtures with `org.json`, which the
 plugin already uses from the framework; on the JVM the framework's copy is a
 stub that throws. **Why not `kotlinx.serialization`**: a new runtime
-dependency and a compiler plugin on a published plugin, for test input. It is
+dependency and a compiler plugin on a reusable plugin, for test input. It is
 not a `###` heading because those are the pubspec's packages, and the guard
 compares them.
 
@@ -207,7 +207,7 @@ time instead of seeking (a held read blocks every seek); the platform players
 (ExoPlayer, AVPlayer) give no control over either. The app pins exact
 versions, as direct dependencies in its `apps/mulo/pubspec.yaml` (and the TV
 app in `apps/tv/pubspec.yaml`, Android's carrier only), while the package
-allows compatible ranges (`^`), as a package published on pub.dev must: FFmpeg
+allows compatible ranges (`^`), as a package other apps depend on must: FFmpeg
 decodes untrusted media in-process, so what we ship is pinned and an upgrade is
 a decision, not a `pub upgrade` side effect. `media_kit_libs_video` itself
 takes the per-platform carriers of libmpv and FFmpeg
@@ -235,7 +235,7 @@ code family. One module only, `media3-exoplayer` (it brings `-common`,
 `-container`, `-database`, `-datasource`, `-decoder`, `-extractor` and Guava),
 never the HLS, DASH, SmoothStreaming, RTSP, UI, session, FFmpeg or extra
 data-source modules: the player opens one progressive file over HTTP (guarded).
-The plugin declares a plain version, as a published plugin must; the TV pins the
+The plugin declares a plain version, as a reusable plugin must; the TV pins the
 exact one with `strictly` on every `androidx.media3` module of its release
 classpath (`apps/tv/android/app/build.gradle.kts`, guarded): Media3's extractors
 parse files from strangers in our process, so an upgrade is a decision, read
@@ -284,8 +284,9 @@ declares it.
 ### `meta`
 The annotations the pigeon output imports (`engine_bridge.g.dart`,
 `desktop_shell.g.dart`, `player_surface.g.dart`). Declared by the engine plugin
-and the player because pub.dev rejects a package that imports what it does not
-declare, and by the app for its own bridge; its version is the one the Flutter SDK pins.
+and the player because a package declares what it imports (inside the
+workspace an undeclared import still compiles, outside it does not), and by
+the app for its own bridge; its version is the one the Flutter SDK pins.
 
 ### `flutter_test`
 The suite's framework, and the engine of the widget tests.

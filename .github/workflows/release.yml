@@ -10,9 +10,9 @@
 #                  with the person's own Apple ID), and sidestore-source.json,
 #                  the SideStore/AltStore source that points at it
 #
-# The `app-` prefix is because the packages, once on pub.dev, will have their
-# own tags (`amule_api-v0.1.0` and the like): a `v*` tag here would catch them
-# all. The release stays a draft: a person publishes it, after looking at it.
+# The `app-` prefix keeps the app's tags apart from the repository's other
+# tags (`amule-ios-<version>-<revision>`, the iOS engine's). The release stays
+# a draft: a person publishes it, after looking at it.
 #
 # Flutter is the one in `.fvmrc`, as in ci.yml.
 name: Release

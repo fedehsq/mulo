@@ -2,7 +2,7 @@
 
 A Flutter plugin that starts and governs the [aMule](https://github.com/amule-org/amule)
 P2P engine — `amuled` (eD2k and Kad) and `amuleapi` (REST + SSE in front of
-it) — and wires the services of [`amule_api`](https://pub.dev/packages/amule_api) on top of it.
+it) — and wires the services of [`amule_api`](../amule_api) on top of it.
 
 - **Android**: a Kotlin foreground service runs the engine, with a typed
   pigeon bridge to Dart, NAT-PMP/PCP/UPnP port mapping before the daemon
@@ -41,9 +41,15 @@ configuration and branding on top of it.
 
 ## Install
 
+The packages are not on pub.dev: they are taken from this repository, with a
+git dependency (pin a commit with `ref:` for a reproducible build).
+
 ```yaml
 dependencies:
-  amule_engine: ^0.1.0
+  amule_engine:
+    git:
+      url: https://github.com/fedehsq/mulo
+      path: packages/amule_engine
 ```
 
 A runnable host app, with the Android and macOS settings below already made,
@@ -237,9 +243,9 @@ answer by its environment: after switching, a package resolution (or
   cd "$FLUTTER_APPLICATION_PATH" && "$FLUTTER_ROOT/bin/dart" run amule_engine:bundle_macos
   ```
 
-  It finds the plugin through the app's package config (the pub cache, or a
-  path dependency), fetches the engine into the per-user cache and copies it
-  into the bundle, reading Xcode's `TARGET_BUILD_DIR` and
+  It finds the plugin through the app's package config (the pub cache, for a
+  git dependency, or a path dependency), fetches the engine into the per-user
+  cache and copies it into the bundle, reading Xcode's `TARGET_BUILD_DIR` and
   `CONTENTS_FOLDER_PATH`;
 - leave `Contents/Resources/bin`, `Contents/Resources/libs` and
   `Contents/Resources/amule-licenses` to the plugin: the build phase replaces
@@ -320,8 +326,8 @@ tests only, without the Flutter dependency an app's build provides.
 The Kotlin suite runs through the app's Gradle project and needs neither the
 engine binaries nor a device. It runs only in the source repository, where the
 plugin sits under `packages/` next to `amule_lan`, whose protocol fixtures it
-reads, and the app that hosts it under `apps/`: it is not part of the published
-package, so a host app has no Kotlin tests of this plugin to run.
+reads, and the app that hosts it under `apps/`: a host app's build does not
+include it, so a host app has no Kotlin tests of this plugin to run.
 
 ## Legal note
 

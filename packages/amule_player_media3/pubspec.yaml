@@ -1,17 +1,12 @@
 name: amule_player_media3
 description: "amule_player's gateway over Android's Media3 (ExoPlayer, tunneled where the device allows), falling back to mpv for a file Media3 refuses."
 version: 0.1.0
+# Not on pub.dev (owner's decision, 2026-12-18): the packages live in this
+# repository only, and are taken from git. Guarded.
+publish_to: none
 repository: https://github.com/fedehsq/mulo/tree/main/packages/amule_player_media3
 homepage: https://github.com/fedehsq/mulo
 issue_tracker: https://github.com/fedehsq/mulo/issues
-topics:
-  - media
-  - video
-  - player
-  - exoplayer
-  - android-tv
-platforms:
-  android:
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
@@ -24,9 +19,10 @@ dependencies:
   flutter:
     sdk: flutter
   # The interface it implements, the reducer it publishes through, and the
-  # mpv gateway it falls back to. A hosted constraint, as pub.dev requires;
-  # the workspace resolves it to the member next door.
-  amule_player: ^0.1.0
+  # mpv gateway it falls back to. A path, as in `amule_engine`: the packages
+  # are not on pub.dev.
+  amule_player:
+    path: ../amule_player
   # Imported by pigeon's output (`src/bridges/media3_player.g.dart`).
   meta: ^1.16.0
 

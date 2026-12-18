@@ -49,9 +49,15 @@ What is inside:
 
 ## Install
 
+The packages are not on pub.dev: they are taken from this repository, with a
+git dependency (pin a commit with `ref:` for a reproducible build).
+
 ```yaml
 dependencies:
-  amule_player: ^0.1.0
+  amule_player:
+    git:
+      url: https://github.com/fedehsq/mulo
+      path: packages/amule_player
 ```
 
 A runnable sample is in [example/](example).

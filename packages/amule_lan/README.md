@@ -7,7 +7,7 @@ engine, over the home network.
 This package is the **client side** of a protocol, plus the Dart rules the
 phone app applies to a scanned pairing link, and the **server** of an iPhone
 (`LanShareService`): there the engine plugin
-[`amule_engine`](https://pub.dev/packages/amule_engine) holds the key and
+[`amule_engine`](../amule_engine) holds the key and
 terminates TLS, and relays each connection to this package's server on the
 loopback. The Android phone's server is Kotlin, in the plugin. The protocol both
 sides follow is
@@ -38,9 +38,15 @@ It depends on `crypto` and `multicast_dns` only, and runs on `dart:io`
 
 ## Install
 
+The packages are not on pub.dev: they are taken from this repository, with a
+git dependency (pin a commit with `ref:` for a reproducible build).
+
 ```yaml
 dependencies:
-  amule_lan: ^0.1.0
+  amule_lan:
+    git:
+      url: https://github.com/fedehsq/mulo
+      path: packages/amule_lan
 ```
 
 ## Usage

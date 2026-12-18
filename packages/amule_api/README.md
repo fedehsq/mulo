@@ -7,7 +7,7 @@ services that keep the engine's state current from the event stream.
 
 No Flutter, no Riverpod: it runs in any Dart program, and its suite runs with
 `dart test`. It knows nothing about how the engine is started — for that, see
-[`amule_engine`](https://pub.dev/packages/amule_engine), which builds and wires this package for a
+[`amule_engine`](../amule_engine), which builds and wires this package for a
 Flutter app.
 
 What is inside:
@@ -49,9 +49,15 @@ The DTOs and mappers stay in `src/`: what leaves the package is domain models.
 
 ## Install
 
+The packages are not on pub.dev: they are taken from this repository, with a
+git dependency (pin a commit with `ref:` for a reproducible build).
+
 ```yaml
 dependencies:
-  amule_api: ^0.1.0
+  amule_api:
+    git:
+      url: https://github.com/fedehsq/mulo
+      path: packages/amule_api
 ```
 
 A command-line sample is in [example/main.dart](example/main.dart).

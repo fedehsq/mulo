@@ -1029,9 +1029,9 @@ fallback's output.
 ### Architecture
 
 **A new workspace member, `packages/amule_player_media3`**, MIT, a Flutter
-plugin for Android only (Kotlin package `amule.player.media3`), published
-like the others, depending on `amule_player` by a hosted constraint
-(`^0.1.0`, as `amule_engine` takes `amule_api`). It carries no app identity
+plugin for Android only (Kotlin package `amule.player.media3`), reusable
+like the others, depending on `amule_player` by a relative path (as
+`amule_engine` takes `amule_api`). It carries no app identity
 and imports no `package:media_kit`. Its tree repeats the player's:
 
 ```text

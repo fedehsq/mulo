@@ -43,7 +43,7 @@ dependencies {
     // ExoPlayer alone: it brings -common, -container, -datasource, -decoder, -extractor and
     // Guava. Never -ui, -session, the HLS, DASH, SmoothStreaming or RTSP modules, a
     // -datasource-* or -decoder-ffmpeg: the player opens one progressive file over HTTP and
-    // nothing else (guarded). A plain version, as a published plugin's must be: the app that
+    // nothing else (guarded). A plain version, as a reusable plugin's must be: the app that
     // ships it pins the exact one with `strictly` (apps/tv/android/app/build.gradle.kts).
     implementation("androidx.media3:media3-exoplayer:1.11.1")
     testImplementation("junit:junit:4.13.2")

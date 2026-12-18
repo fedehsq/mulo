@@ -1,22 +1,12 @@
 name: amule_api
 description: "Pure Dart client for amuleapi, the REST + SSE front end of the aMule daemon: domain models, a repository and services that keep the engine state in sync."
 version: 0.1.0
+# Not on pub.dev (owner's decision, 2026-12-18): the packages live in this
+# repository only, and are taken from git. Guarded.
+publish_to: none
 repository: https://github.com/fedehsq/mulo/tree/main/packages/amule_api
 homepage: https://github.com/fedehsq/mulo
 issue_tracker: https://github.com/fedehsq/mulo/issues
-topics:
-  - amule
-  - emule
-  - ed2k
-  - kademlia
-  - p2p
-# Pure Dart, but not the web: the SSE stream and the client run on dart:io.
-platforms:
-  android:
-  ios:
-  linux:
-  macos:
-  windows:
 
 environment:
   sdk: ">=3.12.0 <4.0.0"

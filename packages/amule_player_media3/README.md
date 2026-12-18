@@ -35,10 +35,19 @@ What it does:
 
 ## Install
 
+The packages are not on pub.dev: they are taken from this repository, with a
+git dependency (pin a commit with `ref:` for a reproducible build).
+
 ```yaml
 dependencies:
-  amule_player: ^0.1.0
-  amule_player_media3: ^0.1.0
+  amule_player:
+    git:
+      url: https://github.com/fedehsq/mulo
+      path: packages/amule_player
+  amule_player_media3:
+    git:
+      url: https://github.com/fedehsq/mulo
+      path: packages/amule_player_media3
 ```
 
 The plugin declares `androidx.media3:media3-exoplayer` with a plain version.

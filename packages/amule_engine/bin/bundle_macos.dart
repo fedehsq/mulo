@@ -3,11 +3,11 @@
 //   cd "$FLUTTER_APPLICATION_PATH" && "$FLUTTER_ROOT/bin/dart" run amule_engine:bundle_macos
 //
 // Finds the plugin's folder from the app's package_config — in the pub cache
-// if it comes from pub.dev, in the checkout if by path — and runs
+// if it comes from git, in the checkout if by path — and runs
 // `tool/engine_binaries.sh bundle-macos` there, which copies the engine into
-// the bundle. Without it, whoever takes the plugin from pub.dev would have to
+// the bundle. Without it, whoever takes the plugin from git would have to
 // write the pub cache path by hand in the build phase, and change it at every
-// version.
+// commit.
 import 'dart:io';
 import 'dart:isolate';
 
@@ -30,7 +30,8 @@ Future<void> main() async {
   }
   final script = library.resolve('../tool/engine_binaries.sh').toFilePath();
   // `bash` explicitly and not the script alone: the execute bit is not
-  // guaranteed after pub.dev's archive and the extraction into the pub cache.
+  // guaranteed in every copy of the plugin (an archive, a file system that
+  // drops it).
   final Process process;
   try {
     process = await Process.start('bash', [

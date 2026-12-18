@@ -4,7 +4,7 @@
 stdin/stdout. Install it, then register it with your client.
 
 ```sh
-dart install amule_mcp
+dart install 'amule_mcp@{git: {url: https://github.com/fedehsq/mulo, path: packages/amule_mcp}}'
 
 # The engine (amuled + amuleapi) must be running on this computer.
 claude mcp add amule --env AMULE_API_PASSWORD=<the amuleapi password> -- amule_mcp

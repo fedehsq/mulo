@@ -172,7 +172,7 @@ against `pubspec.yaml`.
   `packages/amule_player_media3/lib/src/gateway/media3_preview_gateway.dart`
   (see *The preview*). Name each new one here, the same way.
 - The engine: `amuled` + `amuleapi`, static binaries the plugin does **not**
-  ship (it goes to pub.dev): fetched at build time from the aMule release, verified
+  ship (a host app takes it from git): fetched at build time from the aMule release, verified
   by SHA-256 and kept in a per-user cache. Version and hashes have one source,
   `packages/amule_engine/amule_release.properties` (guarded). The
   Kotlin side reads the version from it as `BuildConfig.AMULE_VERSION`,
@@ -224,7 +224,7 @@ against `pubspec.yaml`.
 - Media (the «Anteprima» player): `media_kit`, `media_kit_video`,
   `media_kit_libs_video` — libmpv with FFmpeg inside — used by
   `packages/amule_player` only and imported only by its gateway (guarded). The
-  package allows compatible ranges (`^`), as one published on pub.dev must; the
+  package allows compatible ranges (`^`), as one other apps depend on must; the
   app **pins the exact versions** — the per-platform `media_kit_libs_android_video`,
   `media_kit_libs_ios_video` and `media_kit_libs_macos_video` included, which `media_kit_libs_video` takes
   under a caret and which carry libmpv and FFmpeg themselves — as direct
@@ -326,7 +326,7 @@ packages/
         services/     # EngineSyncService, SearchService, ServerPriorityService, the auth interceptor, silent_logger, suspicious_search_results (the anti-fake filter), download_activity (what finished, what is downloading)
         testing/      # what testing.dart exports
     test/             # mirrors lib/src/, plus test/support/ and fixtures/ (downloads_in_progress.json, read by the iOS keep-alive's Swift suite too)
-    example/main.dart # a command-line client against a running amuleapi, for pub.dev
+    example/main.dart # a command-line client against a running amuleapi
   amule_engine/   # the engine plugin, Flutter + Kotlin + Swift, GPL-3.0 — see below
     lib/
       amule_engine.dart  # the public API: models.dart, AmuleEngine, AmuleEngineConfig, AmuleExportConfig, EngineGateway
@@ -386,7 +386,7 @@ packages/
         services/     # readiness (/health, opening the app), EngineToolService (one workflow per tool), waitForSearch
         server/       # AmuleMcpServer: the tools, their schemas, domain → JSON, exception type → error code
     test/             # mirrors lib/src/, plus support/ (a fake amuleapi, an in-memory MCP client) and the e2e test
-    example/README.md # how to install it and register it with an MCP client, for pub.dev
+    example/README.md # how to install it and register it with an MCP client
   amule_lan/      # home sharing, the client side and the shared rules, pure Dart, MIT — see Home sharing
     lib/
       amule_lan.dart  # the public API: models.dart, LanProtocol, the services, the pinned client factory, the proxy
@@ -404,7 +404,7 @@ packages/
         testing/      # what testing.dart exports
     test/             # mirrors lib/src/, plus support/ (certificates, TLS) and fixtures/protocol/, the contract with the Kotlin side and the Dart server
     tool/             # gen_protocol_fixtures.py: writes the fixtures, with the hashes worked out independently of both sides
-    example/main.dart # a command-line client for a paired phone: its files, one served on the loopback, for pub.dev
+    example/main.dart # a command-line client for a paired phone: its files, one served on the loopback
 tool/             # repo scripts (coverage, format, the brand icons, the TV's included; macos_dmg.sh, the release DMG; anonymise_search_survey.py, the series survey turned into a test fixture)
 docs/             # design/ (local copy of the mockups and the brand), plans/ (the design plans: home streaming and its protocol, the TV app, series grouping), vendor/ (what SDKs really do), images/ (the README's screenshots), development.md (build, run, test and release from source)
 .github/workflows/  # ci.yml (pull requests, main, tags), release.yml (an app-v<version> tag) and engine-ios.yml (the iOS engine, an amule-ios-<version>-<revision> tag) — see CI
@@ -559,14 +559,22 @@ guards go red instead of silently covering one tree.
 
 - It is a member of a **pub workspace**: the root `pubspec.yaml` lists it under
   `workspace:`, it says `resolution: workspace`, and there is one
-  `pubspec.lock`, at the root. The app depends on it by path; `amule_engine`
-  by a hosted constraint (`^0.1.0`, as pub.dev requires), which the workspace
-  still resolves to this member.
-- The packages' `example/` folders are what pub.dev shows next to them. The two
+  `pubspec.lock`, at the root. The app depends on it by path, and so do
+  `amule_engine` and the MCP server (`path: ../amule_api`), as
+  `amule_player_media3` depends on `amule_player`: a host app that takes a
+  package from git (`git: url:`, `path: packages/<name>`) gets the relative
+  path resolved inside the same repository, where a hosted constraint would
+  look for it on pub.dev and fail.
+- **Nothing goes to pub.dev** (the owner's decision, 2026-12-18): every
+  package and every example says `publish_to: none` (guarded), so an
+  accidental `dart pub publish` fails. The packages live in this repository
+  and are taken from git.
+- The packages' `example/` folders are their runnable samples. The two
   Flutter ones are workspace members too (`resolution: workspace`, listed in the
   root `workspace:`), so the root `pub get` and `analyze` cover them; the layer
   guards do not read them — they are sample host apps, not the packages' code —
-  while the identity guards do, because they are published.
+  while the identity guards do, because a host app that takes the package
+  from git gets them too.
 - It is **pure Dart** — no Flutter (`dart:ui` included), no Riverpod, nothing
   from `package:mule/`, `amule_engine` or `amule_player`, which sit above it
   (guarded) — and its suite runs with `dart test`. The guard is an allow-list
@@ -1124,14 +1132,14 @@ release notes like media_kit's.
 
 `packages/amule_mcp` lets an AI agent drive the engine the app runs: an
 [MCP](https://modelcontextprotocol.io) server over **stdio**, a standalone
-executable (`executables:` in its pubspec, so `dart install amule_mcp`
-installs it, compiled ahead of time and needing no `dart` at run time —
+executable (`executables:` in its pubspec, so `dart install
+'amule_mcp@{git: {url: https://github.com/fedehsq/mulo, path:
+packages/amule_mcp}}'` installs it from git, compiled ahead of time and needing no `dart` at run time —
 never `dart pub global activate`, whose launcher needs `dart` on the `PATH`
 and, after an SDK upgrade, rebuilds printing pub's messages on stdout, the
 protocol; or `dart compile exe packages/amule_mcp/bin/amule_mcp.dart`), pure Dart on `amule_api` and
 `dart_mcp`. It is a workspace member like the other packages (`resolution:
-workspace`, published on pub.dev like them, `amule_api` by a hosted
-constraint); the app does not depend on it. **Desktop only** today: on
+workspace`, `amule_api` by a relative path); the app does not depend on it. **Desktop only** today: on
 macOS it reads the password from the keychain, on Windows from the app's `flutter_secure_storage` file, and
 elsewhere it needs `AMULE_API_PASSWORD`.
 
@@ -1850,7 +1858,7 @@ What `flutter create` did not do, and was done by hand:
   binaries load `@executable_path/../libs/`). It fails the build when a binary
   is missing or `libs/` holds no `.dylib`. The bundle is the only place
   `desktopBinaryDirs` looks, so what runs is what ships. A host app that takes
-  the plugin from pub.dev pastes the same line, so this build is also the test
+  the plugin from git pastes the same line, so this build is also the test
   of the line the plugin's README gives: a guard compares the phase with the
   README's code block, whole, so the two cannot drift.
 - **No App Sandbox**, in both entitlement files. The engine is a child process
@@ -3090,7 +3098,7 @@ pubspec or `amule_release.properties`, comments included (guarded; the player's 
 was extracted from: that is attribution, not identity. The one exception in
 the guarded files is the
 public repository's URL, `https://github.com/fedehsq/mulo`, which its pubspec
-gives pub.dev as `repository`, `homepage` and `issue_tracker` (the other
+gives as `repository`, `homepage` and `issue_tracker` (the other
 packages' too). Whatever names
 the app — the port-mapping description, the export folder, the desktop data
 folder, the notification texts — comes from `AmuleEngineConfig` or from the
@@ -3368,7 +3376,7 @@ A red golden uploads alchemist's `failures/` as an artifact — look at it befor
 `--update-goldens`.
 
 `.github/workflows/release.yml` runs on a tag `app-v<version>` only — the
-prefix keeps it apart from the packages' future pub.dev tags — and stops when
+prefix keeps it apart from the repository's other tags (`amule-ios-…`) — and stops when
 the tag's version is not both `apps/mulo/pubspec.yaml`'s and
 `apps/tv/pubspec.yaml`'s (without the `+build`, which both must have: it is
 the `versionCode`, and must grow from one release to the next).
@@ -3537,8 +3545,8 @@ announces, claims, auth headers, file lists and ids, ranges, the request
 order, network ids (Android's in `id_vectors.json`, the iPhone's own recipe
 in `ios_id_vectors.json`), the upload policy and one envelope per error code, as
 JSON. `dart test` reads them by relative path; the plugin's JUnit suite gets
-the folder as a test resource directory (`build.gradle.kts`, harmless in the
-published plugin, where the sibling folder is absent) and reads them with
+the folder as a test resource directory (`build.gradle.kts`, harmless in a
+host app's build, which runs no test of the plugin) and reads them with
 `org.json` from the classpath. Each suite asserts it found a non-empty set.
 **A protocol change changes a fixture first, and both suites read it.**
 Hashes, MACs, ids and links are never edited by hand: they are written by
@@ -3624,7 +3632,7 @@ ports written only in `AmuleEndpoints` (digit separators, `localhost` and the
 servers' UDP port included) (and in the plugin's Kotlin read only from
 the config), the LAN port written only in `LanProtocol`, the engine plugin blind to the app (no `package:mule/`, Riverpod
 or router), drawing nothing, and free of the app's identity (`Mulo`, `mule4dummies`,
-`fedeveloper`, in what it publishes but its docs), the same layer and barrel rules for the plugin as for
+`fedeveloper`, in what it carries but its docs), the same layer and barrel rules for the plugin as for
 `amule_api`, the preview player blind to the app and the engine and free of
 the app's identity, `package:media_kit` imported only by the player's
 gateway file and pinned to exact versions by the app (the per-platform
@@ -3664,7 +3672,8 @@ macOS menu bar item's, no test-only parameter (`testGateway`, `testPhoneHost`,
 `testSeekClock`, `testBridge`) passed
 by production code, the TV app without an engine (no `amule_engine`,
 `amule_api`, `dio` in its pubspec or imports) and `mulo_shared` knowing
-neither app nor engine, no package importing either, the TV's Media3 player
+neither app nor engine, no package importing either, every package under `packages/` and its
+example `publish_to: none`, the TV's Media3 player
 held to the preview player's rules (no app, engine, router or `media_kit`,
 no app identity, its bridge called by its gateway alone, its `testing.dart`
 out of production code) and the TV's alone (neither the phone app nor

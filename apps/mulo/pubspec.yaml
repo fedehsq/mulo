@@ -74,10 +74,11 @@ dependencies:
   # (`qr_flutter` still wants `qr` 3).
   qr: ^4.0.1
   # The exact versions of media_kit, which `amule_player` declares with a caret
-  # because it is published. A file downloaded from strangers is decoded inside
-  # the process by libmpv and ffmpeg, which come with these packages: what the
-  # app ships is pinned by the app, and an upgrade is a decision taken reading
-  # the changelog, not the side effect of a `pub upgrade`.
+  # because it is a reusable package. A file downloaded from strangers is
+  # decoded inside the process by libmpv and ffmpeg, which come with these
+  # packages: what the app ships is pinned by the app, and an upgrade is a
+  # decision taken reading the changelog, not the side effect of a
+  # `pub upgrade`.
   # No import here: only the player's gateway uses them.
   # The native libraries are not in `media_kit_libs_video`, which in turn
   # declares them with a caret: they come from `media_kit_libs_android_video`,

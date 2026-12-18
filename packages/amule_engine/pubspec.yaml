@@ -1,22 +1,12 @@
 name: amule_engine
 description: "Flutter plugin that runs the aMule P2P engine (amuled + amuleapi): a foreground service on Android, two threads inside the app on iOS, a sidecar process on macOS and Windows, wired to amule_api."
 version: 0.1.0
+# Not on pub.dev (owner's decision, 2026-12-18): the packages live in this
+# repository only, and are taken from git. Guarded.
+publish_to: none
 repository: https://github.com/fedehsq/mulo/tree/main/packages/amule_engine
 homepage: https://github.com/fedehsq/mulo
 issue_tracker: https://github.com/fedehsq/mulo/issues
-topics:
-  - amule
-  - emule
-  - ed2k
-  - kademlia
-  - p2p
-# The desktop is pure Dart and does not appear in `flutter.plugin.platforms`,
-# below: it has to be declared here. Linux is planned but not built yet.
-platforms:
-  android:
-  ios:
-  macos:
-  windows:
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
@@ -31,10 +21,11 @@ dependencies:
     sdk: flutter
   # The engine client: the default ports (`AmuleEndpoints`), the services
   # `AmuleEngine.start` wires, the silent logger.
-  # A hosted constraint and not a path: pub.dev does not accept path
-  # dependencies, and inside the workspace pub still resolves the name to the
-  # local member, as long as its version satisfies the constraint.
-  amule_api: ^0.1.0
+  # A path and not a hosted constraint: the packages are not on pub.dev, and a
+  # host app that takes this plugin from git resolves the relative path inside
+  # the same repository.
+  amule_api:
+    path: ../amule_api
   dio: ^5.11.1
   # The desktop engine's per-install secrets.
   flutter_secure_storage: ^11.1.0

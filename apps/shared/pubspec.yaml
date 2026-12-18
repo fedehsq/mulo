@@ -1,8 +1,8 @@
 name: mulo_shared
 description: "What the Mulo. apps run in common: the home sharing client's services, the paired phones in the keychain, the design tokens, the font and the licence texts of what they ship."
 # The apps' private code, with their identity (the brand, the keychain key):
-# it does not go to pub.dev, and that is why it lives in `apps/` and not in
-# `packages/`, where the identity rules stay as they always were.
+# that is why it lives in `apps/` and not in `packages/`, where the identity
+# rules apply.
 # GPL-3.0 like the apps: the root `LICENSE`.
 publish_to: none
 

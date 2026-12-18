@@ -464,13 +464,13 @@ void main() {
         '$_engineRoot/android/src',
       ])
         tree: _textFiles(tree),
-      // What the package publishes besides the code: the executable the app's
+      // What the package carries besides the code: the executable the app's
       // Xcode build phase calls, the binaries script, the example and the
       // iOS side (a Swift package, read through git: its LocalEngine/ is
-      // two frameworks on a developer's disk, not text we write). On
-      // pub.dev they reach everyone, like `lib/`. Not the `.md` files: the
-      // docs may name the app the plugin comes from (see CLAUDE.md), the code
-      // and the resources may not.
+      // two frameworks on a developer's disk, not text we write). A host app
+      // that takes the plugin from git gets them, like `lib/`. Not the `.md`
+      // files: the docs may name the app the plugin comes from (see
+      // CLAUDE.md), the code and the resources may not.
       for (final tree in ['bin', 'tool', 'example', 'ios'])
         '$_engineRoot/$tree': _publishedFiles(
           '$_engineRoot/$tree',
@@ -483,7 +483,7 @@ void main() {
       for (final file in [
         File('$_engineRoot/pubspec.yaml'),
         File('$_engineRoot/android/build.gradle.kts'),
-        // Published with the plugin, and the one file naming the iOS
+        // Carried with the plugin, and the one file naming the iOS
         // engine's release, on the public repository's URL.
         File('$_engineRoot/amule_release.properties'),
         for (final files in trees.values) ...files,
@@ -498,8 +498,8 @@ void main() {
   });
 
   test('the engine client does not carry the app\'s name', () {
-    // The same ban as the plugin's and the player's, for the third published
-    // package: `amule_api` goes to pub.dev to serve another app, and our name
+    // The same ban as the plugin's and the player's, for the third reusable
+    // package: `amule_api` is written to serve another app too, and our name
     // written inside would sit in someone else's house. The two twin guards
     // existed, this one did not — and this package is the one most suited to
     // being used on its own (the example is a command-line client).
@@ -721,8 +721,9 @@ void main() {
       caseSensitive: false,
     );
     // Its Android side and the bridge's schema too, as the engine plugin's:
-    // they go to pub.dev with the package, and a Kotlin package or a view
-    // type named after the app would be ours in every app that plays with it.
+    // they go with the package to any app that takes it, and a Kotlin
+    // package or a view type named after the app would be ours in every app
+    // that plays with it.
     final android = _textFiles('$_playerRoot/android/src');
     final pigeons = _textFiles('$_playerRoot/pigeons');
     expect(android, isNotEmpty, reason: '$_playerRoot/android: zero files');
@@ -735,7 +736,7 @@ void main() {
       File('$_playerRoot/pubspec.yaml'),
       File('$_playerRoot/android/build.gradle.kts'),
     ];
-    // The example goes to pub.dev with the package, as for the engine plugin;
+    // The example goes with the package, as for the engine plugin;
     // the `.md` files stay out for the same reason.
     final example = _publishedFiles(
       '$_playerRoot/example',
@@ -1208,12 +1209,12 @@ void main() {
   );
 
   test('the app pins the exact versions of media_kit', () {
-    // The player, published, declares media_kit with a caret, as a package on
-    // pub.dev must; it is the app that pins the exact versions (CLAUDE.md,
-    // SECURITY.md): libmpv and ffmpeg decode strangers' files in our process,
-    // and an upgrade is a decision. Without this guard a `^` back in the
-    // app's pubspec would leave the choice to `pub upgrade`, and the sentence
-    // in the two documents would stay true only on paper.
+    // The player, reusable, declares media_kit with a caret, as a package
+    // other apps depend on must; it is the app that pins the exact versions
+    // (CLAUDE.md, SECURITY.md): libmpv and ffmpeg decode strangers' files in
+    // our process, and an upgrade is a decision. Without this guard a `^`
+    // back in the app's pubspec would leave the choice to `pub upgrade`, and
+    // the sentence in the two documents would stay true only on paper.
     // In every app: the TV ships the same libmpv, and pins it itself.
     for (final root in _appRoots) {
       final app =
@@ -1391,9 +1392,9 @@ void main() {
   // --- The TV's player over Media3 ----------------------------------------
 
   test('the Media3 player knows neither the app nor mpv\'s internals', () {
-    // Published like the preview player, MIT, and held to its rules: no app,
+    // Reusable like the preview player, MIT, and held to its rules: no app,
     // no engine, no Riverpod or router, no media_kit (it reaches mpv only
-    // through amule_player's gateway), no app identity in what pub.dev
+    // through amule_player's gateway), no app identity in what the package
     // carries.
     final media3 = inMedia3(handwritten);
     expect(media3, isNotEmpty);
@@ -4074,7 +4075,7 @@ void main() {
       // without the phase that downloads the engine and copies its bin/ and
       // libs/ into the bundle, the app starts and the engine does not, with no
       // error on screen. The phase is the line the plugin's README gives the
-      // apps that take it from pub.dev: so this app's build is also the proof
+      // apps that take it from git: so this app's build is also the proof
       // that that line works.
       for (final file in [
         'macos/Runner/DebugProfile.entitlements',
@@ -4401,7 +4402,7 @@ void main() {
     // Without the install step that copies amuled, amuleapi and their DLLs
     // into bin/, the Windows app started and the engine did not («binari
     // mancanti»). The step is the block the plugin's README gives the apps
-    // that take it from pub.dev, like the Xcode phase on macOS: it is
+    // that take it from git, like the Xcode phase on macOS: it is
     // compared whole, so this app's build tests the block the others paste.
     final readmeBlocks = [
       for (final block in RegExp(
@@ -5442,7 +5443,7 @@ void main() {
     }
 
     // And the packages know neither it nor the TV, as they do not know the
-    // app: they are publishable, and the code with the apps' identity lives
+    // app: they are reusable, and the code with the apps' identity lives
     // in `apps/`.
     final packages = handwritten
         .where((file) => file.path.startsWith('$_repoRoot/packages/'))
@@ -5459,6 +5460,35 @@ void main() {
             as Map)['publish_to'],
         'none',
         reason: '$root/pubspec.yaml: publish_to none',
+      );
+    }
+  });
+
+  test('no package can be published to pub.dev', () {
+    // The packages live in this repository only and are taken from git (the
+    // owner's decision, 2026-12-18): `publish_to: none` makes an accidental
+    // `dart pub publish` fail instead of putting them on pub.dev, where a
+    // version cannot be taken back. Their examples too. Every package found
+    // under `packages/`, so a new one is held from the day it appears.
+    final pubspecs = [
+      for (final dir in Directory('$_repoRoot/packages').listSync())
+        if (dir is Directory)
+          for (final path in [
+            '${dir.path}/pubspec.yaml',
+            '${dir.path}/example/pubspec.yaml',
+          ])
+            if (File(path).existsSync()) File(path),
+    ];
+    expect(
+      pubspecs.where((file) => !file.path.contains('/example/')),
+      hasLength(greaterThanOrEqualTo(6)),
+      reason: 'packages/: fewer pubspecs than the six packages',
+    );
+    for (final pubspec in pubspecs) {
+      expect(
+        (loadYaml(pubspec.readAsStringSync()) as Map)['publish_to'],
+        'none',
+        reason: '${pubspec.path}: publish_to none',
       );
     }
   });
@@ -5717,9 +5747,9 @@ const String _tvRoot = '$_repoRoot/apps/tv';
 const String _tvLib = '$_tvRoot/lib';
 
 /// The public repository, named like the product: the packages' pubspecs
-/// name it in `repository`, `homepage` and `issue_tracker`, the fields
-/// pub.dev reads. It is the sources' address, not a name the package carries
-/// into someone else's house: the identity guards remove it before
+/// name it in `repository`, `homepage` and `issue_tracker`. It is the
+/// sources' address, not a name the package carries into someone else's
+/// house: the identity guards remove it before
 /// searching, and only it — a `mulo` written elsewhere stays red.
 const String _publicRepository = 'https://github.com/fedehsq/mulo';
 
@@ -5809,12 +5839,12 @@ List<File> _textFiles(String directory) {
       .toList();
 }
 
-/// A tree's files that `pub publish` would carry: those git does not ignore,
-/// tracked or not — pub decides what to publish the same way. Reading the
-/// whole folder would also take the example's builds (`build/`,
-/// `.dart_tool/`, `Flutter/ephemeral/`, `.gradle/`), which write the
-/// checkout's absolute path and do not go to pub.dev. Images and jars stay
-/// out: they are not text.
+/// A tree's files that the public repository carries, and with it a git
+/// dependency: those git does not ignore, tracked or not (an untracked file
+/// is one commit away). Reading the whole folder would also take the
+/// example's builds (`build/`, `.dart_tool/`, `Flutter/ephemeral/`,
+/// `.gradle/`), which write the checkout's absolute path and are ignored.
+/// Images and jars stay out: they are not text.
 List<File> _publishedFiles(String directory) {
   final result = Process.runSync('git', [
     'ls-files',

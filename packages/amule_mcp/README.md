@@ -6,7 +6,7 @@ An [MCP](https://modelcontextprotocol.io) server, over stdio, for a running
 networks, start downloads and look after them, through `amuleapi`, the REST
 front end of `amuled`.
 
-Pure Dart, built on [`amule_api`](https://pub.dev/packages/amule_api): the same client, and the same
+Pure Dart, built on [`amule_api`](../amule_api): the same client, and the same
 rules as the app it was written for, «Mulo.» — the free-space check
 before a download, the filter that hides likely fakes from search results, a
 finished file that is never deleted without checking its copy. It does not
@@ -59,12 +59,13 @@ app, which checks its copy first.
 ## Install
 
 ```sh
-dart install amule_mcp
+dart install 'amule_mcp@{git: {url: https://github.com/fedehsq/mulo, path: packages/amule_mcp}}'
 ```
 
-This needs Dart 3.12 or later (the package's minimum; `dart install` itself
-arrived in 3.10). It compiles the server ahead of time into a native
-executable and prints where it put it —
+The package is not on pub.dev: `dart install` takes it from this
+repository. This needs Dart 3.12 or later (the package's minimum;
+`dart install` itself arrived in 3.10). It compiles the server ahead of
+time into a native executable and prints where it put it —
 on macOS `~/Library/Application Support/Dart/install/bin/amule_mcp`. The
 executable is self-contained: it needs neither `dart` nor Flutter on the
 `PATH` at run time, so it also works for a client started outside a

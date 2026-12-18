@@ -56,8 +56,8 @@ configure<com.android.build.api.dsl.LibraryExtension> {
         getByName("test") {
             java.directories.add("src/test/kotlin")
             // The home sharing protocol fixtures, shared with amule_lan's Dart suite: JUnit
-            // reads them as `protocol/...` from the classpath. In the published package the
-            // sibling folder is absent, and Gradle ignores a missing folder.
+            // reads them as `protocol/...` from the classpath. A host app's build runs no test of
+            // the plugin, and Gradle ignores the folder where it is missing.
             resources.directories.add("../../amule_lan/test/fixtures")
         }
     }
